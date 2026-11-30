@@ -206,6 +206,8 @@
       .map(x => x.p);
   }
   let dpaBestId = null;
+  let dpaShowOtherTypes = false;   // programs for other loan types stay hidden unless the user asks to see them
+  const forType = p => (p.loanTypes || ['fha','va','conv','usda']).includes(loanType);
   function progCard(p, where){
     const amt = progAmount(p), credit = +$('credit').value;
     const chips = p.id===dpaBestId ? ['<span class="chip g">Best fit for your numbers</span>'] : [];
@@ -244,21 +246,29 @@
       st.programs.forEach(p => scope.set(p.id, `Statewide · ${st.agency}`));
       natOther.forEach(p => scope.set(p.id, 'Nationwide'));
       const all = [...local, ...st.programs, ...nat];
-      const open = [...local, ...st.programs].filter(p => p.status!=='paused' && p.status!=='upcoming');
+      // only programs that take the chosen loan type; switching FHA / VA / Conventional swaps the list
+      const isSel = p => dpaSel && dpaSel.id===p.id;
+      const otherTypes = all.filter(p => !forType(p) && !isSel(p));
+      const shown = all.filter(p => forType(p) || isSel(p) || dpaShowOtherTypes);
+      const lt = LT_LBL[loanType];
+      const open = [...local, ...st.programs].filter(p => forType(p) && p.status!=='paused' && p.status!=='upcoming');
       const fitting = [...local, ...st.programs, ...natOther].filter(p => progFit(p).fits);
       const best = fitting.map(p => ({ p, v: progFit(p).value })).sort((a,b) => b.v - a.v)[0];
       dpaBestId = best && best.v > 0 ? best.p.id : null;
       const nFit = [...local, ...st.programs].filter(p => progFit(p).fits).length;
       const where = area ? `${area}, ${st.name}` : st.name;
       const hasLocalOpts = Object.keys(st.local||{}).length && !area;
-      $('dpaAvail').innerHTML = `<div class="avail">${open.length ? `<b>${open.length} program${open.length>1?'s':''}</b> available in ${where}.` : `No open state or local programs listed for ${where}.`}${open.length && nFit < open.length ? ` ${nFit ? nFit : 'None'} fit${nFit===1?'s':''} your ${LT_LBL[loanType]} loan, credit score${$('firstTime').checked?'':' and repeat-buyer status'}.` : ''}${hasLocalOpts ? ' Pick your city or county for local programs.' : ''}<div class="hint" style="margin-top:2px">Sorted by the most assistance on this home for your loan type, credit score and first-time status. Programs that don't fit are greyed out at the bottom.</div></div>
-        <div class="proglist">${sortByFit(all).map(p => progCard(p, scope.get(p.id))).join('')}</div>
+      const toggle = otherTypes.length ? `<button type="button" class="btn sm" id="dpaOtherTypes" style="margin:0 0 10px">${dpaShowOtherTypes ? `Hide programs for other loan types` : `Show ${otherTypes.length} program${otherTypes.length>1?'s':''} for other loan types`}</button>` : '';
+      $('dpaAvail').innerHTML = `<div class="avail">${open.length ? `<b>${open.length} program${open.length>1?'s':''}</b> for ${lt} loans in ${where}.` : `No open state or local programs for ${lt} loans listed for ${where}.`}${open.length && nFit < open.length ? ` ${nFit ? nFit : 'None'} fit${nFit===1?'s':''} your credit score${$('firstTime').checked?'':' and repeat-buyer status'}.` : ''}${hasLocalOpts ? ' Pick your city or county for local programs.' : ''}<div class="hint" style="margin-top:2px">Showing programs that take ${lt} loans; switch the loan type at the top to see that type's programs. Sorted by the most assistance on this home for your credit score and first-time status. Programs that don't fit are greyed out at the bottom.</div></div>
+        <div class="proglist">${sortByFit(shown).map(p => progCard(p, scope.get(p.id))).join('')}</div>
+        ${toggle}
         <div class="hint" style="margin:-2px 0 12px">${DPA.note || ''}</div>`;
+      if ($('dpaOtherTypes')) $('dpaOtherTypes').onclick = () => { dpaShowOtherTypes = !dpaShowOtherTypes; renderDpa(); };
     }
     $('dpaAvail').querySelectorAll('[data-use]').forEach(b => b.onclick = () => useProgram(b.dataset.use));
     if (dpaSel){
       $('dpaUsing').classList.remove('hide');
-      $('dpaUsing').innerHTML = `<span>Using <b>${dpaSel.name}</b>${dpaSel._capped?' — capped at what you need (down payment + closing costs)':dpaSel.amount.pct!=null?' — updates with price':''}</span><a id="dpaClear">Remove</a>`;
+      $('dpaUsing').innerHTML = `<span>Using <b>${dpaSel.name}</b>${!forType(dpaSel) ? ` — not available with ${LT_LBL[loanType]} loans, so it isn't counted`:dpaSel._capped?' — capped at what you need (down payment + closing costs)':dpaSel.amount.pct!=null?' — updates with price':''}</span><a id="dpaClear">Remove</a>`;
       $('dpaClear').onclick = () => { dpaSel = null; $('dpaAmt').value = '0'; syncVis(); calc(); };
     } else $('dpaUsing').classList.add('hide');
   }
