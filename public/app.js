@@ -273,6 +273,7 @@
     if (p.incomeNote) chips.push(`<span class="chip">${p.incomeNote}</span>`);
     const lts = p.loanTypes || ['fha','va','conv','usda'];
     if (!lts.includes(loanType)) chips.push(`<span class="chip b">Not for ${LT_LBL[loanType]} loans</span>`);
+    else if (p.loanTypesUnconfirmed) chips.push(`<span class="chip w">Loan types not published — ask if ${LT_LBL[loanType]} works</span>`);
     else if (lts.length < 4) chips.push(`<span class="chip">${lts.map(t=>LT_LBL[t]).join(' / ')} only</span>`);
     if (p.status==='paused') chips.push('<span class="chip b">Paused</span>');
     if (p.status==='upcoming') chips.push('<span class="chip w">Not open yet</span>');
