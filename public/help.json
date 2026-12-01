@@ -220,6 +220,14 @@
     "label": "HUD: first-time homebuyer definition",
     "url": "https://answers.hud.gov/FHA/s/article/How-does-HUD-define-a-first-time-homebuyer"
    }
+  },
+  "preapproval": {
+   "title": "Lender pre-approval",
+   "text": "Pre-qualified is a quick estimate; pre-approved means the lender checked your income, credit and assets. Copy the rate and points from page 1 of your Loan Estimate — the quoted rate already includes the points, so the calculator won't lower it again — and Total Closing Costs from section J on page 2. The approved amount warns you if a home goes over it. These numbers replace the market estimates; turn this off to go back. They're saved only in this browser.",
+   "link": {
+    "label": "CFPB: Loan Estimate explained",
+    "url": "https://www.consumerfinance.gov/owning-a-home/loan-estimate/"
+   }
   }
  }
 }

@@ -285,6 +285,27 @@
     </div>
 
     <div class="card">
+      <h2>Lender pre-approval <em style="font-style:normal;text-transform:none;letter-spacing:0;opacity:.7">(optional)</em></h2>
+      <label class="check"><input type="checkbox" id="preOn"> I'm pre-approved or have a Loan Estimate</label>
+      <div id="preFields" class="hide">
+        <div class="row">
+          <label><span>Lender</span><div class="field"><input id="preLender" autocomplete="off" placeholder="lender name"></div></label>
+          <label><span>Loan type</span><div class="field"><select id="preType"><option value="fha">FHA</option><option value="conv">Conventional</option><option value="va">VA</option></select></div></label>
+        </div>
+        <div class="row">
+          <label><span>Approved up to</span><div class="field"><i>$</i><input id="preAmt" data-money placeholder="from your letter"><select id="preAmtKind" aria-label="Approved amount is the" style="flex:0 0 auto;width:auto;padding-right:10px"><option value="price">price</option><option value="loan">loan amount</option></select><i class="suf" aria-hidden="true" style="pointer-events:none;margin-left:-6px">▾</i></div></label>
+          <label><span>Assistance approved</span><div class="field"><i>$</i><input id="preDpa" data-money placeholder="if any"></div></label>
+        </div>
+        <div class="row3">
+          <label><span>Rate</span><div class="field"><input id="preRate" inputmode="decimal" placeholder="e.g. 6.875"><i class="suf">%</i></div></label>
+          <label><span>Points</span><div class="field"><input id="prePoints" inputmode="decimal" placeholder="0"><i class="suf">points</i></div></label>
+          <label><span>Closing costs</span><div class="field"><i>$</i><input id="preCC" data-money placeholder="section J"></div></label>
+        </div>
+        <div class="hint" style="margin:-4px 0 12px">Copy these from your pre-approval letter or Loan Estimate: rate and points from page 1, closing costs from "Total Closing Costs" (section J, page 2). Leave a box blank to keep the estimate. They replace the market estimates while this is checked and are saved only in this browser.</div>
+      </div>
+    </div>
+
+    <div class="card">
       <h2>Your income <em style="font-style:normal;text-transform:none;letter-spacing:0;opacity:.7">(optional — for DTI)</em></h2>
       <div class="row">
         <label><span id="incomeLbl">Gross annual income</span><div class="field"><i>$</i><input id="income" data-money placeholder="before taxes"><span class="perseg" id="incomePer" role="group" aria-label="Income period"><button type="button" data-v="yr" class="on" aria-label="per year">/yr</button><button type="button" data-v="mo" aria-label="per month">/mo</button></span></div></label>
@@ -465,6 +486,6 @@
 <div class="pop hide" id="helpPop" role="dialog" aria-modal="false" aria-labelledby="helpTitle"><button class="px" type="button" aria-label="Close">×</button><b id="helpTitle"></b><div id="helpText"></div><a id="helpLink" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"></a></div>
 <div class="toast" id="toast" role="status" aria-live="polite">Copied</div>
 
-<script src="app.js?v=98cb44f5b2"></script>
+<script src="app.js?v=ed08ff05c5"></script>
 </body>
 </html>
