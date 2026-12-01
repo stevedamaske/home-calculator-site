@@ -228,6 +228,70 @@
     "label": "CFPB: Loan Estimate explained",
     "url": "https://www.consumerfinance.gov/owning-a-home/loan-estimate/"
    }
+  },
+  "dpaArea": {
+   "title": "City / county",
+   "text": "Local programs run by your city or county. Pick yours to add them to the list; leave it on \"Elsewhere in the state\" to see only statewide and nationwide programs. Entering a ZIP code above picks this for you."
+  },
+  "dpaProg": {
+   "title": "Program",
+   "text": "Pick an assistance program to fill in its amount, type, forgiveness and repayment terms from the program's published rules. Anything a program doesn't publish stays as you entered it. Choose \"Enter my own\" to type your own figures."
+  },
+  "dpaRate": {
+   "title": "2nd loan rate",
+   "text": "The interest rate on an assistance loan you repay monthly. It's filled in when the program publishes it; otherwise ask the program or your lender (it's often at or a bit above your first-mortgage rate)."
+  },
+  "dpaTerm": {
+   "title": "2nd loan term",
+   "text": "How many years you repay the assistance loan over. It's filled in when the program publishes it."
+  },
+  "dpaForgive": {
+   "title": "Forgiven after",
+   "text": "How many years you must keep the home as your main residence before the loan is forgiven. Sell, refinance or move out sooner and you usually repay all or part of it."
+  },
+  "preLender": {
+   "title": "Lender",
+   "text": "The lender that pre-approved you. Its name shows next to the rate, so you can tell your quote from the market average."
+  },
+  "preType": {
+   "title": "Loan type",
+   "text": "The loan type on your pre-approval. Choosing it switches the calculator to that loan type; the other types in the comparison keep using market rates."
+  },
+  "preProg": {
+   "title": "Assistance program",
+   "text": "The assistance program your lender has you approved or reserved for. The list matches the state and city you picked under Down payment assistance, and choosing one here selects it there too. Use \"Another program\" for assistance that isn't listed."
+  },
+  "preDpa": {
+   "title": "Assistance approved",
+   "text": "The assistance amount on your approval. Until you type it, this shows the program's published amount for this price; once you type it, your figure is used even if the price changes."
+  },
+  "preAmt": {
+   "title": "Approved up to",
+   "text": "The most your pre-approval allows. Check whether your letter gives a maximum purchase price or a maximum loan amount and pick the matching option; you'll get a warning if a home goes over it."
+  },
+  "preCC": {
+   "title": "Closing costs",
+   "text": "\"Total Closing Costs\" from section J on page 2 of your Loan Estimate. It replaces the itemized estimate. Section J already subtracts lender credits, so don't enter them again under Seller / lender credits. If it includes an FHA upfront MIP or VA funding fee you're rolling into the loan, take that out — the calculator adds those separately.",
+   "link": {
+    "label": "CFPB: Loan Estimate explained",
+    "url": "https://www.consumerfinance.gov/owning-a-home/loan-estimate/"
+   }
+  },
+  "preRate": {
+   "title": "Rate",
+   "text": "The interest rate on page 1 of your Loan Estimate or your rate lock. It replaces the market average for that loan type.",
+   "link": {
+    "label": "CFPB: Loan Estimate explained",
+    "url": "https://www.consumerfinance.gov/owning-a-home/loan-estimate/"
+   }
+  },
+  "prePoints": {
+   "title": "Points",
+   "text": "Discount points from your Loan Estimate (page 2, section A, shown as a % of the loan). Their cost is added to your cash to close; your quoted rate already includes them, so the calculator doesn't lower the rate again.",
+   "link": {
+    "label": "CFPB: Loan Estimate explained",
+    "url": "https://www.consumerfinance.gov/owning-a-home/loan-estimate/"
+   }
   }
  }
 }
