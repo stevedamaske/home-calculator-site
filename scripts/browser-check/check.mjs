@@ -35,8 +35,11 @@ async function run(name, type, ctxOpts) {
     await page.waitForTimeout(200);
     c(!/^\$0\b/.test(await text('#outMonthly')), 'monthly payment calculates');
 
+    c(await val('#ins') === '150', 'insurance defaults to 150 /mo');
+    await page.click('#insPer button[data-v="yr"]');
+    c(await val('#ins') === '1,800', 'insurance /yr switch converts 150/mo to 1,800');
     await page.click('#insPer button[data-v="mo"]');
-    c(await val('#ins') === '150', 'insurance /mo switch converts 1,800/yr to 150');
+    c(await val('#ins') === '150', 'insurance /mo switch converts back to 150');
 
     await page.click('#zip'); await page.keyboard.type('78704');
     await page.waitForFunction(() => /Travis County/.test(document.getElementById('zipHint').textContent), null, { timeout: 8000 }).catch(() => {});

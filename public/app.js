@@ -800,7 +800,7 @@
   }
 
   // ---------- UI state ----------
-  const segState = { ccMode:'itemize', taxMode:'pct', cmpMode:'mine', incomePer:'yr', insPer:'yr' };
+  const segState = { ccMode:'itemize', taxMode:'pct', cmpMode:'mine', incomePer:'yr', insPer:'mo' };
   function wireSeg(id){
     $(id).querySelectorAll('button').forEach(b => b.addEventListener('click', () => { setSeg(id, b.dataset.v); syncVis(); calc(); }));
   }
@@ -1208,7 +1208,7 @@
   });
   $('resetBtn').addEventListener('click', () => {
     Object.entries(DEFAULTS).forEach(([id,v]) => { const el=$(id); if(!el) return; if (el.type==='checkbox') el.checked=v; else el.value=v; });
-    setSeg('ccMode','itemize'); setSeg('taxMode','pct'); setSeg('cmpMode','mine'); setIncomePer('yr', false); setInsPer('yr', false); downDriver='pct'; ITEMS = freshItems(); setType('fha', false);
+    setSeg('ccMode','itemize'); setSeg('taxMode','pct'); setSeg('cmpMode','mine'); setIncomePer('yr', false); setInsPer('mo', false); downDriver='pct'; ITEMS = freshItems(); setType('fha', false);
     rateCustom = { fha:false, va:false, conv:false }; confCustom = false; applyMarket();
     dpaSel = null; zipFill = {}; zipBlock = {}; zipSel = ''; populateAreas();
     calc(); toast('Reset');
@@ -1234,7 +1234,7 @@
       Object.entries(s.v||{}).forEach(([id,v]) => { const el=$(id); if(!el) return; if (el.type==='checkbox') el.checked=v; else el.value=v; });
       if (Array.isArray(s.items) && s.items.length) ITEMS = s.items;
       if (s.zip){ zipFill = s.zip.fill || {}; zipBlock = s.zip.block || {}; zipSel = s.zip.sel || ''; zipLast = String((s.v||{}).zip || '').replace(/\D/g,'').slice(0,5); }
-      if (s.seg){ setSeg('ccMode', s.seg.ccMode||'itemize'); setSeg('taxMode', s.seg.taxMode||'pct'); setSeg('cmpMode', s.seg.cmpMode||'mine'); setIncomePer(s.seg.incomePer||'yr', false); setInsPer(s.seg.insPer||'yr', false); }
+      if (s.seg){ setSeg('ccMode', s.seg.ccMode||'itemize'); setSeg('taxMode', s.seg.taxMode||'pct'); setSeg('cmpMode', s.seg.cmpMode||'mine'); setIncomePer(s.seg.incomePer||'yr', false); setInsPer(s.seg.insPer||'mo', false); }
       if (s.downDriver) downDriver = s.downDriver;
       if (s.loanType && TYPES[s.loanType]) loanType = s.loanType;
       if (s.rateCustom) rateCustom = Object.assign(rateCustom, s.rateCustom);
