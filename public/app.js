@@ -365,7 +365,8 @@
   // and the agency's posted rate for that program fills the Rate box until the buyer types their own quote.
   let preRateAuto = false, preLenderListId = '';
   function progLenderList(){ const id = dpaSel && dpaSel.details && dpaSel.details.lenderList; return id && DPA.lenderLists ? Object.assign({ id }, DPA.lenderLists[id] || {}) : null; }
-  function postedRate(type){ const r = dpaSel && dpaSel.details && dpaSel.details.agencyRates; return r && r[type] > 0 ? r : null; }
+  // posted rates change often: only use ones dated within the last 21 days
+  function postedRate(type){ const r = dpaSel && dpaSel.details && dpaSel.details.agencyRates; if (!(r && r[type] > 0)) return null; const age = (Date.now() - new Date((r.date || '1970-01-01') + 'T12:00:00')) / 864e5; return age <= 21 ? r : null; }
   function preAutofill(){
     const on = $('preOn').checked, type = $('preType').value, r = on ? postedRate(type) : null, box = $('preRate');
     if (r && (preRateAuto || !box.value.trim())){ box.value = String(r[type]); preRateAuto = true; }
