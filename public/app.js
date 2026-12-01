@@ -110,6 +110,8 @@
     const cr = $('confReset'); if (cr) cr.onclick = () => { confCustom = false; zipBlock.confLimit = true; delete zipFill.confLimit; applyMarket(); syncVis(); calc(); };
     $('fhaLimitHint').textContent = `${yr} (${uTxt}): ${fmt0(fl.floor)} in most counties, up to ${fmt0(fl.ceil)} in high-cost areas. Leave blank unless your loan is near that; your lender can confirm your county's limit.`;
   }
+  // date and time in Eastern time, e.g. "Nov 28, 2026, 12:41 AM ET"
+  const fmtDateTimeET = iso => { try { const d = new Date(iso); if (isNaN(d)) return iso; return d.toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'}) + ' ET'; } catch(e){ return iso; } };
   const fmtDate = d => { try { return new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}); } catch(e){ return d; } };
   function renderRateInfo(){
     const yrs = +$('term').value;
@@ -122,7 +124,7 @@
     document.querySelectorAll('.rh a[data-t]').forEach(a => a.onclick = () => { rateCustom[a.dataset.t] = false; applyMarket(); syncVis(); calc(); });
     const src = CFG.rateSource, bm = CFG.benchmark;
     $('rateStatus').innerHTML = (online
-        ? `<span class="live"></span>Live rates as of <b>${fmtDate(CFG.asOf)}</b> — <a href="${src.url}" target="_blank" rel="noopener" style="color:var(--accent)">${src.name}</a>`
+        ? `<span class="live"></span>Live rates as of <b>${fmtDate(CFG.asOf)}</b>${CFG.updatedAt ? ` · updated <b>${fmtDateTimeET(CFG.updatedAt)}</b>` : ''} — <a href="${src.url}" target="_blank" rel="noopener" style="color:var(--accent)">${src.name}</a>`
         : `<span class="live off"></span>Offline copy — rates saved <b>${fmtDate(CFG.asOf)}</b>. Open the online version for today's numbers.`)
       + (bm ? ` · Freddie Mac weekly avg ${bm.conv30}% (${fmtDate(bm.date)})` : '');
     const P = CFG.program, mipL = P.fha.mip.long.std, vf = P.va.fee;
