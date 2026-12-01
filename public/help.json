@@ -251,7 +251,7 @@
   },
   "preLender": {
    "title": "Lender",
-   "text": "The lender that pre-approved you. Its name shows next to the rate, so you can tell your quote from the market average."
+   "text": "The lender that pre-approved you. After you pick an assistance program, this lists that program's participating lenders from the agency's own list; pick yours, or choose \"Other lender\" and type the name. Some agencies only offer a lender search on their site — the link takes you there."
   },
   "preType": {
    "title": "Loan type",
@@ -279,7 +279,7 @@
   },
   "preRate": {
    "title": "Rate",
-   "text": "The interest rate on page 1 of your Loan Estimate or your rate lock. It replaces the market average for that loan type.",
+   "text": "After you pick an assistance program, this fills in the rate the agency currently posts for that program and loan type, when it publishes one. Your lender's quote can differ — type the rate from page 1 of your Loan Estimate or your rate lock to use it instead. It replaces the market average for that loan type.",
    "link": {
     "label": "CFPB: Loan Estimate explained",
     "url": "https://www.consumerfinance.gov/owning-a-home/loan-estimate/"
