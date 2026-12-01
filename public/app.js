@@ -1130,7 +1130,7 @@
   let skipItems = false;
   function calcNoItems(){ skipItems = true; try { calc(); } finally { skipItems = false; } }
   function renderCompare(S){
-    const res = ['fha','va','conv'].map(t => compute(t, S, segState.cmpMode==='min' ? { atMin:true } : { bumpToMin:true }));
+    const res = ['fha','conv','va'].map(t => compute(t, S, segState.cmpMode==='min' ? { atMin:true } : { bumpToMin:true }));
     const best = (key, lowIsBest=true) => { const vals = res.map(r => r[key]); const b = lowIsBest ? Math.min(...vals) : Math.max(...vals); return vals.map(v => Math.abs(v-b) < 0.5); };
     const miEnds = r => r.type==='va' ? 'No monthly MI' : r.type==='fha' ? (r.miLife ? 'Life of loan' : `After ${CFG.program.fha.mipYearsIfDown10} yrs`) : (r.miRate ? `~Year ${Math.ceil(r.pmiEnd/12)}` : 'No PMI');
     res.forEach(r => { r.cost5 = r.int5 + r.mi5 + r.uf; r.totLife = r.totInt + r.totMi + r.uf; });
