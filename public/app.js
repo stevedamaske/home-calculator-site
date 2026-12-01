@@ -354,7 +354,7 @@
     if (!$('preOn').checked) return null;
     const pts = $('prePoints').value.trim();
     return { type: $('preType').value, rate: num($('preRate')), points: pts === '' ? null : Math.max(0, num($('prePoints'))),
-      amt: num($('preAmt')), kind: $('preAmtKind').value, dpa: $('preProg').value ? num($('preDpa')) : 0, cc: num($('preCC')), lender: $('preLender').value.trim() };
+      amt: num($('preAmt')), kind: $('preAmtKind').value, dpa: $('preProg').value && !preDpaAuto ? num($('preDpa')) : 0, cc: num($('preCC')), lender: $('preLender').value.trim() };
   }
   const preSet = { rate:null, points:false, cc:false, dpa:false };
   function preLock(){
@@ -377,6 +377,8 @@
   }
   // "Assistance program" dropdown: the same programs the assistance card shows for the chosen state / city
   let preProgHtml = '';
+  // "Assistance approved" fills in from the chosen program's amount until the buyer types their own approved figure
+  let preDpaAuto = false;
   function populatePreProg(){
     const sel = $('preProg'), st = DPA.states[$('dpaState').value], area = $('dpaArea').value;
     const opt = p => `<option value="${escR(p.id)}">${escR(p.name)}${forType(p) ? '' : ` (not for ${LT_LBL[loanType]})`}${p.status==='paused' ? ' (paused)' : ''}</option>`;
@@ -393,6 +395,11 @@
     if (h !== preProgHtml){ sel.innerHTML = h; preProgHtml = h; }
     sel.value = want;
     $('preDpa').disabled = !sel.value;
+    const box = $('preDpa'), hint = $('preDpaHint');
+    if ($('preOn').checked && dpaSel && (preDpaAuto || !box.value.trim())){
+      box.value = $('dpaAmt').value; preDpaAuto = true;
+    } else if (preDpaAuto && !dpaSel){ box.value = ''; preDpaAuto = false; }
+    hint.textContent = !sel.value ? '' : preDpaAuto ? "Filled in from the program's terms. Type the amount on your approval to use it instead." : num(box) > 0 ? 'Your approved amount — used in place of the program estimate.' : '';
   }
   function clearPreapproval(){
     if (preSet.rate) rateCustom[preSet.rate] = false;
@@ -404,7 +411,7 @@
   }
   function useProgram(id){
     const p = findProg(id); if (!p) return;
-    if (dpaSel && dpaSel.id !== p.id) $('preDpa').value = '';   // an approved amount belongs to the program it was approved for
+    if (dpaSel && dpaSel.id !== p.id){ $('preDpa').value = ''; preDpaAuto = false; }   // an approved amount belongs to the program it was approved for
     dpaSel = p;
     $('dpaType').value = p.type;
     if (p.forgiveYears) $('dpaForgive').value = p.forgiveYears;
@@ -1242,6 +1249,7 @@
     else clearPreapproval();
   });
   $('preType').addEventListener('change', () => { setType($('preType').value, true); });
+  $('preDpa').addEventListener('input', () => { preDpaAuto = false; });
   $('preProg').addEventListener('change', () => {
     const v = $('preProg').value;
     if (v && v !== 'other') useProgram(v);
@@ -1305,7 +1313,7 @@
 
   function save(){
     try {
-      const s = { ver: CODE_VER, at: Date.now(), zip: { fill: zipFill, block: zipBlock, sel: zipSel }, seg:segState, downDriver, loanType, rateCustom, confCustom, dpaSel: dpaSel && dpaSel.id, items: ITEMS, v:{} };
+      const s = { ver: CODE_VER, at: Date.now(), preDpaAuto, zip: { fill: zipFill, block: zipBlock, sel: zipSel }, seg:segState, downDriver, loanType, rateCustom, confCustom, dpaSel: dpaSel && dpaSel.id, items: ITEMS, v:{} };
       inputs.forEach(el => s.v[el.id] = el.type==='checkbox' ? el.checked : el.value);
       localStorage.setItem(STORE, JSON.stringify(s));
     } catch(e){}
@@ -1326,6 +1334,7 @@
       if (s.downDriver) downDriver = s.downDriver;
       if (s.loanType && TYPES[s.loanType]) loanType = s.loanType;
       if (s.rateCustom) rateCustom = Object.assign(rateCustom, s.rateCustom);
+      preDpaAuto = !!s.preDpaAuto;
       if (typeof s.confCustom==='boolean') confCustom = s.confCustom;
       if (s.v && s.v.dpaArea) pendingArea = s.v.dpaArea;
       if (s.dpaSel){ dpaSel = findProg(s.dpaSel); if (!dpaSel) pendingSel = s.dpaSel; }   // newer programs only exist in dpa.json, which loads later
