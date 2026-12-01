@@ -6,7 +6,7 @@ FHA, VA and conventional purchase calculator with live market rates, rate buydow
 public/index.html   the calculator page (HTML and CSS)
 public/app.js       the calculator code (kept out of the page so the CSP can block inline scripts)
 public/rates.json   market rates + FHA/VA/conventional rules
-public/dpa.json     down payment assistance programs
+public/dpa.json     down payment assistance programs, with each program's requirements and lender info ("details")
 public/help.json    text and links for the ⓘ explanations
 public/_headers     security headers (incl. Content-Security-Policy); JSON never cached
 wrangler.jsonc      static-assets config and custom domain (no Worker code)

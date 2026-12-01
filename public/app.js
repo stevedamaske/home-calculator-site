@@ -191,14 +191,68 @@
     pendingArea = '';
   }
   // How well a program fits what the user entered: open, right loan type, credit high enough.
+  // The buyer's numbers that program limits are checked against (null when not entered).
+  function buyerNums(){
+    const inc = num($('income')), yr = inc > 0 ? (segState.incomePer==='yr' ? inc : inc*12) : null;
+    const price = num($('price')) || null, units = +$('units').value || 1;
+    const R = LAST && LAST.R, S = LAST && LAST.S;
+    const dti = R && S && S.income > 0 ? (R.monthly + S.debts) / S.income * 100 : null;
+    return { income: yr, price, units, dti };
+  }
+  // Program limits vs the buyer's numbers. Price caps are checked on 1-unit homes only (2–4 unit caps are higher).
+  function limitChecks(p){
+    const d = p.details || {}, b = buyerNums();
+    return {
+      okIncome: !(d.incomeMax > 0 && b.income != null && b.income > d.incomeMax),
+      okPrice: !(d.priceMax > 0 && b.price != null && b.units === 1 && b.price > d.priceMax),
+      okDti: !(d.maxDti > 0 && b.dti != null && b.dti > d.maxDti + 0.05), b, d };
+  }
   function progFit(p){
     const credit = +$('credit').value, lts = p.loanTypes || ['fha','va','conv','usda'];
     const open = p.status!=='paused' && p.status!=='upcoming';
     const okType = lts.includes(loanType), okCredit = !p.minCredit || credit >= p.minCredit, okFirst = !p.firstTimeOnly || $('firstTime').checked;
+    const L = limitChecks(p), okLimits = L.okIncome && L.okPrice && L.okDti;
     const amt = progAmount(p);
-    return { fits: open && okType && okCredit && okFirst, open, okType, okCredit, okFirst,
-      tier: (open?8:0) + (okType?4:0) + (okFirst?2:0) + (okCredit?1:0),
+    return { fits: open && okType && okCredit && okFirst && okLimits, open, okType, okCredit, okFirst, okLimits, okIncome: L.okIncome, okPrice: L.okPrice, okDti: L.okDti,
+      tier: (open?16:0) + (okType?8:0) + (okFirst?4:0) + (okCredit?2:0) + (okLimits?1:0),
       value: amt||0 };
+  }
+  const openReqs = new Set();   // which "Requirements & lenders" sections the user has opened (kept across re-renders)
+  // recorded on click (before the browser flips it) so a re-render right after can't lose it; Enter/Space on a summary also fires click
+  $('dpaAvail').addEventListener('click', e => {
+    const s = e.target.closest && e.target.closest('details.reqd > summary'); if (!s) return;
+    const id = s.parentElement.dataset.req; s.parentElement.open ? openReqs.delete(id) : openReqs.add(id);
+  });
+  const escR = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const safeUrl = u => /^https:\/\//.test(u||'') ? escR(u) : '';
+  // Up-front requirement chips plus an expandable section with the full requirements and lender info.
+  function reqHtml(p){
+    const d = p.details; if (!d) return '';
+    const L = limitChecks(p), b = L.b, chips = [];
+    if (d.incomeMax > 0) chips.push(L.okIncome ? `<span class="chip">Income ≤ ${fmt0(d.incomeMax)}</span>` : `<span class="chip b">Income over ${fmt0(d.incomeMax)} limit</span>`);
+    if (d.priceMax > 0) chips.push(L.okPrice ? `<span class="chip">Price ≤ ${fmt0(d.priceMax)}${b.units>1?' (1 unit)':''}</span>` : `<span class="chip b">Price over ${fmt0(d.priceMax)} limit</span>`);
+    if (d.maxDti > 0) chips.push(L.okDti ? `<span class="chip">DTI ≤ ${d.maxDti}%</span>` : `<span class="chip b">DTI over ${d.maxDti}% max</span>`);
+    if (d.education === true) chips.push('<span class="chip">Homebuyer class required</span>');
+    if (d.contribAmt > 0 || d.contribPct > 0) chips.push(`<span class="chip">You put in ${[d.contribAmt>0?fmt0(d.contribAmt):'', d.contribPct>0?d.contribPct+'% of price':''].filter(Boolean).join(' or ')}</span>`);
+    if (d.firstMortgage === true) chips.push(`<span class="chip">Must use ${escR(p.agency)}'s first mortgage</span>`);
+    if (d.lenderRequired === true){
+      const u = safeUrl(d.lenderUrl), n = d.lenderCount > 0 ? ` · ${d.lenderCount} lenders` : '';
+      chips.push(u ? `<a class="chip t" href="${u}" target="_blank" rel="noopener noreferrer">Approved lender required${n} ↗</a>` : `<span class="chip">Approved lender required${n}</span>`);
+    }
+    const rows = [];
+    const row = (k, v) => { if (v) rows.push(`<dt>${k}</dt><dd>${v}</dd>`); };
+    row('Income', escR(d.incomeText || (d.incomeMax > 0 ? 'Up to ' + fmt0(d.incomeMax) : '')));
+    row('Price', escR(d.priceText || (d.priceMax > 0 ? 'Up to ' + fmt0(d.priceMax) : '')));
+    row('Max DTI', d.maxDti > 0 ? d.maxDti + '% of gross income' + (b.dti != null ? ` (yours: ${b.dti.toFixed(1)}%)` : '') : '');
+    row('Homebuyer class', escR(d.educationText || (d.education === true ? 'Required' : d.education === false ? 'Not required' : '')));
+    row('Your own cash', escR(d.contribText));
+    row('First mortgage', escR(d.firstMortgageText || (d.firstMortgage === false ? 'Any eligible lender\u2019s loan' : '')));
+    const lu = safeUrl(d.lenderUrl);
+    row('Lenders', escR(d.lenderText || (d.lenderRequired === true ? 'Use an approved lender' : '')) + (d.lenderCount > 0 ? ` (${d.lenderCount} on the list)` : '') + (lu ? ` <a href="${lu}" target="_blank" rel="noopener noreferrer">Find a lender</a>` : ''));
+    if (Array.isArray(d.otherReqs) && d.otherReqs.length) row('Also', '<ul>' + d.otherReqs.map(x => `<li>${escR(x)}</li>`).join('') + '</ul>');
+    const su = safeUrl(d.sourceUrl);
+    const foot = (d.checked ? `Checked with ${p.group==='lender'?'lender':'agency'} ${fmtDate(d.checked)}` : 'From program guides — confirm with the agency') + (su ? ` · <a href="${su}" target="_blank" rel="noopener noreferrer">Source</a>` : '');
+    return (chips.length ? `<div class="chips req">${chips.join('')}</div>` : '') + (rows.length ? `<details class="reqd" data-req="${escR(p.id)}"${openReqs.has(p.id)?' open':''}><summary>Requirements &amp; lenders</summary><dl>${rows.join('')}</dl><div class="hint">${foot}</div></details>` : '');
   }
   function sortByFit(list){
     return list.map((p,i) => ({ p, i, f: progFit(p) }))
@@ -230,6 +284,7 @@
         <div class="act"><a href="${p.url}" target="_blank" rel="noopener">Details</a>${usable ? `<button class="btn sm ${sel?'':'primary'}" data-use="${p.id}">${sel?'Using':'Use'}</button>` : ''}</div></div>
       <div class="amt">${p.amountText}${amt!=null && p.amount.pct!=null ? ` — <b>${fmt0(amt)}</b> on this home` : ''}</div>
       <div class="chips">${chips.join('')}</div>
+      ${reqHtml(p)}
       ${p.notes ? `<div class="nt">${p.notes}</div>` : ''}
     </div>`;
   }
@@ -259,11 +314,13 @@
       const where = area ? `${area}, ${st.name}` : st.name;
       const hasLocalOpts = Object.keys(st.local||{}).length && !area;
       const toggle = otherTypes.length ? `<button type="button" class="btn sm" id="dpaOtherTypes" style="margin:0 0 10px">${dpaShowOtherTypes ? `Hide programs for other loan types` : `Show ${otherTypes.length} program${otherTypes.length>1?'s':''} for other loan types`}</button>` : '';
-      $('dpaAvail').innerHTML = `<div class="avail">${open.length ? `<b>${open.length} program${open.length>1?'s':''}</b> for ${lt} loans in ${where}.` : `No open state or local programs for ${lt} loans listed for ${where}.`}${open.length && nFit < open.length ? ` ${nFit ? nFit : 'None'} fit${nFit===1?'s':''} your credit score${$('firstTime').checked?'':' and repeat-buyer status'}.` : ''}${hasLocalOpts ? ' Pick your city or county for local programs.' : ''}<div class="hint" style="margin-top:2px">Showing programs that take ${lt} loans; switch the loan type at the top to see that type's programs. Sorted by the most assistance on this home for your credit score and first-time status. Programs that don't fit are greyed out at the bottom.</div></div>
+      const pl = $('dpaAvail').querySelector('.proglist'), keepScroll = pl ? pl.scrollTop : 0;
+      $('dpaAvail').innerHTML = `<div class="avail">${open.length ? `<b>${open.length} program${open.length>1?'s':''}</b> for ${lt} loans in ${where}.` : `No open state or local programs for ${lt} loans listed for ${where}.`}${open.length && nFit < open.length ? ` ${nFit ? nFit : 'None'} fit${nFit===1?'s':''} your credit score${$('firstTime').checked?'':', repeat-buyer status'} and the program's income, price and DTI limits.` : ''}${hasLocalOpts ? ' Pick your city or county for local programs.' : ''}<div class="hint" style="margin-top:2px">Showing programs that take ${lt} loans; switch the loan type at the top to see that type's programs. Sorted by the most assistance on this home for your credit score, first-time status and (where entered) income, price and DTI. Programs that don't fit are greyed out at the bottom. Open "Requirements &amp; lenders" on a program for its full rules.</div></div>
         <div class="proglist">${sortByFit(shown).map(p => progCard(p, scope.get(p.id))).join('')}</div>
         ${toggle}
         <div class="hint" style="margin:-2px 0 12px">${DPA.note || ''}</div>`;
       if ($('dpaOtherTypes')) $('dpaOtherTypes').onclick = () => { dpaShowOtherTypes = !dpaShowOtherTypes; renderDpa(); };
+      const npl = $('dpaAvail').querySelector('.proglist'); if (npl) npl.scrollTop = keepScroll;
     }
     $('dpaAvail').querySelectorAll('[data-use]').forEach(b => b.onclick = () => useProgram(b.dataset.use));
     if (dpaSel){
@@ -951,7 +1008,6 @@
     syncDown();
     applyProgram();
     renderRateInfo();
-    renderDpa();
     syncPressed();
     const S = readInputs();
     $('results').classList.toggle('noprice', !(S.price > 0));
@@ -1051,6 +1107,7 @@
       R.yearsRows.map(o => `<tr class="${o.miEnd?'miend':''}"><td>${o.y}</td><td>${fmt0(o.yp)}</td><td>${fmt0(o.yi)}</td>${miHead?`<td>${fmt0(o.ym)}</td>`:''}<td>${fmt0(o.bal)}</td></tr>`).join('');
 
     LAST = { S, R };
+    renderDpa();
     renderCompare(S);
 
     lastSummary = [
