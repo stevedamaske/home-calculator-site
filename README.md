@@ -1,26 +1,51 @@
 # Home Purchase Calculator — itoowouldlikeahouse.com
 
-FHA, VA and conventional purchase calculator with live market rates, rate buydowns, buyer and seller closing costs, and down payment assistance for all 50 states plus DC. Static site, no server code, on Cloudflare's free plan.
+FHA, conventional and VA purchase calculator with live market rates, rate buydowns, buyer and seller closing costs, down payment assistance for all 50 states plus DC (with each program's requirements, participating lenders and posted rates), an optional lender pre-approval section, and ZIP-code lookup of county loan limits and property tax. Static site, no server code, on Cloudflare's free plan.
 
 ```
 public/index.html   the calculator page (HTML and CSS)
 public/app.js       the calculator code (kept out of the page so the CSP can block inline scripts)
-public/rates.json   market rates + FHA/VA/conventional rules
-public/dpa.json     down payment assistance programs, with each program's requirements and lender info ("details")
+public/theme.js     light/dark switch
+public/rates.json   market rates + FHA/VA/conventional rules and loan limits
+public/dpa.json     down payment assistance programs, requirements, lender lists, posted program rates
+public/geo.json     ZIP → county map with county loan limits and property-tax estimates (built by a workflow)
 public/help.json    text and links for the ⓘ explanations
 public/_headers     security headers (incl. Content-Security-Policy); JSON never cached
+scripts/geo/        builds geo.json (build_geo.py) — run only by the "ZIP and county data" workflow
+scripts/browser-check/check.mjs   smoke test in Chromium, Firefox and WebKit
+.github/workflows/  geo-data.yml (Jan 3 and Dec 18), browser-check.yml (every push to public/)
 wrangler.jsonc      static-assets config and custom domain (no Worker code)
 deploy.sh           optional manual deploy from a computer
 ```
 
 ## How it deploys
-Cloudflare Workers Builds is connected to this repo. Every push to `main` deploys automatically to itoowouldlikeahouse.com — nothing to run locally.
+Cloudflare Workers Builds is connected to this repo. Every push to `main` deploys automatically to itoowouldlikeahouse.com — nothing to run locally. `www.itoowouldlikeahouse.com` redirects to the bare domain (a proxied DNS record plus a Cloudflare Redirect Rule, set up in the Cloudflare dashboard, not in this repo).
+
+There is also a copy of the calculator as a private Claude artifact. It's a single-file version of the page (the script inlined) that loads the same four data files; page changes are made to both copies.
 
 ## Data refresh
-A scheduled Claude task runs every Friday at 5:15 PM ET. It updates `public/rates.json`, `public/dpa.json` and `public/help.json` (link checks and rule changes in the ⓘ explanations), commits them to `main` as "Data refresh YYYY-MM-DD", and Cloudflare redeploys. It never changes `index.html`, `app.js` or any other file.
+A scheduled Claude task runs once a week — Fridays at 4:20 PM ET, or Thursday in a holiday week (after Mortgage News Daily's ~4 PM daily index). It:
+- updates market rates and the Freddie Mac weekly average in `rates.json`, and FHA/VA/conforming rules when they officially change;
+- re-checks 10 states' assistance programs against the agencies' own sites (amounts, terms, loan types, requirements, lender lists), refreshes every program's posted agency rate, confirms loan types for programs that don't publish them, and re-checks the bank lender grants;
+- checks the links and rule wording in `help.json`;
+- triggers the geo workflow if `geo.json` is behind for the year;
+- commits `rates.json`, `dpa.json` and `help.json` to `main` as "Data refresh YYYY-MM-DD" (Cloudflare redeploys) and publishes the same files to the artifact.
+
+It never changes `index.html`, `app.js`, `geo.json` or any other file.
+
+## dpa.json
+- `states.{XX}`: `programs` (statewide), `local` (city/county programs by area name) and `areaCounties` (county FIPS codes for each local area, so the ZIP field can pick it); `national` holds nationwide and bank programs.
+- Each program has its amount and terms (`amount`, `type`, `forgiveYears`, `rate`, `termYears`), eligibility (`firstTimeOnly`, `minCredit`, `loanTypes`), `status` and provenance (`verified` = checked on the agency's own site that day).
+- `loanTypes` lists only the first-mortgage types the agency allows — the page hides a program when the chosen loan type isn't in it. `loanTypesUnconfirmed: true` marks programs whose agency doesn't say; the page shows "Loan types not published — ask if … works".
+- `details`: income/price limits, max DTI, homebuyer class, buyer contribution, required first mortgage, lender rules, other requirements and source. The page shows these as tags and a "Requirements & lenders" section, and treats a program as not fitting when the buyer's income, price or DTI is over a limit.
+- `details.lenderList` points to a top-level `lenderLists` entry (the agency's participating-lender list: `url`, `asOf`, `names` or `null` when the agency only offers a search); `details.agencyRates` holds the agency's posted rate for the program by loan type, with its date. Posted rates more than 21 days old aren't used.
+
+## Lender pre-approval
+An optional card under Down payment assistance. Picking an assistance program there selects it in the assistance list too, fills in the approved amount, turns Lender into a dropdown of that program's participating lenders, and fills Rate with the agency's posted rate. Anything the buyer types (their approved amount, rate, points, closing costs from the Loan Estimate) replaces the estimates; unchecking the box puts the market estimates back. A quoted rate is treated as already including its points.
 
 ## Caching
-- `index.html` and `app.js`: Cloudflare's default `Cache-Control: public, max-age=0, must-revalidate` — browsers check for a new version on every load, so a deploy shows up on the next visit.
+- `index.html`: Cloudflare's default `Cache-Control: public, max-age=0, must-revalidate`, so a deploy shows up on the next visit.
+- `app.js` and `theme.js` are loaded with a content version (`app.js?v=<first 10 characters of its sha256>`) and must revalidate — **after editing `app.js` or `theme.js`, update its `?v=` in `index.html`**.
 - `*.json`: `Cache-Control: no-cache` from `public/_headers`, and the page also fetches them with `cache: 'no-store'` — rates and programs are always the latest deployed copy.
 
 Check the live headers:
@@ -30,7 +55,7 @@ curl -sI https://itoowouldlikeahouse.com/rates.json | grep -i cache-control
 ```
 
 ## ⓘ explanations
-Tapping the ⓘ next to a field opens a short explanation with a link to an official source (CFPB, VA, HUD, FHFA). The wording lives in `public/help.json`; numbers written as `{{token}}` (FHA MIP, upfront MIP, VA funding fee, conforming limit, seller-concession cap) are filled in from `rates.json` and the current inputs. Editing `help.json` doesn't reset saved inputs. A copy is built into `app.js` as a fallback.
+Tapping the ⓘ next to a field opens a short explanation with a link to an official source (CFPB, VA, HUD, FHFA, Census). The wording lives in `public/help.json`; numbers written as `{{token}}` (FHA MIP, upfront MIP, VA funding fee, conforming limit, seller-concession cap) are filled in from `rates.json` and the current inputs. Editing `help.json` doesn't reset saved inputs. A copy is built into `app.js` as a fallback — when adding an item, add it to both, and map the field to its key in `HELP_BY_INPUT` in `app.js`.
 
 ## Saved inputs
 A visitor's inputs are kept only in their own browser (localStorage key `home-calc-v3`; no cookies, nothing on the server). They are cleared automatically when:
@@ -43,7 +68,7 @@ A short notice tells the visitor why their inputs were reset.
 Set in `public/_headers`. Scripts may only load from this site (`script-src 'self'`), so never add inline `<script>` blocks or `onclick="…"` attributes — put code in `app.js`. Inline styles are still allowed.
 
 ## Making changes
-Edit files in `public/`, commit and push to `main` (or merge a pull request). Cloudflare deploys within a minute or two.
+Edit files in `public/`, commit and push to `main` (or merge a pull request). Cloudflare deploys within a minute or two, and the browser-check workflow runs the page in Chromium, Firefox and WebKit at desktop and phone sizes. To run it locally: `npm i playwright && npx playwright install && node scripts/browser-check/check.mjs` (`ONLY=chromium` limits it to one engine).
 
 ## Manual deploy (optional)
 If Cloudflare's GitHub build is ever disconnected: install Node (`brew install node`), then run `./deploy.sh` (first time: `./deploy.sh --login`). It validates the JSON files and deploys `public/` with Wrangler.
