@@ -333,6 +333,7 @@
       $('dpaUsing').innerHTML = `<span>Using <b>${dpaSel.name}</b>${!forType(dpaSel) ? ` — not available with ${LT_LBL[loanType]} loans, so it isn't counted`:(preInfo()||{}).dpa > 0 ? ' — amount approved by your lender':dpaSel._capped?' — capped at what you need (down payment + closing costs)':dpaSel.amount.pct!=null?' — updates with price':''}</span><a id="dpaClear">Remove</a>`;
       $('dpaClear').onclick = () => { dpaSel = null; $('dpaAmt').value = '0'; syncVis(); calc(); };
     } else $('dpaUsing').classList.add('hide');
+    populatePreProg();
   }
   function applyProgram(){
     if (!dpaSel) return;
@@ -353,7 +354,7 @@
     if (!$('preOn').checked) return null;
     const pts = $('prePoints').value.trim();
     return { type: $('preType').value, rate: num($('preRate')), points: pts === '' ? null : Math.max(0, num($('prePoints'))),
-      amt: num($('preAmt')), kind: $('preAmtKind').value, dpa: num($('preDpa')), cc: num($('preCC')), lender: $('preLender').value.trim() };
+      amt: num($('preAmt')), kind: $('preAmtKind').value, dpa: $('preProg').value ? num($('preDpa')) : 0, cc: num($('preCC')), lender: $('preLender').value.trim() };
   }
   const preSet = { rate:null, points:false, cc:false, dpa:false };
   function preLock(){
@@ -374,6 +375,25 @@
     else if (preSet.dpa && !(P.dpa > 0) && !dpaSel){ $('dpaAmt').value = '0'; preSet.dpa = false; }
     preLock();
   }
+  // "Assistance program" dropdown: the same programs the assistance card shows for the chosen state / city
+  let preProgHtml = '';
+  function populatePreProg(){
+    const sel = $('preProg'), st = DPA.states[$('dpaState').value], area = $('dpaArea').value;
+    const opt = p => `<option value="${escR(p.id)}">${escR(p.name)}${forType(p) ? '' : ` (not for ${LT_LBL[loanType]})`}${p.status==='paused' ? ' (paused)' : ''}</option>`;
+    let h = '<option value="">No assistance</option>', ids = [];
+    const group = (label, list) => { const l = list.filter(p => (p.status!=='paused' && forType(p)) || (dpaSel && dpaSel.id===p.id)); if (!l.length) return; ids.push(...l.map(p => p.id)); h += `<optgroup label="${escR(label)}">${l.map(opt).join('')}</optgroup>`; };
+    if (st){
+      if (area) group(area, st.local[area] || []);
+      group(`Statewide · ${st.name}`, st.programs);
+      group('Nationwide', DPA.national || []);
+    } else h += '<option value="" disabled>Pick your state under Down payment assistance first</option>';
+    if (dpaSel && !ids.includes(dpaSel.id)) h += `<optgroup label="Selected">${opt(dpaSel)}</optgroup>`;
+    h += '<option value="other">Another program (not listed)</option>';
+    const want = dpaSel ? dpaSel.id : (sel.value === 'other' ? 'other' : '');
+    if (h !== preProgHtml){ sel.innerHTML = h; preProgHtml = h; }
+    sel.value = want;
+    $('preDpa').disabled = !sel.value;
+  }
   function clearPreapproval(){
     if (preSet.rate) rateCustom[preSet.rate] = false;
     if (preSet.points) $('points').value = '0';
@@ -384,6 +404,7 @@
   }
   function useProgram(id){
     const p = findProg(id); if (!p) return;
+    if (dpaSel && dpaSel.id !== p.id) $('preDpa').value = '';   // an approved amount belongs to the program it was approved for
     dpaSel = p;
     $('dpaType').value = p.type;
     if (p.forgiveYears) $('dpaForgive').value = p.forgiveYears;
@@ -1221,6 +1242,11 @@
     else clearPreapproval();
   });
   $('preType').addEventListener('change', () => { setType($('preType').value, true); });
+  $('preProg').addEventListener('change', () => {
+    const v = $('preProg').value;
+    if (v && v !== 'other') useProgram(v);
+    else { dpaSel = null; $('dpaAmt').value = v === 'other' && num($('preDpa')) > 0 ? $('preDpa').value : '0'; syncVis(); calc(); }
+  });
   $('dpaType').addEventListener('change', () => { if (dpaSel && $('dpaType').value!==dpaSel.type) dpaSel = null; });
   $('term').addEventListener('change', applyMarket);
   const inputs = [...document.querySelectorAll('input, select')].filter(el => el.id);
