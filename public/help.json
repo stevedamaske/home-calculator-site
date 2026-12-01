@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-11-28",
+ "updatedAt": "2026-11-30",
  "items": {
   "price": {
    "title": "Purchase price",
@@ -212,6 +212,14 @@
   "dpaAmt": {
    "title": "Assistance amount",
    "text": "{{dpaCalc}}"
+  },
+  "firstTime": {
+   "title": "First-time buyer",
+   "text": "Most programs count you as a first-time buyer if you haven't owned the home you live in at any point in the last 3 years — including a home you bought earlier and still own. You can usually still qualify if you're a single parent or displaced homemaker who only owned a home with a former spouse, or if your only home was a mobile home not on a permanent foundation. Some programs use a different window (12 or 24 months, or never owned) and many waive the rule for veterans or homes in targeted areas — see each program's notes and requirements. Leave this unchecked to see only programs open to repeat buyers.",
+   "link": {
+    "label": "HUD: first-time homebuyer definition",
+    "url": "https://answers.hud.gov/FHA/s/article/How-does-HUD-define-a-first-time-homebuyer"
+   }
   }
  }
 }
