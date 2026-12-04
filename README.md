@@ -24,7 +24,7 @@ Cloudflare Workers Builds is connected to this repo. Every push to `main` deploy
 There is also a copy of the calculator as a private Claude artifact. It's a single-file version of the page (the script inlined) that loads the same four data files; page changes are made to both copies.
 
 ## Data refresh
-A scheduled Claude task runs once a week — Fridays at 4:20 PM ET, or Thursday in a holiday week (after Mortgage News Daily's ~4 PM daily index). It:
+A scheduled Claude task runs once a week — Fridays at 5:15 PM ET, or Thursday in a holiday week (after Mortgage News Daily's ~4 PM daily index). It:
 - updates market rates and the Freddie Mac weekly average in `rates.json`, and FHA/VA/conforming rules when they officially change;
 - re-checks 10 states' assistance programs against the agencies' own sites (amounts, terms, loan types, requirements, lender lists), refreshes every program's posted agency rate, confirms loan types for programs that don't publish them, and re-checks the bank lender grants;
 - checks the links and rule wording in `help.json`;
