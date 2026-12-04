@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-11-30",
+ "updatedAt": "2026-12-04",
  "items": {
   "price": {
    "title": "Purchase price",
@@ -34,7 +34,7 @@
    "text": "The largest base loan FHA will insure in your county. Most counties use the national minimum and high-cost areas go higher. It's optional: enter your county's limit (your lender can tell you) to get a warning if your loan is over.",
    "link": {
     "label": "HUD FHA loan limits notice",
-    "url": "https://www.hud.gov/sites/dfiles/hudclips/documents/2025-23hsgml.pdf"
+    "url": "https://www.hud.gov/news/hud-no-26-103"
    }
   },
   "confLimit": {
