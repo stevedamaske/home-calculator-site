@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-04T16:35:10-05:00",
+ "updatedAt": "2026-12-04T17:45:57-05:00",
  "deepState": null,
  "note": "Programs marked “Checked with agency” (316 of 355) were confirmed on the agency’s or lender’s own site on that date; the rest come from current state guides and are re-checked against each agency on a rolling weekly basis. Lender grants apply only in the lender’s eligible areas. Always confirm amounts and eligibility with the program. Local lists cover each state’s largest cities and counties and can miss smaller programs; a few city websites (for example Portland, Maine) block automated checks, so also ask your city or county housing office.",
  "national": [
@@ -5726,7 +5726,7 @@
      "agency": "IHCDA",
      "url": "https://www.in.gov/ihcda/homebuyers/programs",
      "type": "deferred",
-     "amountText": "Up to 4% of price (IHCDA homebuyers page, Dec 2026; the 05/2026 lender matrix and Feb 2026 guide said 5%)",
+     "amountText": "Up to 4% of price",
      "amount": {
       "max": null,
       "pct": 4,
@@ -5762,7 +5762,7 @@
        "Single-family, townhome, PUD, approved condo or affixed double-wide",
        "Repaid in full on sale, refinance or payoff"
       ],
-      "sourceUrl": "https://www.in.gov/ihcda/homebuyers/",
+      "sourceUrl": "https://www.in.gov/ihcda/files/HOD-Universal-Program-Guide-Final+10.30.26.1.pdf",
       "checked": "2026-12-04",
       "lenderList": "in-ihcda"
      }
@@ -15849,7 +15849,7 @@
       "loanTypesUnconfirmed": true,
       "incomeNote": "Higher income limits in target areas",
       "status": "active",
-      "notes": "City HFC page lists the grant as available ('funds won't last long'). First-time buyer required only outside target areas. Home must be in El Paso city limits; homebuyer education before closing. Loan types and credit minimum not stated on the City page (HFC's own site elpasohfc.org not checked). The City HFC also lists a Welcome Home El Paso grant (up to 5% of loan; status not stated). The City's separate First Time Homebuyer principal-reduction program page still shows a closed 2023 cycle.",
+      "notes": "City HFC page lists the grant as available ('funds won't last long'). First-time buyer required only outside target areas. Home must be in El Paso city limits; homebuyer education before closing. Loan types and credit minimum not stated on the City page (the HFC's own homepage gives no terms; its program page returned an error on Dec 4). The City HFC also lists a Welcome Home El Paso grant (up to 5% of loan; status not stated). The City's separate First Time Homebuyer principal-reduction program page still shows a closed 2023 cycle.",
       "verified": "2026-12-04",
       "details": {
        "incomeText": "Target area $109,920 (1–2 people) / $128,240 (3+); non-target $90,600 / $105,340 (year not stated on City page)",
@@ -19985,7 +19985,7 @@
   "mo-mhdc": {
    "agency": "Missouri Housing Development Commission (MHDC)",
    "url": "https://lenders.mhdc.com/",
-   "asOf": "2026-11-30",
+   "asOf": "2026-12-04",
    "names": null
   },
   "ms-mhc": {
