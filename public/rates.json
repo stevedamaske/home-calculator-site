@@ -1,16 +1,16 @@
 {
-  "asOf": "2026-12-03",
-  "updatedAt": "2026-12-04T18:09:12-05:00",
+  "asOf": "2026-12-04",
+  "updatedAt": "2026-12-04T18:15:25-05:00",
   "rates": {
-    "conv30": 7.44,
-    "conv15": 6.99,
-    "fha30": 7.04,
-    "va30": 7.05
+    "conv30": 7.37,
+    "conv15": 6.96,
+    "fha30": 6.97,
+    "va30": 6.99
   },
   "rateSource": {
     "name": "Mortgage News Daily rate index",
     "url": "https://www.mortgagenewsdaily.com/mortgage-rates",
-    "date": "2026-12-03"
+    "date": "2026-12-04"
   },
   "benchmark": {
     "name": "Freddie Mac PMMS weekly average",
