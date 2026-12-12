@@ -64,7 +64,7 @@ A visitor's inputs are kept only in their own browser (localStorage key `home-ca
 
 A short notice tells the visitor why their inputs were reset.
 
-Visitors can also clear everything themselves with **Clear all** (top right of the "Home & loan" card; tap twice within 4 seconds). It puts every field back to its starting value, including ZIP, assistance and pre-approval, and deletes the saved inputs in that browser, so a refresh stays empty. "Reset to defaults" at the bottom of the results does the same in one tap.
+Visitors can also clear everything themselves with **Clear all** (the red button at the top right of the "Home & loan" card; one tap). It puts every field back to its starting value, including ZIP, assistance and pre-approval, and deletes the saved inputs in that browser, so a refresh stays empty. "Reset to defaults" at the bottom of the results does the same.
 
 ## Content-Security-Policy
 Set in `public/_headers`. Scripts may only load from this site (`script-src 'self'`), so never add inline `<script>` blocks or `onclick="…"` attributes — put code in `app.js`. Inline styles are still allowed.

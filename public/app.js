@@ -1359,19 +1359,7 @@
     syncVis(); calc(); toast(msg);
   }
   $('resetBtn').addEventListener('click', () => clearAll('Reset'));
-  // "Clear all" asks for a second tap within 4 seconds so a stray tap can't wipe a filled-in form.
-  let clearArmed = null;
-  $('clearBtn').addEventListener('click', () => {
-    const b = $('clearBtn');
-    if (!clearArmed){
-      b.textContent = 'Tap again to clear'; b.classList.add('armed');
-      clearArmed = setTimeout(() => { clearArmed = null; b.textContent = 'Clear all'; b.classList.remove('armed'); }, 4000);
-      return;
-    }
-    clearTimeout(clearArmed); clearArmed = null; b.textContent = 'Clear all'; b.classList.remove('armed');
-    clearAll('All fields cleared');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
+  $('clearBtn').addEventListener('click', () => { clearAll('All fields cleared'); window.scrollTo({ top: 0, behavior: 'smooth' }); });
   function toast(t){ const el=$('toast'); el.textContent=t; el.classList.add('show'); setTimeout(()=>el.classList.remove('show'),1400); }
 
   function save(){
