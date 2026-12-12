@@ -4,6 +4,27 @@
 // script error or wrong result. Run by .github/workflows/browser-check.yml.
 import { chromium, firefox, webkit, devices } from 'playwright';
 import { spawn } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+
+// ---- ZIP expectations, rebuilt from the data files on every run ----
+const GEO = JSON.parse(readFileSync('public/geo.json', 'utf8'));
+const DPA = JSON.parse(readFileSync('public/dpa.json', 'utf8'));
+const zipCounties = z => { const v = GEO.zips[z]; return v ? (typeof v === 'string' ? [[v, 100]] : v).filter(x => GEO.counties[x[0]]) : []; };
+function expectZip(z){
+  const f = zipCounties(z)[0][0], cty = GEO.counties[f];
+  const ac = (DPA.states[cty.s] || {}).areaCounties || {};
+  return { county: cty.n, state: cty.s, areas: Object.keys(ac).filter(a => (ac[a] || []).includes(f)) };
+}
+// One ZIP for each case the page handles: county in one local area, in several, and in none.
+// 78704 (Austin) is always tried; the others are the first single-county ZIPs in the current data that fit each case.
+const ZIP_CASES = ['78704'];
+for (const want of [n => n === 1, n => n > 1, n => n === 0]){
+  const z = Object.keys(GEO.zips).sort().find(z => typeof GEO.zips[z] === 'string' && GEO.counties[GEO.zips[z]]
+    && DPA.states[GEO.counties[GEO.zips[z]].s] && want(expectZip(z).areas.length) && !ZIP_CASES.includes(z));
+  if (z) ZIP_CASES.push(z);
+}
+console.log('ZIP cases this run:', ZIP_CASES.map(z => { const e = expectZip(z); return `${z} ${e.county}, ${e.state} → ${e.areas.join(' / ') || 'statewide only'}`; }).join('; '));
+
 
 const PORT = 8123, URL = `http://localhost:${PORT}/index.html`;
 const server = spawn('python3', ['-m', 'http.server', String(PORT), '--directory', 'public'], { stdio: 'ignore' });
@@ -41,15 +62,22 @@ async function run(name, type, ctxOpts) {
     await page.click('#insPer button[data-v="mo"]');
     c(await val('#ins') === '150', 'insurance /mo switch converts back to 150');
 
-    await page.click('#zip'); await page.keyboard.type('78704');
-    await page.waitForFunction(() => /Travis County/.test(document.getElementById('zipHint').textContent), null, { timeout: 8000 }).catch(() => {});
-    c(/Travis County, TX/.test(await text('#zipHint')), 'ZIP 78704 finds Travis County, TX');
-    // 78704 is in Travis County, which both the "Austin" and "Travis County" areas cover, so the page lists both instead of guessing
-    c(await val('#dpaState') === 'TX' && /Austin or Travis County/.test(await text('#zipHint')), 'ZIP picks TX and lists Austin and Travis County assistance');
-    // a ZIP whose county belongs to just one local area picks that area by itself
-    await page.fill('#zip', ''); await page.click('#zip'); await page.keyboard.type('78205');
-    await page.waitForFunction(() => /Bexar County/.test(document.getElementById('zipHint').textContent), null, { timeout: 8000 }).catch(() => {});
-    c(await val('#dpaState') === 'TX' && await val('#dpaArea') === 'San Antonio', 'ZIP 78205 picks San Antonio assistance');
+    // ZIP → county → local assistance area. Expected answers are worked out fresh from the current public/geo.json
+    // and public/dpa.json on every run, so data refreshes never need the test edited.
+    for (const z of ZIP_CASES){
+      const e = expectZip(z);
+      await page.fill('#zip', ''); await page.click('#zip'); await page.keyboard.type(z);
+      await page.waitForFunction(n => document.getElementById('zipHint').textContent.includes(n), e.county, { timeout: 8000 }).catch(() => {});
+      const hint = await text('#zipHint');
+      c(hint.includes(`${e.county}, ${e.state}`), `ZIP ${z} finds ${e.county}, ${e.state}`);
+      const st = await val('#dpaState'), ar = await val('#dpaArea');
+      if (e.areas.length === 1)
+        c(st === e.state && ar === e.areas[0], `ZIP ${z} picks ${e.state} and ${e.areas[0]} assistance`);
+      else if (e.areas.length > 1)
+        c(st === e.state && ar === '' && hint.includes(e.areas.join(' or ')), `ZIP ${z} picks ${e.state} and lists ${e.areas.join(' or ')} to choose from`);
+      else
+        c(st === e.state && ar === '', `ZIP ${z} picks ${e.state} with statewide programs only`);
+    }
     await page.fill('#zip', ''); await page.click('#zip'); await page.keyboard.type('10001'); await page.waitForTimeout(400);
     c(await page.$('#zipWarn button') !== null, 'ZIP 10001 shows the orange (!) mismatch note');
 
