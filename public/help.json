@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-11",
+ "updatedAt": "2026-12-12",
  "items": {
   "price": {
    "title": "Purchase price",
@@ -89,8 +89,8 @@
    "title": "Discount points",
    "text": "A fee paid at closing for a lower interest rate. One point is 1% of the loan. Points pay off only if you keep the loan past the break-even point the calculator shows.",
    "link": {
-    "label": "CFPB: points and rates",
-    "url": "https://www.consumerfinance.gov/archive/blog/7-factors-determine-your-mortgage-interest-rate/"
+    "label": "CFPB: lender credits and points",
+    "url": "https://www.consumerfinance.gov/ask-cfpb/how-should-i-use-lender-credits-and-points-also-called-discount-points-en-136/"
    }
   },
   "ptsPer": {
