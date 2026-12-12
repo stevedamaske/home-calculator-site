@@ -598,7 +598,7 @@
       if (key && !h.querySelector('.helpi')) h.firstChild.after(infoBtn(key, h.firstChild.textContent.trim().toLowerCase()));
     });
     const cb = $('clearBtn');
-    if (cb && !cb.parentNode.querySelector('.helpi')) cb.after(infoBtn('clearAll', 'clear all'));
+    if (cb && !cb.parentNode.querySelector('.helpi')) cb.before(infoBtn('clearAll', 'clear all'));
     const ltv = $('kLtv') && $('kLtv').nextElementSibling;
     if (ltv && !ltv.querySelector('.helpi')) ltv.appendChild(infoBtn('ltv', 'loan-to-value'));
   }
