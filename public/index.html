@@ -199,10 +199,9 @@
   .cardhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:-4px 0 12px}
   .cardhead h2{margin:0}
   .cardtools{display:inline-flex;align-items:center;flex:none}
-  /* Clear all sits in the header row, just left of the FHA tab, bottom-aligned with the tabs; on phones it goes under them */
-  .typewrap{display:flex;align-items:flex-end;gap:10px}
-  .typetools .helpi{margin:0 7px 0 0}
-  @media (max-width:520px){.typewrap{flex-direction:column;align-items:flex-start;gap:8px}.typetools{order:2}}
+  /* Clear all sits beside the light/dark switch in the title row, with its info bubble on the right */
+  .typetools .clearbtn{font-size:12px;line-height:1.2;padding:4px 10px;border-radius:14px}
+  .typetools .helpi{margin:0 0 0 7px}
   .clearbtn{flex:none;background:var(--bad-soft);color:var(--bad);border-color:var(--bad)}
   .clearbtn:hover{background:var(--bad);color:var(--card);border-color:var(--bad)}
   .clearbtn:focus-visible{outline:2px solid var(--bad);outline-offset:2px}
@@ -260,16 +259,13 @@
 <body>
 <header>
   <div>
-    <div class="ttl"><h1><svg class="logo" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="lg-roof" d="M5 30 32 7l27 23"/><rect class="lg-body" x="14" y="27" width="36" height="34" rx="5"/><g class="lg-keys"><rect x="19" y="32" width="26" height="8" rx="1.5"/><rect x="19" y="44" width="6" height="5" rx="1"/><rect x="29" y="44" width="6" height="5" rx="1"/><rect x="39" y="44" width="6" height="5" rx="1"/><rect x="19" y="52" width="6" height="5" rx="1"/><rect x="29" y="52" width="6" height="5" rx="1"/><rect x="39" y="52" width="6" height="5" rx="1"/></g></svg>Home Purchase Calculator</h1><button type="button" class="themebtn" id="themeBtn" aria-label="Switch to light mode">☀ Light</button></div>
+    <div class="ttl"><h1><svg class="logo" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="lg-roof" d="M5 30 32 7l27 23"/><rect class="lg-body" x="14" y="27" width="36" height="34" rx="5"/><g class="lg-keys"><rect x="19" y="32" width="26" height="8" rx="1.5"/><rect x="19" y="44" width="6" height="5" rx="1"/><rect x="29" y="44" width="6" height="5" rx="1"/><rect x="39" y="44" width="6" height="5" rx="1"/><rect x="19" y="52" width="6" height="5" rx="1"/><rect x="29" y="52" width="6" height="5" rx="1"/><rect x="39" y="52" width="6" height="5" rx="1"/></g></svg>Home Purchase Calculator</h1><button type="button" class="themebtn" id="themeBtn" aria-label="Switch to light mode">☀ Light</button><span class="cardtools typetools"><button type="button" class="btn sm clearbtn" id="clearBtn" aria-label="Clear all fields">Clear all</button></span></div>
     <p>Pick a loan type and enter your numbers. Everything updates as you type.</p>
   </div>
-  <div class="typewrap">
-  <span class="cardtools typetools"><button type="button" class="btn sm clearbtn" id="clearBtn" aria-label="Clear all fields">Clear all</button></span>
   <div class="typeseg" id="loanType">
     <button data-v="fha" class="on"><b>FHA</b><small>3.5% min down</small></button>
     <button data-v="conv"><b>Conventional</b><small>3–5% min down</small></button>
     <button data-v="va"><b>VA</b><small>0% down</small></button>
-  </div>
   </div>
 </header>
 <div class="status" id="rateStatus"></div>
@@ -522,6 +518,6 @@
 <div class="pop hide" id="helpPop" role="dialog" aria-modal="false" aria-labelledby="helpTitle"><button class="px" type="button" aria-label="Close">×</button><b id="helpTitle"></b><div id="helpText"></div><a id="helpLink" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"></a></div>
 <div class="toast" id="toast" role="status" aria-live="polite">Copied</div>
 
-<script src="app.js?v=b52b8f65a4"></script>
+<script src="app.js?v=09d6c42fb2"></script>
 </body>
 </html>
