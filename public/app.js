@@ -690,37 +690,38 @@
   window.addEventListener('orientationchange', onViewportChange);
   if (screen.orientation && screen.orientation.addEventListener) screen.orientation.addEventListener('change', onViewportChange);
   if (window.visualViewport) visualViewport.addEventListener('resize', onViewportChange);
-  $('results').addEventListener('scroll', () => { if (helpOpen) placeHelp(); }, { passive: true });   // the results column scrolls on its own in the two-column view
-  // Two-column view: the mouse wheel scrolls the page even over the results column, until the visitor clicks or taps into it
-  // (or uses Full breakdown). Clicking back in the inputs, tabbing out, or moving the pointer off the column hands scrolling back to the page.
-  function resEngage(on){ $('results').classList.toggle('scrolling', on); }
-  $('results').addEventListener('pointerdown', () => resEngage(true));
-  $('results').addEventListener('focusin', () => resEngage(true));
-  $('results').addEventListener('focusout', e => { if (e.relatedTarget && !$('results').contains(e.relatedTarget)) resEngage(false); });
-  $('results').addEventListener('mouseleave', () => resEngage(false));
-  document.addEventListener('pointerdown', e => { if (!$('results').contains(e.target)) resEngage(false); }, true);
-  // "Full breakdown" bumper (two-column view): once typing stops, nudge toward the rest of the results if the column is still at the top.
+  // "See more" bumper (two-column view): once typing stops, if the rest of the results is still below the window,
+  // a button under the results column scrolls the page so the next card that isn't fully in view comes to the top.
   const mqWide = matchMedia('(min-width: 881px)');
   let bumpT = 0;
+  const bumpCard = () => [...$('results').querySelectorAll(':scope > .card')].filter(c => c.offsetParent).slice(1).find(c => c.getBoundingClientRect().bottom > innerHeight - 20);
+  const footerShown = () => document.querySelector('footer').getBoundingClientRect().top < innerHeight;
   function bumpHide(){ clearTimeout(bumpT); $('bumper').classList.remove('show'); }
   function bumpCheck(){
-    const r = $('results');
-    const ok = mqWide.matches && !r.classList.contains('noprice') && r.scrollTop < 40 && r.scrollHeight - r.clientHeight - r.scrollTop > 120 && document.querySelector('footer').getBoundingClientRect().top >= innerHeight;
+    const r = $('results'), c = bumpCard();
+    const ok = mqWide.matches && !r.classList.contains('noprice') && !!c && !footerShown();
     if (ok){ const b = r.getBoundingClientRect(); $('bumper').style.left = Math.round(b.left + b.width / 2) + 'px'; }
     $('bumper').classList.toggle('show', ok);
   }
   function bumpArm(){ bumpHide(); bumpT = setTimeout(bumpCheck, 2500); }
   ['input', 'change'].forEach(ev => document.addEventListener(ev, e => { if (!$('results').contains(e.target)) bumpArm(); }, true));
   document.addEventListener('click', e => { if (e.target.closest && e.target.closest('.typeseg, .seg, .perseg')) bumpArm(); }, true);
-  $('results').addEventListener('scroll', () => { if ($('results').scrollTop >= 40) bumpHide(); }, { passive: true });
-  window.addEventListener('scroll', () => { if ($('bumper').classList.contains('show') && document.querySelector('footer').getBoundingClientRect().top < innerHeight) bumpHide(); }, { passive: true });   // don't float over the footer
+  window.addEventListener('scroll', () => {
+    if (!$('bumper').classList.contains('show')) return;
+    const c = bumpCard();
+    if (footerShown() || !c) bumpHide();   // everything is in view, or the footer is showing
+  }, { passive: true });
   if (mqWide.addEventListener) mqWide.addEventListener('change', bumpHide);
   window.addEventListener('resize', bumpHide);
   bumpArm();   // saved inputs restored on load count as a pause too
   $('bumper').addEventListener('click', () => {
-    const r = $('results'), cards = [...r.querySelectorAll(':scope > .card')].filter(c => c.offsetParent);
-    bumpHide(); resEngage(true);
-    r.scrollTo({ top: cards[1] ? cards[1].offsetTop - 4 : r.clientHeight * 0.8, behavior: 'smooth' });
+    const r = $('results'), c = bumpCard(); bumpHide();
+    if (!c) return;
+    // The results column is sticky, so work out the page position where this card reaches the top of the window:
+    // the column is pushed up by the end of the two-column area once the page scrolls far enough.
+    const w = document.querySelector('.wrap'), wrapEnd = w.getBoundingClientRect().bottom + scrollY - parseFloat(getComputedStyle(w).paddingBottom);
+    const top = Math.max(0, Math.min(wrapEnd - r.offsetHeight - 16 + c.offsetTop, document.documentElement.scrollHeight - innerHeight));
+    window.scrollTo({ top, behavior: 'smooth' });
   });
   [mqTouch, mqLand].forEach(m => m.addEventListener ? m.addEventListener('change', onViewportChange) : m.addListener(onViewportChange));
   function closeHelp(focusBack){
@@ -1391,7 +1392,7 @@
     syncVis(); calc(); toast(msg);
   }
   $('resetBtn').addEventListener('click', () => clearAll('Reset'));
-  $('clearBtn').addEventListener('click', () => { clearAll('All fields cleared'); window.scrollTo({ top: 0, behavior: 'smooth' }); $('results').scrollTo({ top: 0, behavior: 'smooth' }); });
+  $('clearBtn').addEventListener('click', () => { clearAll('All fields cleared'); window.scrollTo({ top: 0, behavior: 'smooth' }); });
   function toast(t){ const el=$('toast'); el.textContent=t; el.classList.add('show'); setTimeout(()=>el.classList.remove('show'),1400); }
 
   function save(){

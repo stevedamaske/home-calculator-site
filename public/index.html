@@ -92,14 +92,7 @@
   .typeseg button.on small{color:var(--on-accent)}
   em[style*="opacity"]{opacity:1!important} /* keep hint text at full contrast (WCAG AA) */
   .results{position:sticky;top:16px}
-  /* two-column view: the results column stays put while the page scrolls; it scrolls on its own only after a click or tap inside it */
-  @media (min-width:881px){
-    .results{max-height:calc(100vh - 68px);max-height:calc(100dvh - 68px);overflow-y:hidden;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding-right:6px;margin-right:-6px}
-    .results.scrolling{overflow-y:auto;overscroll-behavior:contain}
-    .results::-webkit-scrollbar{width:8px}
-    .results::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
-  }
-  /* "Full breakdown" bumper: floats at the bottom of the window, centered under the results column, after typing stops */
+  /* "See more" bumper: floats at the bottom of the window, centered under the results column, after typing stops */
   @media (max-width:880px){.bumpwrap{display:none}}
   .bumper{position:fixed;bottom:18px;left:75%;z-index:50;display:inline-flex;align-items:center;gap:6px;transform:translateX(-50%);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;border:0;border-radius:20px;background:var(--accent);color:var(--on-accent);font:inherit;font-size:13px;font-weight:600;padding:7px 15px;box-shadow:0 6px 18px rgba(0,0,0,.28);cursor:pointer}
   .bumper.show{opacity:1;visibility:visible;animation:nudge 1.4s ease-in-out .2s 3}
@@ -508,7 +501,7 @@
         <button class="btn" id="resetBtn">Reset to defaults</button>
       </div>
     </div>
-    <div class="bumpwrap"><button type="button" class="bumper" id="bumper" aria-label="Scroll to the full breakdown">Full breakdown <span aria-hidden="true">↓</span></button></div>
+    <div class="bumpwrap"><button type="button" class="bumper" id="bumper" aria-label="See more results">See more <span aria-hidden="true">↓</span></button></div>
   </div>
 </div>
 
@@ -521,6 +514,6 @@
 <div class="pop hide" id="helpPop" role="dialog" aria-modal="false" aria-labelledby="helpTitle"><button class="px" type="button" aria-label="Close">×</button><b id="helpTitle"></b><div id="helpText"></div><a id="helpLink" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"></a></div>
 <div class="toast" id="toast" role="status" aria-live="polite">Copied</div>
 
-<script src="app.js?v=73f0d39a01"></script>
+<script src="app.js?v=27c7844a47"></script>
 </body>
 </html>
