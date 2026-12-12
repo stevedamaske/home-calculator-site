@@ -1344,12 +1344,33 @@
     try { await navigator.clipboard.writeText(lastSummary); toast('Summary copied'); }
     catch(e){ toast('Copy blocked by browser'); }
   });
-  $('resetBtn').addEventListener('click', () => {
+  // Puts every field back to its starting value and drops this browser's saved inputs.
+  function clearAll(msg){
+    try { localStorage.removeItem(STORE); sessionStorage.removeItem('home-calc-cleared'); } catch(e){}
     Object.entries(DEFAULTS).forEach(([id,v]) => { const el=$(id); if(!el) return; if (el.type==='checkbox') el.checked=v; else el.value=v; });
-    setSeg('ccMode','itemize'); setSeg('taxMode','pct'); setSeg('cmpMode','mine'); setIncomePer('yr', false); setInsPer('mo', false); downDriver='pct'; ITEMS = freshItems(); setType('fha', false);
+    setSeg('ccMode','itemize'); setSeg('taxMode','pct'); setSeg('cmpMode','mine'); setIncomePer('yr', false); setInsPer('mo', false); downDriver='pct'; ITEMS = freshItems();
+    preDpaAuto = false; preRateAuto = false; preLenderListId = ''; Object.assign(preSet, { rate:null, points:false, cc:false, dpa:false }); preLock();
+    setType('fha', false);
     rateCustom = { fha:false, va:false, conv:false }; confCustom = false; applyMarket();
-    dpaSel = null; zipFill = {}; zipBlock = {}; zipSel = ''; populateAreas();
-    calc(); toast('Reset');
+    dpaSel = null; pendingArea = ''; pendingSel = '';
+    zipFill = {}; zipBlock = {}; zipSel = ''; zipLast = ''; zipWarnOpen = false;
+    const zc = $('zipCounty'); zc.innerHTML = ''; delete zc.dataset.key; $('zipCountyWrap').classList.add('hide'); $('zipHint').textContent = ''; renderZipWarn([]);
+    populateAreas();
+    syncVis(); calc(); toast(msg);
+  }
+  $('resetBtn').addEventListener('click', () => clearAll('Reset'));
+  // "Clear all" asks for a second tap within 4 seconds so a stray tap can't wipe a filled-in form.
+  let clearArmed = null;
+  $('clearBtn').addEventListener('click', () => {
+    const b = $('clearBtn');
+    if (!clearArmed){
+      b.textContent = 'Tap again to clear'; b.classList.add('armed');
+      clearArmed = setTimeout(() => { clearArmed = null; b.textContent = 'Clear all'; b.classList.remove('armed'); }, 4000);
+      return;
+    }
+    clearTimeout(clearArmed); clearArmed = null; b.textContent = 'Clear all'; b.classList.remove('armed');
+    clearAll('All fields cleared');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   });
   function toast(t){ const el=$('toast'); el.textContent=t; el.classList.add('show'); setTimeout(()=>el.classList.remove('show'),1400); }
 
