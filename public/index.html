@@ -157,6 +157,7 @@
   .btn.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
   footer{max-width:1180px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font-size:12.5px}
   footer p{margin:0 0 6px}
+  footer h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;font-weight:600;margin:0 0 8px;padding-top:16px;border-top:1px solid var(--line)}
   .status{max-width:1180px;margin:0 auto;padding:4px 20px 0;font-size:13px;color:var(--muted)}
   .status b{color:var(--ink)}
   .status .live{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--good);margin-right:6px;vertical-align:0}
@@ -281,7 +282,6 @@
         <label><span>VA rate</span><div class="field" id="rf-va"><input id="rateVa" value="7.1" inputmode="decimal"><i class="suf">%</i></div><div class="rh" id="rh-va"></div></label>
         <label><span>Conventional rate</span><div class="field" id="rf-conv"><input id="rateConv" value="7.51" inputmode="decimal"><i class="suf">%</i></div><div class="rh" id="rh-conv"></div></label>
       </div>
-      <div class="hint" style="margin:-6px 0 12px">Pre-filled with today's market averages. Type your lender's quote to override; your credit, points and lender will move it.</div>
       <div class="row3">
         <label><span>Property</span><div class="field"><select id="units"><option value="1" selected>1 unit (house/condo)</option><option value="2">2 units (duplex)</option><option value="3">3 units</option><option value="4">4 units</option></select></div></label>
         <label><span>Loan term</span><div class="field"><select id="term"><option value="30" selected>30 years</option><option value="25">25 years</option><option value="20">20 years</option><option value="15">15 years</option></select></div></label>
@@ -503,6 +503,7 @@
 </div>
 
 <footer>
+  <h2>Disclaimers &amp; data sources</h2>
   <p><b>Estimates only — not a loan offer.</b> Confirm every figure with your lender and assistance program.</p>
   <div id="programInfo"></div>
 </footer>
@@ -510,6 +511,6 @@
 <div class="pop hide" id="helpPop" role="dialog" aria-modal="false" aria-labelledby="helpTitle"><button class="px" type="button" aria-label="Close">×</button><b id="helpTitle"></b><div id="helpText"></div><a id="helpLink" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"></a></div>
 <div class="toast" id="toast" role="status" aria-live="polite">Copied</div>
 
-<script src="app.js?v=3a41406d91"></script>
+<script src="app.js?v=66e49b2323"></script>
 </body>
 </html>

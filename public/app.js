@@ -134,7 +134,8 @@
       <p><b>FHA:</b> upfront MIP ${pc(P.fha.ufmip)} of the base loan; 30-yr annual MIP ${pc(mipL.le95)}–${pc(mipL.gt95)} (${P.fha.source}). MIP is figured on the base loan's scheduled balance, so a lender's number may differ by a few dollars. Minimum investment 3.5% (580+ credit) or 10% (500–579) of the lower of price or appraisal.</p>
       <p><b>VA:</b> funding fee first use ${pc(vf.first[0])} / ${pc(vf.first[1])} / ${pc(vf.first[2])} and subsequent use ${pc(vf.subsequent[0])} / ${pc(vf.subsequent[1])} / ${pc(vf.subsequent[2])} at under 5%, 5%+, and 10%+ down (${P.va.source}). VA sets no minimum credit score, but most lenders want about 620. VA underwriting also checks residual income, which this tool doesn't model.</p>
       <p><b>Conventional:</b> ${P.conv.conformingLimitYear} conforming limit ${fmt0(P.conv.conformingLimit)} (${P.conv.source}). PMI "auto" is a typical borrower-paid rate by credit score and LTV; use your quote when you have one. PMI is shown ending at 78% of original value; you can usually request removal at 80%. 3% down is generally limited to first-time-buyer programs.</p>
-      <p><b>Rates:</b> market averages for a strong borrower, not a quote. 15-year FHA/VA rates are estimated from the conventional 15/30 spread.${(CFG.notes||[]).map(n=>' '+n).join('')}</p>
+      <p><b>Rates:</b> pre-filled with market averages for a strong borrower, not a quote — your credit, points and lender will move them, so type your lender's quote when you have one. 15-year FHA/VA rates are estimated from the conventional 15/30 spread.${(CFG.notes||[]).map(n=>' '+n).join('')}</p>
+      <p><b>Closing costs:</b> who pays what is negotiable and varies by state — commissions, title and transfer tax customs differ. Buyer costs do not include the down payment, upfront MIP or VA funding fee.</p>
       ${DPA && DPA.note ? `<p><b>Down payment assistance:</b> ${DPA.note}</p>` : ''}
       ${(CFG.changes||[]).length ? `<p><b>Recent data changes:</b> ${CFG.changes.slice(-5).reverse().map(c => `${fmtDate(c.date)} — ${c.text}`).join(' · ')}</p>` : ''}`;
   }
@@ -322,8 +323,7 @@
       const pl = $('dpaAvail').querySelector('.proglist'), keepScroll = pl ? pl.scrollTop : 0;
       $('dpaAvail').innerHTML = `<div class="avail">${open.length ? `<b>${open.length} program${open.length>1?'s':''}</b> for ${lt} loans in ${where}.` : `No open state or local programs for ${lt} loans listed for ${where}.`}${open.length && nFit < open.length ? ` ${nFit ? nFit : 'None'} fit${nFit===1?'s':''} your credit score${$('firstTime').checked?'':', repeat-buyer status'} and the program's income, price and DTI limits.` : ''}${hasLocalOpts ? ' Pick your city or county for local programs.' : ''}<div class="hint" style="margin-top:2px">Showing programs that take ${lt} loans; switch the loan type at the top to see that type's programs. Sorted by the most assistance on this home for your credit score, first-time status and (where entered) income, price and DTI. Programs that don't fit are greyed out at the bottom. Open "Requirements &amp; lenders" on a program for its full rules.</div></div>
         <div class="proglist">${sortByFit(shown).map(p => progCard(p, scope.get(p.id))).join('')}</div>
-        ${toggle}
-        <div class="hint" style="margin:-2px 0 12px">${DPA.note || ''}</div>`;
+        ${toggle}`;
       if ($('dpaOtherTypes')) $('dpaOtherTypes').onclick = () => { dpaShowOtherTypes = !dpaShowOtherTypes; renderDpa(); };
       const npl = $('dpaAvail').querySelector('.proglist'); if (npl) npl.scrollTop = keepScroll;
     }
@@ -1209,7 +1209,7 @@
       </div>
       <table style="margin-top:12px"><tr><td>Sale price</td><td>${fmt0(R.price)}</td></tr><tr class="sub"><td>&nbsp;&nbsp;– seller's closing costs</td><td>−${fmt0(CI.sellerPays + bdSum('seller'))}</td></tr>${payoff>0?`<tr class="sub"><td>&nbsp;&nbsp;– mortgage payoff</td><td>−${fmt0(payoff)}</td></tr>`:''}<tr class="total"><td>Seller's estimated net proceeds</td><td>${fmt0(net)}</td></tr></table>
       ${S.manualCredits>0?`<div class="hint" style="margin:6px 0 0">Net proceeds don't subtract the ${fmt0(S.manualCredits)} in the separate credits field — reduce it if the seller is paying that too.</div>`:''}${capNote}
-      <div class="hint" style="margin:6px 0 12px">Who pays what is negotiable and varies by state — commissions, title and transfer tax customs differ. Buyer costs do not include the down payment, upfront MIP or VA funding fee.</div>`;
+      <div style="height:12px"></div>`;
     } else {
       $('partyBody').innerHTML = `<div class="hint" style="margin-bottom:12px">Switch Closing costs to <b>Itemize buyer &amp; seller costs</b> to see who pays what and the seller's estimated net proceeds.</div>`;
     }
