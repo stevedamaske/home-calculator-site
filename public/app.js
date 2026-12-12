@@ -691,6 +691,14 @@
   if (screen.orientation && screen.orientation.addEventListener) screen.orientation.addEventListener('change', onViewportChange);
   if (window.visualViewport) visualViewport.addEventListener('resize', onViewportChange);
   $('results').addEventListener('scroll', () => { if (helpOpen) placeHelp(); }, { passive: true });   // the results column scrolls on its own in the two-column view
+  // Two-column view: the mouse wheel scrolls the page even over the results column, until the visitor clicks or taps into it
+  // (or uses Full breakdown). Clicking back in the inputs, tabbing out, or moving the pointer off the column hands scrolling back to the page.
+  function resEngage(on){ $('results').classList.toggle('scrolling', on); }
+  $('results').addEventListener('pointerdown', () => resEngage(true));
+  $('results').addEventListener('focusin', () => resEngage(true));
+  $('results').addEventListener('focusout', e => { if (e.relatedTarget && !$('results').contains(e.relatedTarget)) resEngage(false); });
+  $('results').addEventListener('mouseleave', () => resEngage(false));
+  document.addEventListener('pointerdown', e => { if (!$('results').contains(e.target)) resEngage(false); }, true);
   // "Full breakdown" bumper (two-column view): once typing stops, nudge toward the rest of the results if the column is still at the top.
   const mqWide = matchMedia('(min-width: 881px)');
   let bumpT = 0;
@@ -710,7 +718,7 @@
   bumpArm();   // saved inputs restored on load count as a pause too
   $('bumper').addEventListener('click', () => {
     const r = $('results'), cards = [...r.querySelectorAll(':scope > .card')].filter(c => c.offsetParent);
-    bumpHide();
+    bumpHide(); resEngage(true);
     r.scrollTo({ top: cards[1] ? cards[1].offsetTop - 4 : r.clientHeight * 0.8, behavior: 'smooth' });
   });
   [mqTouch, mqLand].forEach(m => m.addEventListener ? m.addEventListener('change', onViewportChange) : m.addListener(onViewportChange));
