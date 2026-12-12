@@ -94,7 +94,7 @@
   .results{position:sticky;top:16px}
   /* two-column view: the results column stays put while the page scrolls; it scrolls on its own only after a click or tap inside it */
   @media (min-width:881px){
-    .results{max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:hidden;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding-right:6px;margin-right:-6px}
+    .results{max-height:calc(100vh - 68px);max-height:calc(100dvh - 68px);overflow-y:hidden;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding-right:6px;margin-right:-6px}
     .results.scrolling{overflow-y:auto;overscroll-behavior:contain}
     .results::-webkit-scrollbar{width:8px}
     .results::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
@@ -156,9 +156,18 @@
   .btn{border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:13px;padding:8px 12px;border-radius:8px;cursor:pointer}
   .btn:hover{border-color:var(--accent)}
   .btn.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
-  footer{max-width:1180px;margin:0 auto;padding:0 20px 28px;color:var(--muted);font-size:11px;line-height:1.4}
+  footer{max-width:1180px;margin:0 auto;padding:0 20px 12px;color:var(--muted);font-size:11px;line-height:1.4}
   footer p{margin:0 0 4px}
-  footer h2{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;font-weight:600;margin:0 0 6px;padding-top:12px;border-top:1px solid var(--line)}
+  /* one line until opened: the disclaimers stay out of the way and barely move the results column at the bottom of the page */
+  footer .fdet{margin:0;padding-top:8px;border-top:1px solid var(--line)}
+  footer .fdet > summary{list-style:none;color:var(--muted);font-size:11px;font-weight:400;padding:2px 0}
+  footer .fdet > summary::-webkit-details-marker{display:none}
+  footer .fdet > summary b{font-weight:600}
+  footer .fmore{color:var(--accent);text-decoration:underline;white-space:nowrap}
+  footer .fmore::after{content:' ▸'}
+  footer .fdet[open] .fmore::after{content:' ▾'}
+  footer #programInfo{padding-top:6px}
+  @media (min-width:881px){.wrap{padding-bottom:12px}}
   .status{max-width:1180px;margin:0 auto;padding:4px 20px 0;font-size:13px;color:var(--muted)}
   .status b{color:var(--ink)}
   .status .live{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--good);margin-right:6px;vertical-align:0}
@@ -504,14 +513,14 @@
 </div>
 
 <footer>
-  <h2>Disclaimers &amp; data sources</h2>
-  <p><b>Estimates only — not a loan offer.</b> Confirm every figure with your lender and assistance program.</p>
+  <details class="fdet"><summary><b>Estimates only — not a loan offer.</b> Confirm every figure with your lender and assistance program. <span class="fmore">Disclaimers &amp; data sources</span></summary>
   <div id="programInfo"></div>
+  </details>
 </footer>
 
 <div class="pop hide" id="helpPop" role="dialog" aria-modal="false" aria-labelledby="helpTitle"><button class="px" type="button" aria-label="Close">×</button><b id="helpTitle"></b><div id="helpText"></div><a id="helpLink" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"></a></div>
 <div class="toast" id="toast" role="status" aria-live="polite">Copied</div>
 
-<script src="app.js?v=ed765ef403"></script>
+<script src="app.js?v=73f0d39a01"></script>
 </body>
 </html>

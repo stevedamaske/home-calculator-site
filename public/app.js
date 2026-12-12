@@ -705,7 +705,7 @@
   function bumpHide(){ clearTimeout(bumpT); $('bumper').classList.remove('show'); }
   function bumpCheck(){
     const r = $('results');
-    const ok = mqWide.matches && !r.classList.contains('noprice') && r.scrollTop < 40 && r.scrollHeight - r.clientHeight - r.scrollTop > 120;
+    const ok = mqWide.matches && !r.classList.contains('noprice') && r.scrollTop < 40 && r.scrollHeight - r.clientHeight - r.scrollTop > 120 && document.querySelector('footer').getBoundingClientRect().top >= innerHeight;
     if (ok){ const b = r.getBoundingClientRect(); $('bumper').style.left = Math.round(b.left + b.width / 2) + 'px'; }
     $('bumper').classList.toggle('show', ok);
   }
@@ -713,6 +713,7 @@
   ['input', 'change'].forEach(ev => document.addEventListener(ev, e => { if (!$('results').contains(e.target)) bumpArm(); }, true));
   document.addEventListener('click', e => { if (e.target.closest && e.target.closest('.typeseg, .seg, .perseg')) bumpArm(); }, true);
   $('results').addEventListener('scroll', () => { if ($('results').scrollTop >= 40) bumpHide(); }, { passive: true });
+  window.addEventListener('scroll', () => { if ($('bumper').classList.contains('show') && document.querySelector('footer').getBoundingClientRect().top < innerHeight) bumpHide(); }, { passive: true });   // don't float over the footer
   if (mqWide.addEventListener) mqWide.addEventListener('change', bumpHide);
   window.addEventListener('resize', bumpHide);
   bumpArm();   // saved inputs restored on load count as a pause too
