@@ -717,12 +717,25 @@
   $('bumper').addEventListener('click', () => {
     const r = $('results'), c = bumpCard(); bumpHide();
     if (!c) return;
-    // The results column is sticky, so work out the page position where this card reaches the top of the window:
-    // the column is pushed up by the end of the two-column area once the page scrolls far enough.
-    const w = document.querySelector('.wrap'), wrapEnd = w.getBoundingClientRect().bottom + scrollY - parseFloat(getComputedStyle(w).paddingBottom);
-    const top = Math.max(0, Math.min(wrapEnd - r.offsetHeight - 16 + c.offsetTop, document.documentElement.scrollHeight - innerHeight));
-    window.scrollTo({ top, behavior: 'smooth' });
+    // The column moves with the page until its bottom is in view (see stickResults), so scroll just far enough
+    // to bring this card to the top, or until the column's bottom shows — whichever comes first.
+    const need = c.getBoundingClientRect().top - 16, room = r.getBoundingClientRect().bottom - (innerHeight - 16);
+    const by = Math.min(need, Math.max(room, 0));
+    if (by > 0) window.scrollBy({ top: by, behavior: 'smooth' });
   });
+  // Two-column view: a results column taller than the window scrolls with the page until its bottom is in view, then stays put;
+  // scrolling back up, it moves down with the page until its top is in view. Every card can be reached without going to the end of the page.
+  let stickTop = 16, stickY = scrollY;
+  function stickResults(){
+    const r = $('results'), y = scrollY, d = y - stickY; stickY = y;
+    if (!mqWide.matches){ r.style.top = ''; stickTop = 16; return; }
+    const min = Math.min(16, innerHeight - r.offsetHeight - 16);
+    stickTop = Math.max(min, Math.min(16, stickTop - d));
+    r.style.top = Math.round(stickTop) + 'px';
+  }
+  window.addEventListener('scroll', stickResults, { passive: true });
+  window.addEventListener('resize', stickResults);
+  if (window.ResizeObserver) new ResizeObserver(() => stickResults()).observe($('results'));   // cards open, close or change height
   [mqTouch, mqLand].forEach(m => m.addEventListener ? m.addEventListener('change', onViewportChange) : m.addListener(onViewportChange));
   function closeHelp(focusBack){
     $('helpPop').classList.add('hide');
