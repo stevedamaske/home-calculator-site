@@ -44,7 +44,12 @@ async function run(name, type, ctxOpts) {
     await page.click('#zip'); await page.keyboard.type('78704');
     await page.waitForFunction(() => /Travis County/.test(document.getElementById('zipHint').textContent), null, { timeout: 8000 }).catch(() => {});
     c(/Travis County, TX/.test(await text('#zipHint')), 'ZIP 78704 finds Travis County, TX');
-    c(await val('#dpaState') === 'TX' && await val('#dpaArea') === 'Austin', 'ZIP picks TX and Austin assistance');
+    // 78704 is in Travis County, which both the "Austin" and "Travis County" areas cover, so the page lists both instead of guessing
+    c(await val('#dpaState') === 'TX' && /Austin or Travis County/.test(await text('#zipHint')), 'ZIP picks TX and lists Austin and Travis County assistance');
+    // a ZIP whose county belongs to just one local area picks that area by itself
+    await page.fill('#zip', ''); await page.click('#zip'); await page.keyboard.type('78205');
+    await page.waitForFunction(() => /Bexar County/.test(document.getElementById('zipHint').textContent), null, { timeout: 8000 }).catch(() => {});
+    c(await val('#dpaState') === 'TX' && await val('#dpaArea') === 'San Antonio', 'ZIP 78205 picks San Antonio assistance');
     await page.fill('#zip', ''); await page.click('#zip'); await page.keyboard.type('10001'); await page.waitForTimeout(400);
     c(await page.$('#zipWarn button') !== null, 'ZIP 10001 shows the orange (!) mismatch note');
 
