@@ -59,8 +59,11 @@ Tapping the ⓘ next to a field opens a short explanation with a link to an offi
 
 ## Saved inputs
 A visitor's inputs are kept only in their own browser (localStorage key `home-calc-v3`; no cookies, nothing on the server). They are cleared automatically when:
-- the calculator's code changes — the page fingerprints its own script, so any edit to `app.js` resets saved inputs on the next visit (the weekly data refresh does not); or
+- the calculator's code changes — the page fingerprints its own script, so any edit to `app.js` resets saved inputs on the next visit;
+- the data changes — the saved inputs remember the `updatedAt` of `rates.json`, `dpa.json` and `help.json` they were made with, so the weekly data refresh (or any edit to those files) resets them on the next visit; or
 - 48 hours pass from the visitor's first entry (typing or picking in any field, or switching a loan type or toggle) — however often they come back in between. Checked on load, when a page comes back via Back/Forward, whenever an open tab comes back into view, and every 15 minutes. Clear all restarts the clock with the next entry.
+
+A tab that's left open also checks for a newer version when it comes back into view, on focus (at most once a minute) and every 15 minutes: it re-reads `rates.json` (every data refresh changes its `updatedAt`) and the page itself (the `app.js?v=` hash on the site, or the inline script's fingerprint in the artifact). If either is newer, it clears the saved inputs and reloads.
 
 The browser's own refilling of form fields on reload or Back is turned off (`autocomplete="off"` on every field, set by `app.js`), so the saved inputs are the only thing that brings entries back.
 
