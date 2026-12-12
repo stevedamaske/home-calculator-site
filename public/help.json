@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-04",
+ "updatedAt": "2026-12-11",
  "items": {
   "price": {
    "title": "Purchase price",
@@ -292,6 +292,10 @@
     "label": "CFPB: Loan Estimate explained",
     "url": "https://www.consumerfinance.gov/owning-a-home/loan-estimate/"
    }
+  },
+  "clearAll": {
+   "title": "Clear all",
+   "text": "Erases everything you’ve entered on this page — price, ZIP code, rates, income, down payment, assistance program, pre-approval details and closing-cost items — and puts every field back to its starting value. It also deletes the inputs saved in this browser, so they won’t come back when you reload. It can’t be undone."
   }
  }
 }
