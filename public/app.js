@@ -691,6 +691,28 @@
   if (screen.orientation && screen.orientation.addEventListener) screen.orientation.addEventListener('change', onViewportChange);
   if (window.visualViewport) visualViewport.addEventListener('resize', onViewportChange);
   $('results').addEventListener('scroll', () => { if (helpOpen) placeHelp(); }, { passive: true });   // the results column scrolls on its own in the two-column view
+  // "Full breakdown" bumper (two-column view): once typing stops, nudge toward the rest of the results if the column is still at the top.
+  const mqWide = matchMedia('(min-width: 881px)');
+  let bumpT = 0;
+  function bumpHide(){ clearTimeout(bumpT); $('bumper').classList.remove('show'); }
+  function bumpCheck(){
+    const r = $('results');
+    const ok = mqWide.matches && !r.classList.contains('noprice') && r.scrollTop < 40 && r.scrollHeight - r.clientHeight - r.scrollTop > 120;
+    if (ok){ const b = r.getBoundingClientRect(); $('bumper').style.left = Math.round(b.left + b.width / 2) + 'px'; }
+    $('bumper').classList.toggle('show', ok);
+  }
+  function bumpArm(){ bumpHide(); bumpT = setTimeout(bumpCheck, 2500); }
+  ['input', 'change'].forEach(ev => document.addEventListener(ev, e => { if (!$('results').contains(e.target)) bumpArm(); }, true));
+  document.addEventListener('click', e => { if (e.target.closest && e.target.closest('.typeseg, .seg, .perseg')) bumpArm(); }, true);
+  $('results').addEventListener('scroll', () => { if ($('results').scrollTop >= 40) bumpHide(); }, { passive: true });
+  if (mqWide.addEventListener) mqWide.addEventListener('change', bumpHide);
+  window.addEventListener('resize', bumpHide);
+  bumpArm();   // saved inputs restored on load count as a pause too
+  $('bumper').addEventListener('click', () => {
+    const r = $('results'), cards = [...r.querySelectorAll(':scope > .card')].filter(c => c.offsetParent);
+    bumpHide();
+    r.scrollTo({ top: cards[1] ? cards[1].offsetTop - 4 : r.clientHeight * 0.8, behavior: 'smooth' });
+  });
   [mqTouch, mqLand].forEach(m => m.addEventListener ? m.addEventListener('change', onViewportChange) : m.addListener(onViewportChange));
   function closeHelp(focusBack){
     $('helpPop').classList.add('hide');
