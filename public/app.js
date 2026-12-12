@@ -1,8 +1,11 @@
 (function homeCalc(){
   const $ = id => document.getElementById(id);
   const STORE = 'home-calc-v3';
-  // Saved inputs are dropped when the page's code changes or after 48 hours without use.
+  // Saved inputs are dropped when the page's code changes or 48 hours after the visitor first entered something (firstAt),
+  // however often they come back in between.
   const IDLE_MS = 48 * 60 * 60 * 1000;
+  let firstAt = 0;
+  const expired = s => !!(s && s.first && Date.now() - s.first > IDLE_MS);
   const CODE_VER = (() => {           // fingerprint of this script; changes whenever the code is updated
     const t = homeCalc.toString();     // this whole file is one function, so its source text is the code
     let h = 0x811c9dc5;
@@ -1349,8 +1352,14 @@
   $('term').addEventListener('change', applyMarket);
   const inputs = [...document.querySelectorAll('input, select')].filter(el => el.id);
   const DEFAULTS = {};
+  // Starting values come from the page's HTML, not from what's in the fields now: some browsers refill fields on reload or Back,
+  // which would bring cleared inputs back. Saved inputs (load) are the only thing that restores a visitor's entries.
+  const htmlDefault = el => el.type==='checkbox' ? el.defaultChecked
+    : el.tagName==='SELECT' ? (([...el.options].find(o => o.defaultSelected) || el.options[0] || { value:'' }).value) : el.defaultValue;
   inputs.forEach(el => {
-    DEFAULTS[el.id] = el.type==='checkbox' ? el.checked : el.value;
+    DEFAULTS[el.id] = htmlDefault(el);
+    if (el.type==='checkbox') el.checked = DEFAULTS[el.id]; else el.value = DEFAULTS[el.id];
+    el.setAttribute('autocomplete', 'off');   // stops the browser from saving and refilling field contents on Back/reload
     el.addEventListener(el.tagName==='SELECT'||el.type==='checkbox' ? 'change' : 'input', () => { syncVis(); calc(); });
     if (el.hasAttribute('data-money')){
       if (!el.hasAttribute('inputmode')) el.inputMode = 'numeric';
@@ -1395,6 +1404,7 @@
   // Puts every field back to its starting value and drops this browser's saved inputs.
   function clearAll(msg){
     try { localStorage.removeItem(STORE); sessionStorage.removeItem('home-calc-cleared'); } catch(e){}
+    firstAt = 0;   // the 48-hour clock starts again with the next thing they enter
     Object.entries(DEFAULTS).forEach(([id,v]) => { const el=$(id); if(!el) return; if (el.type==='checkbox') el.checked=v; else el.value=v; });
     setSeg('ccMode','itemize'); setSeg('taxMode','pct'); setSeg('cmpMode','mine'); setIncomePer('yr', false); setInsPer('mo', false); downDriver='pct'; ITEMS = freshItems();
     preDpaAuto = false; preRateAuto = false; preLenderListId = ''; Object.assign(preSet, { rate:null, points:false, cc:false, dpa:false }); preLock();
@@ -1412,7 +1422,7 @@
 
   function save(){
     try {
-      const s = { ver: CODE_VER, at: Date.now(), preDpaAuto, preRateAuto, zip: { fill: zipFill, block: zipBlock, sel: zipSel }, seg:segState, downDriver, loanType, rateCustom, confCustom, dpaSel: dpaSel && dpaSel.id, items: ITEMS, v:{} };
+      const s = { ver: CODE_VER, at: Date.now(), first: firstAt || null, preDpaAuto, preRateAuto, zip: { fill: zipFill, block: zipBlock, sel: zipSel }, seg:segState, downDriver, loanType, rateCustom, confCustom, dpaSel: dpaSel && dpaSel.id, items: ITEMS, v:{} };
       inputs.forEach(el => s.v[el.id] = el.type==='checkbox' ? el.checked : el.value);
       localStorage.setItem(STORE, JSON.stringify(s));
     } catch(e){}
@@ -1421,7 +1431,7 @@
     try {
       ['home-calc-keys', 'home-calc-lookups', 'home-calc-v2', 'fha-calc-v1'].forEach(k => localStorage.removeItem(k));
       const s = JSON.parse(localStorage.getItem(STORE) || 'null'); if (!s) return;
-      if (s.ver !== CODE_VER || !(Date.now() - (s.at || 0) <= IDLE_MS)){
+      if (s.ver !== CODE_VER || expired(s)){
         clearedReason = s.ver !== CODE_VER ? 'updated' : 'idle';
         localStorage.removeItem(STORE);
         return;
@@ -1433,7 +1443,7 @@
       if (s.downDriver) downDriver = s.downDriver;
       if (s.loanType && TYPES[s.loanType]) loanType = s.loanType;
       if (s.rateCustom) rateCustom = Object.assign(rateCustom, s.rateCustom);
-      preDpaAuto = !!s.preDpaAuto; preRateAuto = !!s.preRateAuto;
+      preDpaAuto = !!s.preDpaAuto; preRateAuto = !!s.preRateAuto; firstAt = s.first || 0;
       if (typeof s.confCustom==='boolean') confCustom = s.confCustom;
       if (s.v && s.v.dpaArea) pendingArea = s.v.dpaArea;
       if (s.dpaSel){ dpaSel = findProg(s.dpaSel); if (!dpaSel) pendingSel = s.dpaSel; }   // newer programs only exist in dpa.json, which loads later
@@ -1444,10 +1454,15 @@
   function checkIdle(){
     try {
       const s = JSON.parse(localStorage.getItem(STORE) || 'null');
-      if (s && Date.now() - (s.at || 0) > IDLE_MS){ localStorage.removeItem(STORE); try { sessionStorage.setItem('home-calc-cleared', 'idle'); } catch(e){} location.reload(); }
+      if (expired(s)){ localStorage.removeItem(STORE); try { sessionStorage.setItem('home-calc-cleared', 'idle'); } catch(e){} location.reload(); }
     } catch(e){}
   }
   document.addEventListener('visibilitychange', () => { if (!document.hidden) checkIdle(); });
+  window.addEventListener('pageshow', e => { if (e.persisted) checkIdle(); });   // page brought back from the browser's Back/Forward cache
+  // The 48-hour clock starts with the visitor's first entry: typing or picking in a field, or switching a loan type or toggle.
+  const touched = () => { if (!firstAt) firstAt = Date.now(); };
+  ['input', 'change'].forEach(ev => document.addEventListener(ev, e => { if (e.target.matches && e.target.matches('input, select, textarea')) touched(); }, true));
+  document.addEventListener('click', e => { if (e.target.closest && e.target.closest('.typeseg button, .seg button, .perseg button, #itemsWrap .btn, #itemsTbl .x')) touched(); }, true);
   window.addEventListener('focus', checkIdle);
   setInterval(checkIdle, 15 * 60 * 1000);
 
@@ -1457,7 +1472,7 @@
   try { const r = sessionStorage.getItem('home-calc-cleared'); if (r){ clearedReason = clearedReason || r; sessionStorage.removeItem('home-calc-cleared'); } } catch(e){}
   if (clearedReason) setTimeout(() => {
     const el = $('toast');
-    el.textContent = clearedReason === 'updated' ? 'The calculator was updated, so your saved inputs were cleared.' : 'Your saved inputs were cleared after 48 hours without use.';
+    el.textContent = clearedReason === 'updated' ? 'The calculator was updated, so your saved inputs were cleared.' : 'Your inputs were cleared — they’re kept for 48 hours from when you first entered them.';
     el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 5000);
   }, 300);
   populateAreas();
