@@ -690,6 +690,7 @@
   window.addEventListener('orientationchange', onViewportChange);
   if (screen.orientation && screen.orientation.addEventListener) screen.orientation.addEventListener('change', onViewportChange);
   if (window.visualViewport) visualViewport.addEventListener('resize', onViewportChange);
+  $('results').addEventListener('scroll', () => { if (helpOpen) placeHelp(); }, { passive: true });   // the results column scrolls on its own in the two-column view
   [mqTouch, mqLand].forEach(m => m.addEventListener ? m.addEventListener('change', onViewportChange) : m.addListener(onViewportChange));
   function closeHelp(focusBack){
     $('helpPop').classList.add('hide');
@@ -1359,7 +1360,7 @@
     syncVis(); calc(); toast(msg);
   }
   $('resetBtn').addEventListener('click', () => clearAll('Reset'));
-  $('clearBtn').addEventListener('click', () => { clearAll('All fields cleared'); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  $('clearBtn').addEventListener('click', () => { clearAll('All fields cleared'); window.scrollTo({ top: 0, behavior: 'smooth' }); $('results').scrollTo({ top: 0, behavior: 'smooth' }); });
   function toast(t){ const el=$('toast'); el.textContent=t; el.classList.add('show'); setTimeout(()=>el.classList.remove('show'),1400); }
 
   function save(){
