@@ -1,4 +1,4 @@
-# Home Purchase Calculator — itoowouldlikeahouse.com, itshouldnotbehard.com, i2wouldlikeahouse.com, i2wouldlikeahome.com
+# Home Purchase Calculator — itoowouldlikeahouse.com, itshouldnotbehard.com, i2wouldlikeahouse.com, i2wouldliketobuyahouse.com
 
 FHA, conventional and VA purchase calculator with live market rates, rate buydowns, buyer and seller closing costs, down payment assistance for all 50 states plus DC (with each program's requirements, participating lenders and posted rates), an optional lender pre-approval section, and ZIP-code lookup of county loan limits and property tax. Static site, no server code, on Cloudflare's free plan.
 
