@@ -164,7 +164,32 @@ if tax is None:
 print('Census ACS median family income')
 mfi_c, mfi_s = acs_table(acs_year, 'b19113'), acs_table(acs_year, 'b19113', '0400000US')
 mfi_year = acs_year
+# HUD's limits use the metro area's median, so a county inside a metro area gets the higher of its own
+# median and its metro's (a lower-income county in a rich metro must not be ruled out by its own median).
+def metro_counties():
+    for y in (2023, 2020):
+        data = try_get(f'https://www2.census.gov/programs-surveys/metro-micro/geographies/reference-files/{y}/delineation-files/list1_{y}.xlsx', True)
+        if not data: continue
+        ws = openpyxl.load_workbook(io.BytesIO(data), read_only=True).active
+        out, hdr = {}, None
+        for row in ws.iter_rows(values_only=True):
+            if hdr is None:
+                if row and row[0] and str(row[0]).strip() == 'CBSA Code': hdr = [str(x or '').strip() for x in row]
+                continue
+            r = dict(zip(hdr, row))
+            if not r.get('CBSA Code') or 'Metropolitan' not in str(r.get('Metropolitan/Micropolitan Statistical Area') or ''): continue
+            out[str(r['FIPS State Code']).zfill(2) + str(r['FIPS County Code']).zfill(3)] = str(r['CBSA Code']).strip()
+        print(f'  {y} metro delineation: {len(out):,} metro counties')
+        if out: return out
+    return {}
 if mfi_c and mfi_s:
+    mfi_m = acs_table(acs_year, 'b19113', '310') or {}
+    mfi_m = {k[-5:]: v for k, v in mfi_m.items() if v > 0}
+    in_metro = metro_counties() if mfi_m else {}
+    raised = 0
+    for c, cb in in_metro.items():
+        if c in mfi_c and cb in mfi_m and mfi_m[cb] > mfi_c[c]: mfi_c[c] = mfi_m[cb]; raised += 1
+    print(f'  {len(mfi_m):,} metro/micro areas; {raised:,} counties raised to their metro median')
     mfi_c = {c: int(round(v, -2)) for c, v in mfi_c.items() if v > 0}
     fips_st = {v: k for k, v in st_fips.items()}
     mfi_s = {fips_st[k]: int(round(v, -2)) for k, v in mfi_s.items() if k in fips_st and v > 0}
@@ -203,7 +228,7 @@ geo = {
         'conf': f'FHFA {conf_year} conforming loan limits by county',
         'fha': f'HUD {fha_year} FHA forward mortgage limits by county' if fha_year else None,
         'tax': f'U.S. Census Bureau, American Community Survey {acs_year - 4}-{acs_year} 5-year estimates (B25103 median real estate taxes / B25077 median home value)',
-        'mfi': f'U.S. Census Bureau, American Community Survey {mfi_year - 4}-{mfi_year} 5-year estimates (B19113 median family income)' if mfi_year else None,
+        'mfi': f'U.S. Census Bureau, American Community Survey {mfi_year - 4}-{mfi_year} 5-year estimates (B19113 median family income, county or its metro area, whichever is higher)' if mfi_year else None,
     },
     'confYear': conf_year, 'confBase': base,
     'fhaYear': fha_year, 'fhaFloor': floor,
