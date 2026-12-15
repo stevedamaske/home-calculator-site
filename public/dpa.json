@@ -1,7 +1,7 @@
 {
- "updatedAt": "2026-12-14T19:45:00-05:00",
+ "updatedAt": "2026-12-14T22:00:00-05:00",
  "deepState": null,
- "note": "Programs marked “Checked with agency” (379 of 396) were confirmed on the agency’s or lender’s own site on that date; the rest come from current state guides and are re-checked against each agency on a rolling weekly basis. Lender grants apply only in the lender’s eligible areas. Always confirm amounts and eligibility with the program. Local lists cover each state’s largest cities and counties and can miss smaller programs; a few city websites (for example Portland, Maine) block automated checks, so also ask your city or county housing office.",
+ "note": "Programs marked “Checked with agency” (388 of 405) were confirmed on the agency’s or lender’s own site on that date; the rest come from current state guides and are re-checked against each agency on a rolling weekly basis. Lender grants apply only in the lender’s eligible areas. Always confirm amounts and eligibility with the program. Local lists cover each state’s largest cities and counties and can miss smaller programs; a few city websites (for example Portland, Maine) block automated checks, so also ask your city or county housing office.",
  "national": [
   {
    "id": "chenoa",
@@ -18,14 +18,13 @@
    "forgiveYears": 3,
    "minCredit": 600,
    "loanTypes": [
-    "fha",
-    "usda"
+    "fha"
    ],
-   "incomeNote": "≤115% AMI",
+   "incomeNote": "No income limit",
    "status": "active",
-   "notes": "Forgiven after 36 on-time payments on the FHA first mortgage; 0%, no monthly payment. Over 115% of area median income, only the repayable version is available.",
+   "notes": "Forgiven after 36 consecutive on-time payments on the FHA first mortgage; 0%, 30-year term, no monthly payment. Chenoa’s October 2026 guide and matrix say there are no income limits on FHA DPA. Only paired with an FHA first mortgage (Chenoa’s USDA loan allows no second mortgage). The 5% forgivable option isn’t allowed on FHA high-balance loans.",
    "details": {
-    "incomeText": "Forgivable version: qualifying income at or below 115% of area median income (HUD) for the home’s county. No income limit on the repayable version.",
+    "incomeText": "No income limit (Chenoa: “All FHA: There are no income limitations”)",
     "priceText": "No program price limit stated; FHA loan limits apply",
     "firstMortgage": true,
     "firstMortgageText": "Paired with an FHA first mortgage from a Chenoa-approved lender",
@@ -35,12 +34,11 @@
     "otherReqs": [
      "Min 600 credit score (FHA)",
      "No first-time buyer requirement",
-     "Assistance up to 5% of lower of price or appraised value"
+     "Assistance 3.5% or 5% of lower of price or appraised value",
+     "FHA first mortgage only (25- or 30-yr fixed)"
     ],
-    "sourceUrl": "https://chenoafund.org/program-guidelines-announcement-interest-rate-increase-02-24-25/",
-    "checked": "2026-12-14",
-    "incomeAmiPct": 115,
-    "incomeAmiBySize": false
+    "sourceUrl": "https://www.chenoafund.org/wp-content/uploads/2026/10/October-Product-Matrix-Master-Excel.pdf",
+    "checked": "2026-12-14"
    },
    "firstTimeOnly": false,
    "verified": "2026-12-14",
@@ -62,14 +60,13 @@
    "forgiveYears": null,
    "minCredit": 600,
    "loanTypes": [
-    "fha",
-    "usda"
+    "fha"
    ],
    "incomeNote": "No income limit",
    "status": "active",
-   "notes": "Repayable second mortgage: 10-year term at a rate 1% above your FHA first mortgage rate (loans locked since April 1, 2025), with a monthly payment.",
+   "notes": "Repayable second mortgage: 10-year term at a rate 1% above your FHA first mortgage rate, with a monthly payment. No income limit. Only paired with an FHA first mortgage (Chenoa’s USDA loan allows no second mortgage).",
    "details": {
-    "incomeText": "No income limit (repayable version)",
+    "incomeText": "No income limit",
     "priceText": "No program price limit stated; FHA loan limits apply",
     "firstMortgage": true,
     "firstMortgageText": "Paired with an FHA first mortgage from a Chenoa-approved lender",
@@ -79,9 +76,10 @@
     "otherReqs": [
      "Min 600 credit score (FHA)",
      "No first-time buyer requirement",
-     "Assistance up to 5% of lower of price or appraised value"
+     "Assistance 3.5% or 5% of lower of price or appraised value",
+     "FHA first mortgage only (25- or 30-yr fixed)"
     ],
-    "sourceUrl": "https://chenoafund.org/program-guidelines-announcement-interest-rate-increase-02-24-25/",
+    "sourceUrl": "https://www.chenoafund.org/wp-content/uploads/2026/10/October-Product-Matrix-Master-Excel.pdf",
     "checked": "2026-12-14"
    },
    "firstTimeOnly": false,
@@ -146,7 +144,7 @@
     "conv"
    ],
    "status": "active",
-   "verified": "2026-12-13",
+   "verified": "2026-12-14",
    "group": "lender",
    "notes": "Only for homes in eligible (mostly low- and moderate-income) census tracts, with a Chase DreaMaker, standard agency, FHA or VA purchase loan. Goes first to rate buydown and fees; can’t be used for the down payment on FHA. May be reported as income.",
    "details": {
@@ -163,7 +161,7 @@
      "Grant first lowers rate, then fees, then down payment"
     ],
     "sourceUrl": "https://www.chase.com/personal/mortgage/education/financing-a-home/chase-homebuyer-grant",
-    "checked": "2026-12-13"
+    "checked": "2026-12-14"
    },
    "firstTimeOnly": false,
    "tractBased": true
@@ -185,7 +183,7 @@
     "conv"
    ],
    "status": "active",
-   "verified": "2026-12-13",
+   "verified": "2026-12-14",
    "group": "lender",
    "notes": "Select markets only (260+ cities and counties). Used with Bank of America’s 3%-down mortgage; no homeownership in the past 3 years; income and loan limits apply. Never repaid.",
    "details": {
@@ -202,7 +200,7 @@
      "One grant per property, regardless of number of applicants"
     ],
     "sourceUrl": "https://www.bankofamerica.com/mortgage/affordable-housing-programs/",
-    "checked": "2026-12-13",
+    "checked": "2026-12-14",
     "education": true,
     "educationText": "Homebuyer education required",
     "incomeLimitUnknown": true
@@ -226,7 +224,7 @@
     "conv"
    ],
    "status": "active",
-   "verified": "2026-12-13",
+   "verified": "2026-12-14",
    "group": "lender",
    "notes": "Select markets only. Covers nonrecurring closing costs (title, recording) or a permanent rate buydown — not the down payment. Can be combined with the Down Payment Grant (up to $10,000). Bank of America says it is not available with all loan products and doesn’t name which; ask whether your FHA, VA or conventional loan qualifies.",
    "details": {
@@ -243,7 +241,7 @@
      "Owner-occupied home"
     ],
     "sourceUrl": "https://www.bankofamerica.com/mortgage/affordable-housing-programs/",
-    "checked": "2026-12-13",
+    "checked": "2026-12-14",
     "incomeLimitUnknown": true
    },
    "loanTypesUnconfirmed": true,
@@ -266,7 +264,7 @@
     "conv"
    ],
    "status": "active",
-   "verified": "2026-12-13",
+   "verified": "2026-12-14",
    "group": "lender",
    "notes": "Down payment only, with a Wells Fargo fixed-rate conventional loan on a primary residence. Your current address or the home must be in an eligible area; location-based income limits apply. Amount counted here at the $5,000 minimum. May be taxable. Can be combined with Wells Fargo’s Dream. Plan. Home.℠ closing cost credit (up to $5,000).",
    "details": {
@@ -284,7 +282,7 @@
      "May be taxable (1099-MISC)"
     ],
     "sourceUrl": "https://www.wellsfargo.com/mortgage/buying-a-house/affordable-options/",
-    "checked": "2026-12-13",
+    "checked": "2026-12-14",
     "incomeLimitUnknown": true
    },
    "firstTimeOnly": false,
@@ -306,11 +304,11 @@
     "conv"
    ],
    "status": "active",
-   "verified": "2026-12-13",
+   "verified": "2026-12-14",
    "group": "lender",
    "notes": "Only with U.S. Bank’s American Dream loan (offered in 31 states) (fixed rate; U.S. Bank pays the mortgage insurance). Can go toward down payment, closing costs or required repairs. Income at or below area median, or a home in a low-to-moderate income area. Credit score 640+ (680+ for 2–4 units). Minimum of $5,500 isn’t reflected in the calculation here.",
    "details": {
-    "incomeText": "At or below area median income, or property in a low-to-moderate income area",
+    "incomeText": "Income at or below the area median income where you buy, or buy in a low-to-moderate income area (no income limit there)",
     "priceText": "Not stated",
     "contribText": "At least $1,000 of your own money",
     "firstMortgage": true,
@@ -323,7 +321,7 @@
      "Subject to credit approval and program guidelines"
     ],
     "sourceUrl": "https://www.usbank.com/home-loans/mortgage/american-dream-mortgage.html",
-    "checked": "2026-12-13",
+    "checked": "2026-12-14",
     "contribAmt": 1000,
     "maxDti": 45,
     "education": true,
@@ -353,7 +351,7 @@
     "conv"
    ],
    "status": "active",
-   "verified": "2026-12-13",
+   "verified": "2026-12-14",
    "group": "lender",
    "notes": "Three grants: Low-Income Grant up to $2,500 (≤50% AMI, first-time buyers); Low to Moderate Income Borrower Grant up to $3,000 (≤80% AMI in an eligible tract); PNC Grant up to $5,000 for homes in targeted low- and moderate-income tracts in PNC’s area. Can go toward points, down payment, closing costs or escrow. PNC doesn’t say which loan types qualify; confirm with PNC. Low-Income Grant requires a first-time buyer; the other two do not state a first-time rule.",
    "details": {
@@ -369,7 +367,7 @@
      "May be taxable income"
     ],
     "sourceUrl": "https://www.pnc.com/en/personal-banking/borrowing/home-lending/mortgage-loans/low-income-mortgage.html",
-    "checked": "2026-12-13",
+    "checked": "2026-12-14",
     "incomeLimitUnknown": true
    },
    "loanTypesUnconfirmed": true,
@@ -397,7 +395,7 @@
    "incomeNote": "Income under 120% of area median, or home in a low- to moderate-income census tract",
    "status": "active",
    "group": "lender",
-   "verified": "2026-12-13",
+   "verified": "2026-12-14",
    "notes": "Non-repayable lender credit with Citi’s HomeRun® 30-year fixed mortgage (a Citi conventional loan with no mortgage insurance). Goes first to eligible closing costs; any remainder buys down the rate. Can’t be used for the down payment, interim interest or prepaid escrows, and no cash back. Only in markets with Citibank deposit-taking branches. Can’t be combined with other Citi offers. Citi’s mortgage pages now run under Mortgage.com by Citi (Citibank, N.A.).",
    "details": {
     "incomeText": "Under 120% of area median income, or property in a low- to moderate-income census tract",
@@ -417,7 +415,7 @@
      "Not for cash-out refinances"
     ],
     "sourceUrl": "https://www.mortgage.com/home-run-ps-campaign/",
-    "checked": "2026-12-13",
+    "checked": "2026-12-14",
     "incomeLimitUnknown": true
    },
    "tractBased": true
@@ -442,7 +440,7 @@
    "incomeNote": "Income at or below 50% of area median income",
    "status": "active",
    "group": "lender",
-   "verified": "2026-12-13",
+   "verified": "2026-12-14",
    "notes": "Limited-time grant with a TD Bank Fannie Mae HomeReady loan; applications must be taken on or before 1/29/2027. At least one borrower must be a first-time buyer. TD lends mainly in its East Coast footprint (Maine to Florida).",
    "details": {
     "incomeText": "At or below 50% of area median income for the property location",
@@ -457,11 +455,11 @@
      "Application on or before 1/29/2027"
     ],
     "sourceUrl": "https://www.td.com/us/en/personal-banking/mortgage/low-down-payment-affordable-home-loans",
-    "checked": "2026-12-13",
+    "checked": "2026-12-14",
     "incomeAmiPct": 50,
     "incomeAmiBySize": false
    },
-   "tractBased": true
+   "tractBased": false
   },
   {
    "id": "fifththird-dpa",
@@ -486,7 +484,7 @@
    "loanTypesChecked": "2026-12-13",
    "status": "active",
    "group": "lender",
-   "verified": "2026-12-13",
+   "verified": "2026-12-14",
    "notes": "Fifth Third offers down payment assistance and/or lender fee waivers up to $10,000 for homes in income-eligible census tracts (FFIEC) in MI, IN, IL, KY, TN, OH, WV, NC, GA, FL, SC, TX, AZ and CA. Not available with all loan products (lot, assumption and secondary-financing loans excluded); Fifth Third doesn’t say which first-mortgage types qualify, so ask. Part may be a fee waiver rather than cash for the down payment. Ends when Fifth Third’s allotment runs out. May be taxable. First-time rule not stated.",
    "details": {
     "incomeText": "No income figure stated; property must be in an income-eligible census tract",
@@ -502,7 +500,7 @@
      "May be taxable income"
     ],
     "sourceUrl": "https://www.53.com/content/fifth-third/en/personal-banking/borrowing-basics/mortgage.html",
-    "checked": "2026-12-13",
+    "checked": "2026-12-14",
     "incomeLimitUnknown": true
    },
    "tractBased": true
@@ -527,7 +525,7 @@
    "incomeNote": "Income limits may apply based on property location",
    "status": "active",
    "group": "lender",
-   "verified": "2026-12-13",
+   "verified": "2026-12-14",
    "notes": "Wells Fargo closing cost credit for one-time closing costs (e.g., processing and appraisal fees) on a primary-residence purchase, in certain areas only. Wells Fargo's announcement says it requires a Wells Fargo conventional/conforming or VA mortgage (fixed or adjustable), not FHA/USDA; current page says only 'not available with all loan types'. Announcement also cited household income up to 80% AMI. Can be combined with the Homebuyer Access grant. Not for the down payment.",
    "details": {
     "incomeText": "Income limits may apply based on property location; figures not published",
@@ -542,7 +540,7 @@
      "One-time closing costs only, not down payment"
     ],
     "sourceUrl": "https://www.wellsfargo.com/mortgage/buying-a-house/affordable-options/",
-    "checked": "2026-12-13",
+    "checked": "2026-12-14",
     "incomeLimitUnknown": true
    },
    "loanTypesChecked": "2026-12-13",
@@ -590,9 +588,9 @@
      "Closing costs and prepaid fees only, not down payment"
     ],
     "sourceUrl": "https://www.key.com/personal/home-loans-lines/mortgage/community-lending.html",
-    "checked": "2026-12-13"
+    "checked": "2026-12-14"
    },
-   "verified": "2026-12-13"
+   "verified": "2026-12-14"
   }
  ],
  "states": {
@@ -645,13 +643,14 @@
        "va": 6.375,
        "usda": 6.375,
        "conv": 6.375,
-       "date": "2026-12-11",
+       "date": "2026-12-14",
        "url": "https://www.ahfc.us/buy/resources/current-rates",
-       "note": "AHFC First Home Limited 30-yr rate (same for all insurance types); AHFC posts by program not loan type and the rate page doesn't mention CCA. First Home (non-limited) is 7.000; 97% LTV option adds +0.25"
+       "note": "AHFC First Home Limited 30-yr rate (same for all insurance types); AHFC posts by program not loan type and the rate page doesn't mention CCA. First Home (non-limited) is 6.875; 97% LTV option adds +0.25"
       },
       "incomeLimitUnknown": true
      },
-     "loanTypesUnconfirmed": true
+     "loanTypesUnconfirmed": true,
+     "loanTypesChecked": "2026-12-14"
     },
     {
      "id": "ak-ahelp",
@@ -963,9 +962,9 @@
        "va": 7.25,
        "usda": 7.25,
        "conv": 7.75,
-       "date": "2026-12-13",
+       "date": "2026-12-14",
        "url": "https://www.ahfa.com/programs/homeownership/interest-rates",
-       "note": "Step Up 30-yr fixed (DPA built in); conv = 'CONV - Freddie Mac' (HFA Advantage). Page undated; read 2026-12-13"
+       "note": "Step Up 30-yr fixed (DPA built in); conv = 'CONV - Freddie Mac' (HFA Advantage). Page undated"
       }
      }
     },
@@ -1020,9 +1019,9 @@
        "va": 6.5,
        "usda": 6.5,
        "conv": 7.0,
-       "date": "2026-12-13",
+       "date": "2026-12-14",
        "url": "https://www.ahfa.com/programs/homeownership/interest-rates",
-       "note": "First Step rate as posted (FHA/VA/USDA 6.500%, CONV - Freddie Mac 7.000%); page undated and does not show a separate with-DPA tier; read 2026-12-13"
+       "note": "First Step rate as posted (FHA/VA/USDA 6.500%, CONV - Freddie Mac 7.000%); page undated and does not show a separate with-DPA tier"
       }
      }
     },
@@ -1259,7 +1258,8 @@
       "incomeLimitUnknown": true
      },
      "loanTypesUnconfirmed": true,
-     "verified": "2026-12-04"
+     "verified": "2026-12-04",
+     "loanTypesChecked": "2026-12-14"
     },
     {
      "id": "ar-dpa",
@@ -2792,7 +2792,7 @@
        "va": 6.625,
        "usda": 6.625,
        "conv": 7.0,
-       "date": "2026-12-13",
+       "date": "2026-12-14",
        "url": "https://www.chfa.org/homebuyer-mortgage-interest-rates-/",
        "note": "CHFA first-mortgage rate: Government Insured 6.625% (FHA/VA/USDA), HFA Preferred/Advantage 7.000% (conv); page undated; Targeted Area -0.25% discount not applied"
       }
@@ -2852,7 +2852,7 @@
        "va": 6.625,
        "usda": 6.625,
        "conv": 7.0,
-       "date": "2026-12-13",
+       "date": "2026-12-14",
        "url": "https://www.chfa.org/homebuyer-mortgage-interest-rates-/",
        "note": "CHFA first-mortgage rate: Government Insured 6.625% (FHA/VA/USDA), HFA Preferred/Advantage 7.000% (conv); page undated; Targeted Area -0.25% discount not applied"
       },
@@ -3116,9 +3116,9 @@
       "lenderList": "dc-dchfa",
       "agencyRates": {
        "conv": 7.875,
-       "date": "2026-12-11",
+       "date": "2026-12-14",
        "url": "https://dchfa.org/lenders/dc-open-doors/",
-       "note": "Conventional with 3% DPA, <=80% AMI (>80% AMI with DPA 8.000); FHA with 3.5% DPA shown N/A today (FHA no-DPA 7.125)"
+       "note": "Conventional with 3% DPA, <=80% AMI (>80% AMI with DPA 8.000); FHA with 3.5% DPA shown N/A today (FHA no-DPA 7.250)"
       }
      }
     },
@@ -3162,7 +3162,8 @@
       "sourceUrl": "https://dhcd.dc.gov/page/hpap-eligibility-how-apply-and-program-details",
       "checked": "2026-11-30"
      },
-     "loanTypesUnconfirmed": true
+     "loanTypesUnconfirmed": true,
+     "loanTypesChecked": "2026-12-14"
     },
     {
      "id": "dc-eahp",
@@ -3294,9 +3295,9 @@
        "va": 7.25,
        "usda": 7.25,
        "conv": 7.75,
-       "date": "2026-12-13",
+       "date": "2026-12-14",
        "url": "https://www.destatehousing.com/interest-rates/",
-       "note": "First State Home Loan with Welcome Home (first-time buyer) 30-yr fixed; govt rate applies to FHA/VA/USDA. Open Door: govt 8.25, conv 8.50. Targeted Areas (Welcome Home): 5.75/6.25; page undated (last modified 2026-12-11); unchanged on 2026-12-13 check"
+       "note": "First State Home Loan with Welcome Home (first-time buyer) 30-yr fixed; govt rate applies to FHA/VA/USDA. Open Door: govt 8.75, conv 8.50. Targeted Areas (Welcome Home): 5.75/6.25; page undated"
       }
      },
      "firstTimeOnly": false,
@@ -3349,9 +3350,9 @@
        "va": 7.5,
        "usda": 7.5,
        "conv": 7.875,
-       "date": "2026-12-13",
+       "date": "2026-12-14",
        "url": "https://www.destatehousing.com/interest-rates/",
-       "note": "Keys4You Home Loan, Welcome Home 30-yr fixed; govt rate = FHA/VA/USDA. Targeted Areas: 6.00/6.375; page undated (last modified 2026-12-11); unchanged on 2026-12-13 check"
+       "note": "Keys4You Home Loan, Welcome Home 30-yr fixed; govt rate = FHA/VA/USDA. Targeted Areas: 6.00/6.375; page undated"
       }
      },
      "firstTimeOnly": false,
@@ -3406,9 +3407,9 @@
        "va": 8.0,
        "usda": 8.0,
        "conv": 8.375,
-       "date": "2026-12-13",
+       "date": "2026-12-14",
        "url": "https://www.destatehousing.com/interest-rates/",
-       "note": "Take5 Home Loan, Welcome Home 30-yr fixed; govt rate = FHA/VA/USDA. Targeted Areas: 6.50/6.875; page undated (last modified 2026-12-11); unchanged on 2026-12-13 check"
+       "note": "Take5 Home Loan, Welcome Home 30-yr fixed; govt rate = FHA/VA/USDA. Targeted Areas: 6.50/6.875; page undated"
       }
      },
      "loanTypesChecked": "2026-12-13"
@@ -3460,9 +3461,9 @@
       "lenderList": "de-dsha",
       "agencyRates": {
        "fha": 8.0,
-       "date": "2026-12-13",
+       "date": "2026-12-14",
        "url": "https://www.destatehousing.com/interest-rates/",
-       "note": "Diamond In The Rough, Welcome Home 30-yr fixed; posted only as government loan rate (no conventional rate posted); page undated (last modified 2026-12-11); unchanged on 2026-12-13 check"
+       "note": "Diamond In The Rough, Welcome Home 30-yr fixed; posted only as government loan rate (no conventional rate posted); page undated"
       }
      },
      "loanTypesChecked": "2026-12-13"
@@ -3549,7 +3550,8 @@
        "checked": "2026-12-13",
        "incomeLimitUnknown": true
       },
-      "loanTypesUnconfirmed": true
+      "loanTypesUnconfirmed": true,
+      "loanTypesChecked": "2026-12-14"
      }
     ],
     "Sussex County": [
@@ -3638,7 +3640,7 @@
      "verified": "2026-12-12",
      "details": {
       "incomeText": "Varies by county and household size; FL Housing limits table (2024 high: $178,950 in Monroe)",
-      "priceText": "County purchase price limits apply; figures not published on program page",
+      "priceText": "Homebuyer page says county price limits apply; TBA guide lists only county loan limits",
       "education": true,
       "educationText": "Approved pre-purchase homebuyer course (HUD/national standards), online OK, before closing",
       "contribText": "No set minimum stated",
@@ -3658,7 +3660,8 @@
       ],
       "lenderList": "fl-fhfc",
       "incomeLimitUnknown": true,
-      "priceLimitUnknown": true
+      "priceLimitUnknown": true,
+      "limitsChecked": "2026-12-14"
      }
     },
     {
@@ -3688,7 +3691,7 @@
      "verified": "2026-12-12",
      "details": {
       "incomeText": "Varies by county and household size; FL Housing limits table (2024 high: $178,950 in Monroe)",
-      "priceText": "County purchase price limits apply; figures not published on program page",
+      "priceText": "Homebuyer page says county price limits apply; TBA guide lists only county loan limits",
       "education": true,
       "educationText": "Approved pre-purchase homebuyer course (HUD/national standards), online OK, before closing",
       "contribText": "No set minimum stated",
@@ -3708,7 +3711,8 @@
       ],
       "lenderList": "fl-fhfc",
       "incomeLimitUnknown": true,
-      "priceLimitUnknown": true
+      "priceLimitUnknown": true,
+      "limitsChecked": "2026-12-14"
      }
     },
     {
@@ -3734,7 +3738,7 @@
      "verified": "2026-12-12",
      "details": {
       "incomeText": "Varies by county and household size; FL Housing limits table (2024 high: $178,950 in Monroe)",
-      "priceText": "County purchase price limits apply; figures not published on program page",
+      "priceText": "Homebuyer page says county price limits apply; TBA guide lists only county loan limits",
       "education": true,
       "educationText": "Approved pre-purchase homebuyer course (HUD/national standards), online OK, before closing",
       "contribText": "No set minimum stated",
@@ -3754,7 +3758,8 @@
       ],
       "lenderList": "fl-fhfc",
       "incomeLimitUnknown": true,
-      "priceLimitUnknown": true
+      "priceLimitUnknown": true,
+      "limitsChecked": "2026-12-14"
      }
     },
     {
@@ -3784,7 +3789,7 @@
      "verified": "2026-12-12",
      "details": {
       "incomeText": "Hometown Heroes county limits (2026 table; 2024 high was $178,950 in Monroe)",
-      "priceText": "County purchase price limits apply; figures not published on program page",
+      "priceText": "Homebuyer page says county price limits apply; HTH chart lists only county loan limits",
       "education": true,
       "educationText": "Approved pre-purchase homebuyer course (HUD/national standards), online OK, before closing",
       "contribText": "No set minimum stated",
@@ -3804,7 +3809,8 @@
       ],
       "lenderList": "fl-fhfc",
       "incomeLimitUnknown": true,
-      "priceLimitUnknown": true
+      "priceLimitUnknown": true,
+      "limitsChecked": "2026-12-14"
      }
     }
    ],
@@ -5452,7 +5458,8 @@
        "incomeMax": 182336,
        "priceLimitUnknown": true
       },
-      "loanTypesUnconfirmed": true
+      "loanTypesUnconfirmed": true,
+      "loanTypesChecked": "2026-12-14"
      }
     ],
     "Maui County": [
@@ -5498,7 +5505,8 @@
        "checked": "2026-12-13",
        "incomeAmiPct": 140,
        "incomeAmiBySize": false
-      }
+      },
+      "loanTypesChecked": "2026-12-14"
      }
     ],
     "Kauai County": [
@@ -5541,7 +5549,8 @@
        "sourceUrl": "https://www.kauai.gov/Government/Departments-Agencies/Housing-Agency/Homebuyer-Program",
        "checked": "2026-12-13",
        "incomeLimitUnknown": true
-      }
+      },
+      "loanTypesChecked": "2026-12-14"
      }
     ]
    },
@@ -7036,7 +7045,6 @@
       "notes": "City page says the program currently takes applications only for newly built single-family homes from City HOME partners (Habitat, Mennonite Housing, Residential Housing Solutions, Jakub's Ladder, HOPE CD); apply through the partner. Amount and forgiveness (half forgiven after 5 or 10 years) are from a secondary guide; the city page and program PDF don't state them.",
       "reviewed": "2026-11-16",
       "source": "The Mortgage Reports state guide (Nov 2026)",
-      "loanTypesUnconfirmed": true,
       "firstTimeOnly": true,
       "details": {
        "incomeText": "First-time buyers in HOMEownership 80 areas within federal income limits (≤80% AMI); figures not on program page",
@@ -7055,7 +7063,8 @@
        "checked": "2026-12-11",
        "incomeAmiPct": 80,
        "incomeAmiBySize": false
-      }
+      },
+      "loanTypesChecked": "2026-12-14"
      }
     ],
     "Topeka": [
@@ -7238,7 +7247,6 @@
       "conv",
       "usda"
      ],
-     "loanTypesUnconfirmed": true,
      "incomeNote": "Lower-income version of KHC DAP; limits not published",
      "status": "active",
      "notes": "KHC's Check Available Funds page lists Affordable DAP as a funded second-mortgage source (about $1.69M available as of Dec 11, 2026), but current amount, rate and term are not on KHC's public program pages (the only published terms are in a 2018 guide and are out of date). Shown as repayable to be conservative. Ask a KHC-approved lender. Requires a KHC first mortgage.",
@@ -7258,7 +7266,8 @@
       "incomeLimitUnknown": true
      },
      "reviewed": "2026-12-11",
-     "source": "KHC Check Available Funds page (terms not published)"
+     "source": "KHC Check Available Funds page (terms not published)",
+     "loanTypesChecked": "2026-12-14"
     },
     {
      "id": "ky-sam",
@@ -7283,7 +7292,7 @@
      "status": "active",
      "notes": "Launched Aug 2026. 0% deferred second mortgage for first-time buyers of newly built homes in Kentucky. Repay principal plus a share of the home's appreciation at sale, refinance, payoff or maturity. Cannot be combined with KHC DAP.",
      "details": {
-      "incomeText": "Income limits apply; not stated on KHC's program page",
+      "incomeText": "80% of area median income (KHC chart; highest county $87,200)",
       "education": true,
       "educationText": "eHome America homebuyer course ($35) required",
       "lenderRequired": true,
@@ -7298,7 +7307,11 @@
       "sourceUrl": "https://www.kyhousing.org/programs/shared-appreciation-mortgage",
       "checked": "2026-12-04",
       "lenderList": "ky-khc",
-      "incomeLimitUnknown": true
+      "incomeAmiPct": 80,
+      "incomeAmiBySize": false,
+      "priceMax": 566354,
+      "priceText": "Up to $566,354 (KHC limit, June 2026)",
+      "limitsChecked": "2026-12-14"
      },
      "verified": "2026-12-11",
      "loanTypesChecked": "2026-12-12"
@@ -7509,7 +7522,7 @@
    "programs": [
     {
      "id": "la-hs-adv",
-     "name": "HomeStart Advantage (Keys for Service)",
+     "name": "HomeStart Advantage",
      "agency": "LHC",
      "url": "https://www.lhc.la.gov/homestartadvantage",
      "type": "forgivable",
@@ -7519,7 +7532,7 @@
       "pct": 4,
       "of": "loan"
      },
-     "forgiveYears": 3,
+     "forgiveYears": 5,
      "firstTimeOnly": false,
      "minCredit": 640,
      "loanTypes": [
@@ -7529,8 +7542,8 @@
       "usda"
      ],
      "status": "active",
-     "verified": "2026-11-23",
-     "notes": "For full-time law enforcement, firefighters, paramedics and certified teachers. Forgivable assistance.",
+     "verified": "2026-12-14",
+     "notes": "4% of the first mortgage as a 0% second mortgage, fully forgiven after 60 months. Open to all occupations (replaced Keys for Service; loans reserved before 9/9/2026 follow the old rules). No first-time requirement, but you can't own another home at closing. Administered through eHousing Plus.",
      "details": {
       "incomeMax": 125000,
       "incomeText": "Household income up to $125,000",
@@ -7548,6 +7561,7 @@
        "Open to all occupations (formerly Keys for Service)",
        "Cannot own another home at closing",
        "Min credit 640 (660 manufactured)",
+       "Forgiven after 5 years",
        "No duplexes or single-wide mobile homes"
       ],
       "sourceUrl": "https://www.lhc.la.gov/hubfs/Document%20Libraries/Homeownership/LHC-Final-Guide-09-10-26c.pdf",
@@ -7558,7 +7572,7 @@
        "va": 7.6,
        "usda": 7.6,
        "conv": 7.6,
-       "date": "2026-12-13",
+       "date": "2026-12-14",
        "url": "https://www.lhc.la.gov/daily-rates",
        "note": "HomeStart Advantage (4% DPA); page lists 'GNMA' 7.600% (applied to FHA/VA/USDA) and Conventional 7.600%; page undated and doesn't state term"
       }
@@ -7584,8 +7598,8 @@
       "conv"
      ],
      "status": "active",
-     "verified": "2026-11-23",
-     "notes": "0% forgivable second mortgage with a 30-year fixed first mortgage at about market rate. First-time and repeat buyers.",
+     "verified": "2026-12-14",
+     "notes": "0% second mortgage of 4% of the first mortgage, fully forgiven after 60 months, with a 30-year fixed first mortgage at about market rate. Designed for first-time buyers (no home in 3 years). Replaced MRB Assisted (loans reserved before 9/9/2026 keep old rules).",
      "details": {
       "incomeMax": 150780,
       "incomeText": "115% AMI (140% in targeted areas), up to $150,780 (3+ people, St. Tammany); conventional ≤80% AMI",
@@ -7614,12 +7628,13 @@
        "va": 6.95,
        "usda": 6.95,
        "conv": 6.95,
-       "date": "2026-12-13",
+       "date": "2026-12-14",
        "url": "https://www.lhc.la.gov/daily-rates",
        "note": "HomeStart Assist (4% DPA); 'GNMA' 6.950% (applied to FHA/VA/USDA) and Conventional 6.950%; page undated, updated daily"
       }
      },
-     "firstTimeOnly": true
+     "firstTimeOnly": true,
+     "forgiveYears": 5
     },
     {
      "id": "la-soft",
@@ -7672,7 +7687,7 @@
        "va": 7.25,
        "usda": 7.25,
        "conv": 7.5,
-       "date": "2026-12-13",
+       "date": "2026-12-14",
        "url": "https://www.lhc.la.gov/daily-rates",
        "note": "HomeStart Plus (serviced by Lakeview): Government 7.250%, Conventional 7.500%; page undated, updated daily"
       },
@@ -7681,58 +7696,7 @@
      },
      "minCredit": 640,
      "loanTypesChecked": "2026-12-04",
-     "verified": "2026-12-04"
-    },
-    {
-     "id": "la-mrbhome",
-     "name": "MRB Home grant",
-     "agency": "LHC",
-     "url": "https://www.lhc.la.gov/mrb",
-     "type": "grant",
-     "amountText": "5%–9% of loan, by loan amount",
-     "amount": {
-      "max": null,
-      "pct": 5,
-      "of": "loan"
-     },
-     "firstTimeOnly": true,
-     "minCredit": 640,
-     "loanTypes": [
-      "fha",
-      "va",
-      "conv",
-      "usda"
-     ],
-     "incomeNote": "≤80% AMI",
-     "status": "paused",
-     "verified": "2026-11-23",
-     "notes": "Below-market rate. LHC is moving programs to its HomeStart lineup — confirm this one is still offered. Not listed in the agency's current program lineup (Nov 30, 2026) — may be discontinued. As of Dec 2026 LHC lists only its HomeStart programs; MRB loans reserved before 9/9/2026 keep the old terms. Treated as closed to new buyers.",
-     "details": {
-      "incomeText": "≤80% HUD AMI by parish (dollar figures in LHC Exhibit N2)",
-      "priceText": "MRB parish limits (figures in Exhibit N2)",
-      "education": true,
-      "educationText": "HUD-approved counseling class for at least one borrower",
-      "contribAmt": 1500,
-      "contribPct": 1,
-      "contribText": "Lesser of 1% of price or $1,500",
-      "firstMortgage": true,
-      "firstMortgageText": "LHC MRB 30-year fixed first (FHA, VA, RD, Fannie, Freddie)",
-      "maxDti": 41,
-      "lenderRequired": true,
-      "lenderUrl": "https://ehpuniversity.com/louisiana-housing-corporation/",
-      "lenderText": "LHC-approved participating lender",
-      "otherReqs": [
-       "First-time buyers (no home in 3 yrs)",
-       "Housing payment ≤30% of income",
-       "1-unit primary residence",
-       "Not in LHC's Sept 2026 HomeStart guide; may be discontinued"
-      ],
-      "sourceUrl": "https://www.lhc.la.gov/hubfs/Document%20Libraries/Homeownership/MRB/SF%20Lenders%20MRB%20Training%20Manual%205-13-26.pdf",
-      "checked": "2026-11-30",
-      "incomeAmiPct": 80,
-      "incomeAmiBySize": true,
-      "priceLimitUnknown": true
-     }
+     "verified": "2026-12-14"
     }
    ],
    "local": {
@@ -7784,7 +7748,7 @@
        "lenderList": "la-nola"
       },
       "firstTimeOnly": true,
-      "verified": "2026-12-04",
+      "verified": "2026-12-14",
       "loanTypesUnconfirmed": true,
       "forgiveYears": 10,
       "notes": "City CDBG-funded soft second (or closing-cost help up to $5,000, not both). Repay in full if you leave within 5 years; forgiven in steps through year 10. City listed $1M available as of Jan 2026 — confirm funds. First-mortgage loan types not stated by the city.",
@@ -7837,10 +7801,106 @@
        "incomeAmiBySize": false
       },
       "firstTimeOnly": true,
-      "verified": "2026-12-04",
+      "verified": "2026-12-14",
       "loanTypesUnconfirmed": true,
       "notes": "Down payment, buy-down and closing-cost help via city-approved HUD lenders. Repayment/forgiveness terms not published, so shown as deferred. First-mortgage loan types not stated by the city.",
       "loanTypesChecked": "2026-12-12"
+     }
+    ],
+    "Jefferson Parish area": [
+     {
+      "id": "la-jpfa-comfort",
+      "name": "Comfort of Home (Jefferson Parish Finance Authority)",
+      "agency": "Jefferson Parish Finance Authority",
+      "url": "https://jpfinanceauthority.com/program/comfort-of-home/",
+      "type": "forgivable",
+      "amountText": "Up to 4% of loan (0%, 3% or 4% options)",
+      "amount": {
+       "max": null,
+       "pct": 4,
+       "of": "loan"
+      },
+      "forgiveYears": 10,
+      "rate": 0,
+      "firstTimeOnly": false,
+      "minCredit": 640,
+      "loanTypes": [
+       "fha",
+       "va",
+       "conv",
+       "usda"
+      ],
+      "incomeNote": "Income < $124,040 (gov't/Fannie); some conventional options lower",
+      "status": "active",
+      "verified": "2026-12-14",
+      "notes": "0% second mortgage forgiven after 10 years, with a JPFA 30-year fixed first mortgage (FHA, VA, USDA, Fannie HFA Preferred, Freddie HFA Advantage, limited 203k). First-time and repeat buyers. Homes in Jefferson, St. Charles, St. Tammany or St. Bernard parishes. Serviced by U.S. Bank, administered by eHousing. Can combine with JPFA's Heroes to Homeowners and Welcome to Jefferson programs.",
+      "details": {
+       "incomeMax": 124040,
+       "incomeText": "Below $124,040 for FHA/VA/USDA/Fannie; Freddie HFA Advantage and some conventional rows ≤ $70,960",
+       "priceLimitUnknown": true,
+       "priceText": "Price limits not listed on the program page",
+       "firstMortgage": true,
+       "firstMortgageText": "Requires JPFA 30-year fixed first mortgage",
+       "lenderRequired": true,
+       "lenderUrl": "https://jpfinanceauthority.com/home-buyers/find-a-qualified-lender/",
+       "lenderText": "Use a JPFA participating lender",
+       "otherReqs": [
+        "Home in Jefferson, St. Charles, St. Tammany or St. Bernard Parish",
+        "Min credit 640",
+        "Forgiven after 10 years"
+       ],
+       "sourceUrl": "https://jpfinanceauthority.com/program/comfort-of-home/",
+       "checked": "2026-12-14"
+      }
+     }
+    ],
+    "Lafayette": [
+     {
+      "id": "la-lafayette-fthb",
+      "name": "First-Time Homebuyers Assistance Program",
+      "agency": "Lafayette Consolidated Government",
+      "url": "https://www.lafayettela.gov/living-here/housing/first-time-homebuyers-assistance-program/",
+      "type": "repay",
+      "amountText": "Up to $11,000 (2% 15-year second loan; per 2021 brochure)",
+      "amount": {
+       "max": 11000,
+       "pct": null,
+       "of": "price"
+      },
+      "rate": 2,
+      "termYears": 15,
+      "firstTimeOnly": true,
+      "minCredit": null,
+      "loanTypes": [
+       "fha",
+       "va",
+       "conv",
+       "usda"
+      ],
+      "loanTypesUnconfirmed": true,
+      "incomeNote": "Low/moderate income; current limits not posted",
+      "status": "active",
+      "notes": "Down payment/closing-cost loan at 2% over 15 years (about $71/month at the full amount), secured by a second mortgage; balance due if you stop living there. City of Lafayette and unincorporated Lafayette Parish only. Program is listed on LCG's site, but amount and terms come from an April 2021 brochure — confirm with LCG Housing Loans (337-291-5450). First-mortgage loan types not stated.",
+      "details": {
+       "incomeLimitUnknown": true,
+       "incomeText": "Low/moderate income; 2021 brochure listed $38,300 (1 person) to $72,250 (8 people) — current figures not posted",
+       "incomeAmiBySize": true,
+       "priceLimitUnknown": true,
+       "education": true,
+       "educationText": "First-time homebuyer course (LCG HOT course) before closing",
+       "firstMortgage": false,
+       "lenderRequired": true,
+       "lenderText": "Qualify for a first mortgage with a participating lender",
+       "otherReqs": [
+        "City of Lafayette or unincorporated Lafayette Parish only",
+        "No home owned in past 3 years",
+        "Primary residence",
+        "Repayable 2% loan, not forgiven"
+       ],
+       "sourceUrl": "https://www.lafayettela.gov/docs/default-source/community-development-documents/home-buyers-brochure.pdf?sfvrsn=73b532fb_2"
+      },
+      "reviewed": "2026-12-14",
+      "source": "https://www.lafayettela.gov/docs/default-source/community-development-documents/home-buyers-brochure.pdf?sfvrsn=73b532fb_2"
      }
     ]
    },
@@ -7850,6 +7910,15 @@
     ],
     "Shreveport": [
      "22017"
+    ],
+    "Jefferson Parish area": [
+     "22051",
+     "22089",
+     "22103",
+     "22087"
+    ],
+    "Lafayette": [
+     "22055"
     ]
    }
   },
@@ -8181,7 +8250,7 @@
       "usda"
      ],
      "status": "active",
-     "verified": "2026-11-28",
+     "verified": "2026-12-14",
      "notes": "0% deferred 30-year second for down payment and closing costs, repaid when the first mortgage ends (sale, refinance, payoff). Paired with an MMP 1st Time Advantage first mortgage. First-time rule waived in targeted areas and for eligible veterans. Eligible for Partner Match.",
      "details": {
       "incomeMax": 232540,
@@ -8206,19 +8275,21 @@
        "Liquid assets under 20% of price"
       ],
       "sourceUrl": "https://mmp.maryland.gov/home-loans/mmp-1st-time-advantage",
-      "checked": "2026-11-30",
+      "checked": "2026-12-14",
       "lenderList": "md-mmp",
       "agencyRates": {
        "fha": 7.125,
        "va": 7.125,
        "usda": 7.125,
        "conv": 7.5,
-       "date": "2026-12-11",
+       "date": "2026-12-14",
        "url": "https://mmp.maryland.gov/rates",
        "note": "MMP 1st Time Advantage 6000 row; 'Government' column (FHA/VA/USDA incl. FHA 203(k)); conv = FNMA/FHLMC; 30-yr fixed"
       }
      },
-     "minCredit": 640
+     "minCredit": 640,
+     "rate": 0,
+     "termYears": 30
     },
     {
      "id": "md-flex5000",
@@ -8240,7 +8311,7 @@
      ],
      "status": "active",
      "notes": "Replaced Flex 5000. 0% second lien, no payments; due when the first mortgage ends. First-time or repeat buyers. Eligible for Partner Match.",
-     "verified": "2026-11-28",
+     "verified": "2026-12-14",
      "details": {
       "incomeMax": 232540,
       "incomeText": "MMP limits: $137,100-$199,320 (1-2 people), up to $232,540 (3+) in Montgomery, PG, Frederick, Charles",
@@ -8264,18 +8335,21 @@
        "New construction must be in a Priority Funding Area"
       ],
       "sourceUrl": "https://mmp.maryland.gov/home-loans/mmp-flex-loans",
-      "checked": "2026-11-30",
+      "checked": "2026-12-14",
       "lenderList": "md-mmp",
       "agencyRates": {
        "fha": 7.5,
        "va": 7.5,
        "usda": 7.5,
        "conv": 7.875,
-       "date": "2026-12-11",
+       "date": "2026-12-14",
        "url": "https://mmp.maryland.gov/rates",
        "note": "MMP Flex 6000 row; 'Government' column (FHA/VA/USDA incl. FHA 203(k)); conv = FNMA/FHLMC; 30-yr fixed"
       }
-     }
+     },
+     "rate": 0,
+     "minCredit": 640,
+     "firstTimeOnly": false
     },
     {
      "id": "md-flex3",
@@ -8297,7 +8371,7 @@
      ],
      "status": "active",
      "notes": "0% deferred second equal to exactly 3% of the first mortgage, due when the first mortgage ends. Repeat buyers allowed but may not own other real property at closing.",
-     "verified": "2026-11-28",
+     "verified": "2026-12-14",
      "details": {
       "incomeMax": 232540,
       "incomeText": "MMP limits: $137,100-$199,320 (1-2 people), up to $232,540 (3+) in Montgomery, PG, Frederick, Charles",
@@ -8321,24 +8395,27 @@
        "New construction must be in a Priority Funding Area"
       ],
       "sourceUrl": "https://mmp.maryland.gov/home-loans/mmp-flex-loans",
-      "checked": "2026-11-30",
+      "checked": "2026-12-14",
       "lenderList": "md-mmp",
       "agencyRates": {
        "fha": 7.5,
        "va": 7.5,
        "usda": 7.5,
        "conv": 7.875,
-       "date": "2026-12-11",
+       "date": "2026-12-14",
        "url": "https://mmp.maryland.gov/rates",
        "note": "MMP Flex 3% row; 'Government' column (FHA/VA/USDA incl. FHA 203(k)); conv = FNMA/FHLMC; 30-yr fixed"
       }
-     }
+     },
+     "rate": 0,
+     "minCredit": 640,
+     "firstTimeOnly": false
     },
     {
      "id": "md-ffrt",
      "name": "First Homes for First Responders and Teachers",
      "agency": "Maryland Mortgage Program",
-     "url": "https://mmp.maryland.gov/resources-lenders/directives-notifications/directive-2026-10",
+     "url": "https://mmp.maryland.gov/home-loans/mmp-1st-time-advantage/first-homes-first-responders-and-teachers",
      "type": "deferred",
      "amountText": "5% of first mortgage",
      "amount": {
@@ -8353,9 +8430,9 @@
       "usda"
      ],
      "status": "active",
-     "verified": "2026-11-28",
+     "verified": "2026-12-14",
      "group": "profession",
-     "notes": "Launched Sept 2026. First mortgage rate 0.50% below MMP 1st Time Advantage 5%. At least one borrower must work in Maryland as an EMT, firefighter, police officer or teacher. Now listed on the MMP 1st Time Advantage page as an interest-free deferred second for first-time buyers.",
+     "notes": "Started Sept 4, 2026 ($50 million in first-mortgage funds). 0% deferred second equal to 5% of the first mortgage, due when the first mortgage ends; first mortgage rate 0.50% below MMP 1st Time Advantage 5%. At least one borrower works full time in Maryland as an EMT/paramedic, firefighter, police officer, rescue squad member, 911 specialist, or state-certified pre-K-12 teacher or school counselor (signed Maryland job offer also OK). No Partner Match.",
      "details": {
       "incomeMax": 232540,
       "incomeText": "MMP limits: $137,100-$199,320 (1-2 people), up to $232,540 (3+) in Montgomery, PG, Frederick, Charles",
@@ -8378,19 +8455,23 @@
        "Min credit 640",
        "Owner-occupied primary residence"
       ],
-      "sourceUrl": "https://mmp.maryland.gov/home-loans/mmp-1st-time-advantage/first-homes-first-responders-and-teachers",
-      "checked": "2026-11-30",
+      "sourceUrl": "https://mmp.maryland.gov/media/445",
+      "checked": "2026-12-14",
       "lenderList": "md-mmp",
       "agencyRates": {
        "fha": 6.875,
        "va": 6.875,
        "usda": 6.875,
        "conv": 7.25,
-       "date": "2026-12-11",
+       "date": "2026-12-14",
        "url": "https://mmp.maryland.gov/rates",
        "note": "'First Homes for First Responders and Teachers' row (5% DPA); 'Government' column (FHA/VA/USDA incl. FHA 203(k)); conv = FNMA/FHLMC; 30-yr fixed"
       }
-     }
+     },
+     "rate": 0,
+     "termYears": 30,
+     "firstTimeOnly": true,
+     "minCredit": 640
     },
     {
      "id": "md-hk4e",
@@ -8398,9 +8479,9 @@
      "agency": "Maryland Mortgage Program",
      "url": "https://mmp.maryland.gov/home-loans/down-payment-assistance/maryland-employee-offers",
      "type": "deferred",
-     "amountText": "Extra $2,500 on top of the $6,000 DPA ($8,500 total)",
+     "amountText": "Extra $2,500 on top of the $6,000 DPA ($8,500), plus $1,000 Smart Keys 4 Employees if near work (up to $9,500)",
      "amount": {
-      "max": 8500,
+      "max": 9500,
       "pct": null,
       "of": "price"
      },
@@ -8411,9 +8492,9 @@
       "usda"
      ],
      "status": "active",
-     "verified": "2026-11-28",
+     "verified": "2026-12-14",
      "group": "employer",
-     "notes": "Active State of Maryland employees (permanent or contractual). 0% deferred; needs a 1st Time Advantage 6000 or Flex 6000 loan and homebuyer education.",
+     "notes": "Active State of Maryland employees (permanent or contractual); quasi/independent agencies and University System of Maryland don't qualify. 0% deferred; needs a 1st Time Advantage 6000 or Flex 6000 loan and homebuyer education. Extra $1,000 0% deferred Smart Keys 4 Employees loan if the home is within 10 miles of work or in the same county, and in a Priority Funding Area.",
      "details": {
       "incomeMax": 232540,
       "incomeText": "MMP limits: $137,100-$199,320 (1-2 people), up to $232,540 (3+) in Montgomery, PG, Frederick, Charles",
@@ -8430,24 +8511,27 @@
       "lenderUrl": "https://mmp.maryland.gov/lenders-and-partner-listings/search-lender-directory",
       "lenderText": "Use an MMP-approved lender (101 on the July 2026 list)",
       "otherReqs": [
-       "Active State of Maryland employee (POSC paystub); quasi/independent agencies don't qualify",
+       "Active State of Maryland employee (POSC paystub); quasi/independent agencies and USM don't qualify",
+       "Extra $1,000 only if home near work and in a Priority Funding Area",
        "Min credit 640",
        "Owner-occupied primary residence",
        "Liquid assets under 20% of price"
       ],
-      "sourceUrl": "https://mmp.maryland.gov/Lenders/Documents/FactSheets/MMP_FactSheet_PartnerMatch.pdf",
-      "checked": "2026-11-30",
+      "sourceUrl": "https://mmp.maryland.gov/home-loans/down-payment-assistance/maryland-employee-offers",
+      "checked": "2026-12-14",
       "lenderList": "md-mmp",
       "agencyRates": {
        "fha": 7.125,
        "va": 7.125,
        "usda": 7.125,
        "conv": 7.5,
-       "date": "2026-12-11",
+       "date": "2026-12-14",
        "url": "https://mmp.maryland.gov/rates",
        "note": "HK4E pairs with 1st Time Advantage 6000 (rates shown); repeat buyers use Flex 6000 = conv 7.875 / gov 7.500; 'Government' column (FHA/VA/USDA incl. FHA 203(k)); conv = FNMA/FHLMC; 30-yr fixed"
       }
-     }
+     },
+     "rate": 0,
+     "minCredit": 640
     },
     {
      "id": "md-fta5",
@@ -8470,8 +8554,8 @@
       "usda"
      ],
      "status": "active",
-     "notes": "0% deferred second, due when the first mortgage ends. Min credit 640 per 2022 MMP quick reference (current MMP page does not state it); some products require more.",
-     "verified": "2026-11-28",
+     "notes": "0% deferred second, due when the first mortgage ends. Min credit 640 per MMP standard 30-year purchase fact sheet; some products require more.",
+     "verified": "2026-12-14",
      "details": {
       "incomeMax": 232540,
       "incomeText": "MMP limits: $137,100-$199,320 (1-2 people), up to $232,540 (3+) in Montgomery, PG, Frederick, Charles",
@@ -8495,18 +8579,19 @@
        "Liquid assets under 20% of price"
       ],
       "sourceUrl": "https://mmp.maryland.gov/media/56",
-      "checked": "2026-11-30",
+      "checked": "2026-12-14",
       "lenderList": "md-mmp",
       "agencyRates": {
        "fha": 7.375,
        "va": 7.375,
        "usda": 7.375,
        "conv": 7.75,
-       "date": "2026-12-11",
+       "date": "2026-12-14",
        "url": "https://mmp.maryland.gov/rates",
        "note": "1st Time Advantage 5% row; 'Government' column (FHA/VA/USDA incl. FHA 203(k)); conv = FNMA/FHLMC; 30-yr fixed"
       }
-     }
+     },
+     "rate": 0
     },
     {
      "id": "md-fta4",
@@ -8529,7 +8614,7 @@
      ],
      "status": "active",
      "notes": "0% deferred second lien, due when the first mortgage ends. Standard MMP income, credit and price limits.",
-     "verified": "2026-11-28",
+     "verified": "2026-12-14",
      "details": {
       "incomeMax": 232540,
       "incomeText": "MMP limits: $137,100-$199,320 (1-2 people), up to $232,540 (3+) in Montgomery, PG, Frederick, Charles",
@@ -8553,19 +8638,20 @@
        "Liquid assets under 20% of price"
       ],
       "sourceUrl": "https://mmp.maryland.gov/home-loans/mmp-1st-time-advantage",
-      "checked": "2026-11-30",
+      "checked": "2026-12-14",
       "lenderList": "md-mmp",
       "agencyRates": {
        "fha": 7.25,
        "va": 7.25,
        "usda": 7.25,
        "conv": 7.625,
-       "date": "2026-12-11",
+       "date": "2026-12-14",
        "url": "https://mmp.maryland.gov/rates",
        "note": "1st Time Advantage 4% row; 'Government' column (FHA/VA/USDA incl. FHA 203(k)); conv = FNMA/FHLMC; 30-yr fixed"
       }
      },
-     "minCredit": 640
+     "minCredit": 640,
+     "rate": 0
     },
     {
      "id": "md-fta3",
@@ -8589,7 +8675,7 @@
      ],
      "status": "active",
      "notes": "0% deferred second, due when the first mortgage ends.",
-     "verified": "2026-11-28",
+     "verified": "2026-12-14",
      "details": {
       "incomeMax": 232540,
       "incomeText": "MMP limits: $137,100-$199,320 (1-2 people), up to $232,540 (3+) in Montgomery, PG, Frederick, Charles",
@@ -8613,18 +8699,19 @@
        "Liquid assets under 20% of price"
       ],
       "sourceUrl": "https://mmp.maryland.gov/home-loans/mmp-1st-time-advantage",
-      "checked": "2026-11-30",
+      "checked": "2026-12-14",
       "lenderList": "md-mmp",
       "agencyRates": {
        "fha": 7.125,
        "va": 7.125,
        "usda": 7.125,
        "conv": 7.5,
-       "date": "2026-12-11",
+       "date": "2026-12-14",
        "url": "https://mmp.maryland.gov/rates",
        "note": "1st Time Advantage 3% row; 'Government' column (FHA/VA/USDA incl. FHA 203(k)); conv = FNMA/FHLMC; 30-yr fixed"
       }
-     }
+     },
+     "rate": 0
     },
     {
      "id": "md-homestart",
@@ -8648,7 +8735,7 @@
      "incomeNote": "Household income ≤50% of county AMI",
      "status": "active",
      "notes": "Part of the 1st Time Advantage line. 0% deferred 30-year second, due on sale, transfer or payoff. Not combinable with Partner Match.",
-     "verified": "2026-11-28",
+     "verified": "2026-12-14",
      "details": {
       "incomeMax": 82050,
       "incomeText": "Income at or below 50% AMI: $47,500 to $82,050 depending on county (2026)",
@@ -8672,18 +8759,21 @@
        "Owner-occupied primary residence; no other real property at closing"
       ],
       "sourceUrl": "https://mmp.maryland.gov/media/55",
-      "checked": "2026-11-30",
+      "checked": "2026-12-14",
       "lenderList": "md-mmp",
       "agencyRates": {
        "fha": 7.125,
        "va": 7.125,
        "usda": 7.125,
        "conv": 7.375,
-       "date": "2026-12-11",
+       "date": "2026-12-14",
        "url": "https://mmp.maryland.gov/rates",
        "note": "HomeStart 6% row (income <=50% AMI); 'Government' column (FHA/VA/USDA incl. FHA 203(k)); conv = FNMA/FHLMC; 30-yr fixed"
       }
-     }
+     },
+     "rate": 0,
+     "termYears": 30,
+     "minCredit": 640
     },
     {
      "id": "md-partnermatch",
@@ -8706,7 +8796,7 @@
      "status": "active",
      "group": "employer",
      "notes": "0% deferred state loan, due when the first mortgage is paid off. Only with 1st Time Advantage 6000 or Flex 6000 and assistance from an MMP-approved partner.",
-     "verified": "2026-11-28",
+     "verified": "2026-12-14",
      "details": {
       "incomeMax": 232540,
       "incomeText": "MMP limits: $137,100-$199,320 (1-2 people), up to $232,540 (3+) in Montgomery, PG, Frederick, Charles",
@@ -8729,18 +8819,20 @@
        "Owner-occupied primary residence"
       ],
       "sourceUrl": "https://mmp.maryland.gov/Lenders/Documents/FactSheets/MMP_FactSheet_PartnerMatch.pdf",
-      "checked": "2026-11-30",
+      "checked": "2026-12-14",
       "lenderList": "md-mmp",
       "agencyRates": {
        "fha": 7.125,
        "va": 7.125,
        "usda": 7.125,
        "conv": 7.5,
-       "date": "2026-12-11",
+       "date": "2026-12-14",
        "url": "https://mmp.maryland.gov/rates",
        "note": "Partner Match used with 1st Time Advantage 6000 (rates shown); with Flex 6000 = conv 7.875 / gov 7.500; 'Government' column (FHA/VA/USDA incl. FHA 203(k)); conv = FNMA/FHLMC; 30-yr fixed"
       }
-     }
+     },
+     "rate": 0,
+     "minCredit": 640
     },
     {
      "id": "md-homeability",
@@ -8761,7 +8853,7 @@
      "incomeNote": "Household income ≤80% AMI",
      "status": "active",
      "notes": "For buyers with a documented disability, or the guardian/main caregiver of a household member with a disability. 0% deferred second, repaid on sale, refinance or transfer; no forgiveness stated. Paired with a fixed-rate conventional MMP first mortgage (up to 95% financing, 105% combined LTV). Standard MMP credit and price limits.",
-     "verified": "2026-11-28",
+     "verified": "2026-12-14",
      "details": {
       "incomeMax": 131280,
       "incomeText": "Income at or below 80% AMI: $76,000 to $131,280 depending on county (2026)",
@@ -8784,10 +8876,11 @@
        "Owner-occupied primary residence"
       ],
       "sourceUrl": "https://mmp.maryland.gov/home-loans/homeability-loan",
-      "checked": "2026-11-30",
+      "checked": "2026-12-14",
       "lenderList": "md-mmp"
      },
-     "firstTimeOnly": true
+     "firstTimeOnly": true,
+     "minCredit": 640
     },
     {
      "id": "md-smartbuy",
@@ -8810,7 +8903,7 @@
      ],
      "status": "active",
      "notes": "0% loan that pays off at least one borrower's full student loan balance (min $1,000 debt) at closing; fully forgiven after 5 years in the home. Optional add-on: $6,000 deferred DPA, or 6% deferred DPA if income ≤50% AMI. Repeat buyers OK in Targeted Areas; no other real property at closing; approved SmartBuy lender required. Loan types not listed on the page; confirm with lender.",
-     "verified": "2026-11-28",
+     "verified": "2026-12-14",
      "details": {
       "incomeMax": 232540,
       "incomeText": "Standard MMP limits (up to $232,540); 6% DPA add-on only if income at or below 50% AMI",
@@ -8834,14 +8927,67 @@
        "Partner Match not available"
       ],
       "sourceUrl": "https://mmp.maryland.gov/Lenders/Documents/FactSheets/MMP_FactSheet_SmartBuy3.pdf",
-      "checked": "2026-11-30",
+      "checked": "2026-12-14",
       "lenderList": "md-mmp",
       "agencyRates": {
        "conv": 7.5,
-       "date": "2026-12-11",
+       "date": "2026-12-14",
        "url": "https://mmp.maryland.gov/rates",
        "note": "Maryland SmartBuy 6000 / No DPA rows = 7.500 conv; SmartBuy 6% (<50% AMI) = 7.375; conventional only"
       }
+     }
+    },
+    {
+     "id": "md-uplift",
+     "name": "MMP-UPLIFT",
+     "agency": "Maryland DHCD",
+     "url": "https://mmp.maryland.gov/home-loans/mmp-1st-time-advantage/mmp-uplift",
+     "type": "deferred",
+     "amountText": "5% of first mortgage",
+     "amount": {
+      "max": null,
+      "pct": 5,
+      "of": "loan"
+     },
+     "rate": 0,
+     "termYears": 30,
+     "firstTimeOnly": true,
+     "minCredit": 640,
+     "loanTypes": [
+      "fha",
+      "va",
+      "conv",
+      "usda"
+     ],
+     "loanTypesUnconfirmed": true,
+     "status": "active",
+     "verified": "2026-12-14",
+     "notes": "Started July 24, 2026. Only for buyers of homes in DHCD's UPLIFT initiative (new or renovated homes in specific historically redlined/disinvested neighborhoods, listed by DHCD). 0% deferred second, due on sale, refinance or transfer. Not combinable with other MMP DPA or Partner Match; outside grants OK. Fact sheet doesn't list loan types (standard MMP 30-year rules apply).",
+     "details": {
+      "incomeMax": 232540,
+      "incomeText": "MMP limits: $137,100-$199,320 (1-2 people), up to $232,540 (3+) in Montgomery, PG, Frederick, Charles",
+      "priceMax": 1597413,
+      "priceText": "Varies by county: $566,354 to $1,597,413 (targeted areas of Montgomery, PG, Frederick)",
+      "education": true,
+      "educationText": "Approved homebuyer education (HUD, NIS, Fannie or Freddie) within 12 months before closing",
+      "contribText": "No MMP minimum; insurer's down payment rule applies and the DPA can cover it",
+      "firstMortgage": true,
+      "firstMortgageText": "Requires an MMP-UPLIFT 30-year fixed first mortgage",
+      "maxDti": 50,
+      "lenderRequired": true,
+      "lenderCount": 101,
+      "lenderUrl": "https://mmp.maryland.gov/lenders-and-partner-listings/search-lender-directory",
+      "lenderText": "Use an MMP-approved lender (101 on the July 2026 list)",
+      "otherReqs": [
+       "Must buy a home on DHCD's UPLIFT homes list",
+       "First-time buyer per MMP rules",
+       "Ratified contract before reservation",
+       "No other real property at closing",
+       "Not combinable with other MMP DPA or Partner Match"
+      ],
+      "sourceUrl": "https://mmp.maryland.gov/media/441",
+      "checked": "2026-12-14",
+      "lenderList": "md-mmp"
      }
     }
    ],
@@ -8867,8 +9013,8 @@
        "usda"
       ],
       "status": "active",
-      "notes": "20 winners per Trolley Tour lottery (Winter, Spring, Fall; next drawing Feb 26, 2027); no income limit, repeat buyers OK. Must attend a Live Baltimore Trolley Tour, complete counseling and contribute $1,000; fixed-rate mortgages only. City listed 59 incentives left on 11/16/2026.",
-      "verified": "2026-11-28",
+      "notes": "$5,000 for 20 winners per Live Baltimore Trolley Tour lottery (next Winter Trolley Tour in February); no income limit, repeat buyers OK. Must attend the tour, complete City-approved counseling, contract within 12 business days and contribute $1,000; fixed-rate mortgages only. City listed 50 incentives left on 12/14/2026.",
+      "verified": "2026-12-14",
       "details": {
        "incomeText": "No income limit",
        "priceMax": 731400,
@@ -8888,7 +9034,7 @@
         "Must be approved before closing"
        ],
        "sourceUrl": "https://livebaltimore.com/resident-resources/financial-incentives/buying-into-baltimore/",
-       "checked": "2026-11-30"
+       "checked": "2026-12-14"
       }
      },
      {
@@ -8911,7 +9057,7 @@
       "incomeNote": "Brooklyn & Curtis Bay (Baltimore City) and Brooklyn Park (Anne Arundel) only",
       "status": "active",
       "notes": "Forgivable second mortgage; GBA forgives 20% a year over 5 years while the home is your primary residence. No first-time requirement; other properties allowed if lien-free and code-compliant. Needs HUD-certified homebuyer education and pre-approval before applying. Live Baltimore says FHA loans currently cannot be combined; some lenders don't allow it.",
-      "verified": "2026-11-28",
+      "verified": "2026-12-14",
       "forgiveYears": 5,
       "details": {
        "incomeText": "No income limit stated",
@@ -8930,7 +9076,7 @@
         "$5,000 park bonus only on select blocks"
        ],
        "sourceUrl": "https://www.greaterbaybrookalliance.org/housing",
-       "checked": "2026-11-30"
+       "checked": "2026-12-14"
       }
      },
      {
@@ -8953,9 +9099,9 @@
        "usda"
       ],
       "incomeNote": "≤80% AMI",
-      "status": "active",
-      "notes": "City says most incentives are forgiven after 5 years in the home, but FTHIP terms are not spelled out, so shown as deferred. Needs counseling and $1,000 own funds. First-come, first-served; $443,392 left on 11/16/2026.",
-      "verified": "2026-11-28",
+      "status": "paused",
+      "notes": "City page (12/14/2026) says current FTHIP funds are exhausted. When funded: 50% of required down payment, plus possible GAP funding and a rate buydown up to 2.5% ($5,000 bonus in some cases); city says most incentives are forgiven after 5 years, but FTHIP terms are not spelled out, so shown as deferred. Needs counseling and $1,000 own funds.",
+      "verified": "2026-12-14",
       "details": {
        "education": true,
        "educationText": "Homeownership class from a City-approved counseling agency within 1 year before buying",
@@ -8963,7 +9109,7 @@
        "contribText": "$1,000 of your own funds",
        "lenderText": "Your lender and housing counselor apply through the city's Neighborly portal",
        "sourceUrl": "https://www.baltimorecity.gov/dhcd/homeownership-incentives",
-       "checked": "2026-11-30",
+       "checked": "2026-12-14",
        "otherReqs": [
         "First-time homebuyer",
         "Home in Baltimore City",
@@ -8997,8 +9143,8 @@
       ],
       "status": "active",
       "group": "employer",
-      "notes": "City and quasi-City agency employees with 6+ months of service. City says most incentives are forgiven after 5 years, but terms not confirmed per program, so shown as deferred. 62 awards left on 11/16/2026.",
-      "verified": "2026-11-28",
+      "notes": "City and quasi-City agency employees with 6+ months of service. City says most incentives are forgiven after 5 years, but terms not confirmed per program, so shown as deferred. 57 awards left on 12/14/2026.",
+      "verified": "2026-12-14",
       "details": {
        "education": true,
        "educationText": "Homeownership class from a City-approved counseling agency within 1 year before buying",
@@ -9006,7 +9152,7 @@
        "contribText": "$1,000 of your own funds",
        "lenderText": "Your lender and housing counselor apply through the city's Neighborly portal",
        "sourceUrl": "https://www.baltimorecity.gov/dhcd/homeownership-incentives",
-       "checked": "2026-11-30",
+       "checked": "2026-12-14",
        "otherReqs": [
         "City or quasi-City agency employee for 6+ months",
         "Home in Baltimore City",
@@ -9037,8 +9183,8 @@
        "usda"
       ],
       "status": "active",
-      "notes": "For homes that were vacant 1+ year (Vacant Building Notice) and have a new Certificate of Occupancy. Shown as deferred because forgiveness terms are not stated per program. 42 awards left on 11/16/2026.",
-      "verified": "2026-11-28",
+      "notes": "For homes that were vacant 1+ year (Vacant Building Notice) and have a new Certificate of Occupancy. Shown as deferred because forgiveness terms are not stated per program. 26 awards left on 12/14/2026.",
+      "verified": "2026-12-14",
       "details": {
        "education": true,
        "educationText": "Homeownership class from a City-approved counseling agency within 1 year before buying",
@@ -9046,7 +9192,7 @@
        "contribText": "$1,000 of your own funds",
        "lenderText": "Your lender and housing counselor apply through the city's Neighborly portal",
        "sourceUrl": "https://www.baltimorecity.gov/dhcd/homeownership-incentives",
-       "checked": "2026-11-30",
+       "checked": "2026-12-14",
        "otherReqs": [
         "Home was vacant 1+ year under a Vacant Building Notice",
         "Needs a new Certificate of Occupancy",
@@ -9078,8 +9224,8 @@
       ],
       "status": "active",
       "group": "employer",
-      "notes": "Grant for employees of participating employers buying near work. max is the city's share only. 72 incentives left on 11/16/2026.",
-      "verified": "2026-11-28",
+      "notes": "Grant for employees of participating employers buying near work. max is the city's share only. 63 incentives left on 12/14/2026.",
+      "verified": "2026-12-14",
       "details": {
        "education": true,
        "educationText": "Homeownership class from a City-approved counseling agency within 1 year before buying",
@@ -9087,7 +9233,7 @@
        "contribText": "$1,000 of your own funds",
        "lenderText": "Your lender and housing counselor apply through the city's Neighborly portal",
        "sourceUrl": "https://www.baltimorecity.gov/dhcd/homeownership-incentives",
-       "checked": "2026-11-30",
+       "checked": "2026-12-14",
        "otherReqs": [
         "Must work for a participating Live Near Your Work employer",
         "Employer must contribute $1,000-$2,500",
@@ -9121,7 +9267,7 @@
       ],
       "status": "active",
       "notes": "Repaid monthly at 5% over 10 years. Requires an HOC first mortgage; at least one borrower must work in Montgomery County. HOC also pairs RCCAP with the state's House Keys 4 Employees for county government employees.",
-      "verified": "2026-11-28",
+      "verified": "2026-12-14",
       "details": {
        "incomeMax": 199220,
        "incomeText": "$119,532 (1 person), $170,760 (2), $199,220 (3+) per HOC's posted limits (dated 4/5/2023)",
@@ -9136,7 +9282,7 @@
        "lenderUrl": "https://www.hocmc.org/housing-opportunities/homeownership/the-mortgage-purchase-program/participating-mortgage-companies/",
        "lenderText": "Use one of HOC's 15 participating mortgage companies",
        "sourceUrl": "https://www.hocmc.org/housing-opportunities/homeownership/the-mortgage-purchase-program/closing-cost-down-payment-assistance-program/",
-       "checked": "2026-11-30",
+       "checked": "2026-12-14",
        "otherReqs": [
         "At least one borrower works in Montgomery County",
         "First-time buyer (no home in 3 years)",
@@ -9169,7 +9315,7 @@
       ],
       "status": "active",
       "notes": "0% deferred second with an HOC first mortgage; prorated repayment only if sold or paid off within 5 years.",
-      "verified": "2026-11-28",
+      "verified": "2026-12-14",
       "details": {
        "incomeMax": 199220,
        "incomeText": "$119,532 (1 person), $170,760 (2), $199,220 (3+) per HOC's posted limits (dated 4/5/2023)",
@@ -9184,7 +9330,7 @@
        "lenderUrl": "https://www.hocmc.org/housing-opportunities/homeownership/the-mortgage-purchase-program/participating-mortgage-companies/",
        "lenderText": "Use one of HOC's 15 participating mortgage companies",
        "sourceUrl": "https://www.hocmc.org/housing-opportunities/homeownership/the-mortgage-purchase-program/closing-cost-down-payment-assistance-program/",
-       "checked": "2026-11-30",
+       "checked": "2026-12-14",
        "otherReqs": [
         "First-time buyer (no home in 3 years)",
         "Min credit 640 for each borrower",
@@ -9194,7 +9340,8 @@
        "contribText": "Not stated",
        "lenderList": "md-hoc"
       },
-      "firstTimeOnly": true
+      "firstTimeOnly": true,
+      "rate": 0
      },
      {
       "id": "mont-mhp",
@@ -9216,8 +9363,8 @@
        "usda"
       ],
       "status": "active",
-      "verified": "2026-11-28",
-      "notes": "0% deferred second with an MMP first mortgage, due on sale, refinance, transfer or at 30 years. County says MHP and MEDPAL funding is currently limited.",
+      "verified": "2026-12-14",
+      "notes": "0% deferred second with an MMP first mortgage (max $50,000, not over 40% of household income), due on sale, refinance, transfer or at 30 years. MMP page (Dec 2026) confirms $50,000; county earlier said MHP/MEDPAL funding is limited.",
       "details": {
        "incomeMax": 232540,
        "incomeText": "MMP Montgomery limits: $199,320 (1-2 people), $232,540 (3+)",
@@ -9241,9 +9388,11 @@
         "Owner-occupied primary residence"
        ],
        "sourceUrl": "https://mmp.maryland.gov/home-loans/montgomery-county-specialty-products",
-       "checked": "2026-11-30",
+       "checked": "2026-12-14",
        "lenderList": "md-mmp"
-      }
+      },
+      "rate": 0,
+      "minCredit": 640
      },
      {
       "id": "mont-mchaf",
@@ -9265,7 +9414,7 @@
       ],
       "status": "active",
       "notes": "0% deferred second with an HOC first mortgage; prorated repayment if sold or paid off within 10 years.",
-      "verified": "2026-11-28",
+      "verified": "2026-12-14",
       "details": {
        "incomeMax": 199220,
        "incomeText": "$119,532 (1 person), $170,760 (2), $199,220 (3+) per HOC's posted limits (dated 4/5/2023)",
@@ -9280,7 +9429,7 @@
        "lenderUrl": "https://www.hocmc.org/housing-opportunities/homeownership/the-mortgage-purchase-program/participating-mortgage-companies/",
        "lenderText": "Use one of HOC's 15 participating mortgage companies",
        "sourceUrl": "https://www.hocmc.org/wp-content/uploads/2024/07/McHAF-V_Program_Guidelines_8_8_2022.pdf",
-       "checked": "2026-11-30",
+       "checked": "2026-12-14",
        "otherReqs": [
         "First-time buyer (no home in 3 years)",
         "Min credit 640 for each borrower",
@@ -9315,7 +9464,7 @@
       "group": "employer",
       "incomeNote": "MMP and county Workforce Housing income limits",
       "notes": "Approved Montgomery County Government employees. 0% second, due on sale, transfer or refinance; forgiven at 30 years. Borrower must put in 1% of price. Funding currently limited.",
-      "verified": "2026-11-28",
+      "verified": "2026-12-14",
       "details": {
        "incomeMax": 232540,
        "incomeText": "MMP limits (up to $232,540) and county Workforce Housing limits; lower one applies",
@@ -9339,10 +9488,12 @@
         "County says funding is limited"
        ],
        "sourceUrl": "https://mmp.maryland.gov/home-loans/montgomery-county-specialty-products",
-       "checked": "2026-11-30",
+       "checked": "2026-12-14",
        "contribPct": 1,
        "lenderList": "md-mmp"
-      }
+      },
+      "rate": 0,
+      "minCredit": 640
      }
     ],
     "Howard County": [
@@ -9365,8 +9516,8 @@
        "usda"
       ],
       "status": "active",
-      "notes": "Deferred; due on sale, refinance or default. Interest 2 points below the first mortgage rate (2024 changes cap it at 3%). Loan types: HomeStarter, HomeSteader and DreamMaker (first-time buyers) plus Revitalization and Workforce Initiative. Needs $1,000 own funds and a fixed-rate first mortgage. Funds limited, first come first served.",
-      "verified": "2026-11-28",
+      "notes": "Deferred; due on sale, refinance or default. Interest 2 points below the first mortgage rate (2024 changes cap it at 3%). Loan types: HomeStarter, HomeSteader and DreamMaker (first-time buyers) plus Revitalization and Workforce Initiative. Needs $1,000 own funds plus one month PITI in savings and a fixed-rate first mortgage. Funds available but limited, first come first served (Dec 2026). Info packet updated May 2026.",
+      "verified": "2026-12-14",
       "details": {
        "incomeText": "Income chart in county info packet (not readable here); changes each Jan and July",
        "priceMax": 782118,
@@ -9386,7 +9537,7 @@
         "Funds limited, first come first served"
        ],
        "sourceUrl": "https://www.howardcountymd.gov/DHCD-SDLP",
-       "checked": "2026-11-30",
+       "checked": "2026-12-14",
        "incomeLimitUnknown": true
       }
      }
@@ -9410,8 +9561,8 @@
        "conv"
       ],
       "status": "active",
-      "verified": "2026-11-28",
-      "notes": "0% deferred loan for down payment, closing costs or principal reduction; recapture declines over a 15-year affordability period and the loan is forgiven after 15 years. Fixed-rate FHA or conventional first mortgage. Funds first come, first ready.",
+      "verified": "2026-12-14",
+      "notes": "0% deferred loan for down payment, closing costs or principal reduction; county page: no forgiveness years 1-5, then 10% a year, fully forgiven after 15 years of owner occupancy (MMP's P2P page says 10 years; county's terms used). Fixed-rate FHA or conventional first mortgage. Funds first come, first ready; FY2026: $1.2M+ to 33 buyers.",
       "forgiveYears": 15,
       "rate": 0,
       "incomeNote": "≤80% of county AMI",
@@ -9438,7 +9589,7 @@
         "Contract must allow 60+ days to settle"
        ],
        "sourceUrl": "https://www.princegeorgescountymd.gov/sites/default/files/media-document/P2P%20First%20Time%20Homebuyer%20Kit%207-2026_1.pdf",
-       "checked": "2026-11-30",
+       "checked": "2026-12-14",
        "lenderList": "md-pgc"
       }
      }
@@ -9461,12 +9612,14 @@
       "firstTimeOnly": true,
       "loanTypes": [
        "fha",
-       "conv"
+       "va",
+       "conv",
+       "usda"
       ],
       "incomeNote": "≤100% AMI ($133,500 for 4 people, June 2026); price ≤ $500,000",
       "status": "active",
-      "notes": "0% deferred loan, due on sale, transfer, end of owner occupancy or 30 years. Use with an FHA or Maryland Mortgage Program first mortgage. Requires ACDS counseling and 1% own funds; no credit score minimum.",
-      "verified": "2026-11-28",
+      "notes": "0% deferred loan, due on sale, transfer, end of owner occupancy or 30 years. Use with an FHA or Maryland Mortgage Program first mortgage (MMP offers FHA, VA, USDA and conventional). Requires ACDS counseling and 1% own funds; no credit score minimum.",
+      "verified": "2026-12-14",
       "details": {
        "incomeMax": 154875,
        "incomeText": "100% AMI: $93,500 (1 person), $133,500 (4), $154,875 (6+) as of June 2026",
@@ -9489,7 +9642,7 @@
         "Home must be owner-occupied or vacant at offer"
        ],
        "sourceUrl": "https://acdsinc.org/housing-resources/homebuyers/mortgage-assistance/",
-       "checked": "2026-11-30"
+       "checked": "2026-12-14"
       }
      }
     ]
@@ -9791,7 +9944,8 @@
        "checked": "2026-12-13",
        "incomeLimitUnknown": true
       },
-      "loanTypesUnconfirmed": true
+      "loanTypesUnconfirmed": true,
+      "loanTypesChecked": "2026-12-14"
      },
      {
       "id": "me-bgr-closing",
@@ -9836,7 +9990,8 @@
        "checked": "2026-12-13",
        "incomeLimitUnknown": true
       },
-      "loanTypesUnconfirmed": true
+      "loanTypesUnconfirmed": true,
+      "loanTypesChecked": "2026-12-14"
      }
     ]
    },
@@ -9855,7 +10010,7 @@
      "id": "mi-10k",
      "name": "MI 10K DPA",
      "agency": "MSHDA",
-     "url": "https://www.michigan.gov/mshda/homeownership",
+     "url": "https://www.michigan.gov/mshda/pathway-to-housing/mi-10k-dpa-loan",
      "type": "deferred",
      "amountText": "$10,000",
      "amount": {
@@ -9871,8 +10026,8 @@
      ],
      "incomeNote": "Household income and purchase-price limits apply (statewide since May 8, 2023; formerly limited to 236 ZIP codes)",
      "status": "active",
-     "verified": "2026-11-23",
-     "notes": "Available statewide; homebuyer education class required. Paired with an MSHDA first mortgage.",
+     "verified": "2026-12-14",
+     "notes": "0% interest, no monthly payments; due on sale, refinance, payoff of the first mortgage, or when no longer owner-occupied. Statewide; homebuyer education required for all buyers. Must be paired with a MSHDA MI Home Loan (conventional, FHA or USDA per MSHDA). First-time rule (no home in 3 years) waived in targeted areas.",
      "details": {
       "incomeMax": 199220,
       "incomeText": "Varies by county and household size; highest $199,220 (3+ people, Washtenaw, targeted)",
@@ -9892,9 +10047,10 @@
        "Owner-occupied primary residence"
       ],
       "sourceUrl": "https://www.michigan.gov/mshda/pathway-to-housing/mi-10k-dpa-loan",
-      "checked": "2026-11-30",
+      "checked": "2026-12-14",
       "lenderList": "mi-mshda"
-     }
+     },
+     "rate": 0
     }
    ],
    "local": {
@@ -9918,11 +10074,11 @@
        "usda"
       ],
       "status": "active",
-      "notes": "City page confirms up to $25,000 and no home owned in past 3 years. Round 3 launched under Mayor Sheffield, funded with ~$9M CDBG/CDBG-DR. Grant vs loan terms not stated on the city page — shown conservatively as deferred.",
+      "notes": "City of Detroit loan secured by a note and mortgage; nothing owed after a 3-year affordability period (repay 100% if sold in year 1, 67% in year 2, 33% in year 3). Up to $25,000, capped at 50% of down payment + closing costs + prepaids. No home owned in past 3 years. Round 3 under Mayor Sheffield.",
       "firstTimeOnly": true,
       "minCredit": null,
       "incomeNote": "Detroit resident 12+ months (or lost Detroit home to tax foreclosure 2010–2016); income limits apply (2026: $58,700 for 1 to $110,700 for 8 per program partner)",
-      "verified": "2026-11-30",
+      "verified": "2026-12-14",
       "details": {
        "incomeMax": 110700,
        "incomeText": "80% AMI (Wayne County): $58,700 (1) to $110,700 (8) for 2026",
@@ -9942,7 +10098,8 @@
         "Once per lifetime"
        ],
        "sourceUrl": "https://detroitmi.gov/sites/detroitmi.localhost/files/2026-03/CDBG-DR%20DPA%20Policy%20and%20Procedure.docx3_.11.26.pdf",
-       "checked": "2026-11-30"
+       "checked": "2026-12-14",
+       "incomeAmiBySize": true
       },
       "forgiveYears": 3
      },
@@ -9999,14 +10156,14 @@
       "name": "Homebuyer Assistance Fund",
       "agency": "City of Grand Rapids",
       "url": "https://www.grandrapidsmi.gov/departments/community-development/homebuyer-assistance-fund/",
-      "type": "deferred",
+      "type": "forgivable",
       "amountText": "Up to $7,500",
       "amount": {
        "max": 7500,
        "pct": null,
        "of": "price"
       },
-      "forgiveYears": null,
+      "forgiveYears": 5,
       "loanTypes": [
        "fha",
        "va",
@@ -10017,8 +10174,8 @@
       "firstTimeOnly": true,
       "minCredit": null,
       "incomeNote": "≤80% AMI; assets ≤$10,000; price at/below HUD limits",
-      "notes": "Up to $7,500 for down payment, closing costs and prepaids via participating lenders. No home owned in past 3 years; must occupy 5 years. City page does not say grant vs forgivable — shown conservatively as deferred.",
-      "verified": "2026-11-23",
+      "notes": "Forgivable second mortgage ($1,000 to $7,500) for down payment, closing costs and prepaids; forgiven pro rata monthly over 5 years (city policy 900-35). Use with a conventional or government-insured first mortgage from a participating lender. No home owned in past 3 years; must live in home 5 years.",
+      "verified": "2026-12-14",
       "details": {
        "incomeMax": 112600,
        "incomeText": "80% AMI: $59,750 (1) to $112,600 (8), effective June 1, 2026",
@@ -10039,9 +10196,10 @@
         "Must pass HUD/FHA property standards and inspections"
        ],
        "sourceUrl": "https://www.grandrapidsmi.gov/departments/community-development/homebuyer-assistance-fund/",
-       "checked": "2026-11-30",
+       "checked": "2026-12-14",
        "lenderList": "mi-grand-rapids",
-       "priceLimitUnknown": true
+       "priceLimitUnknown": true,
+       "incomeAmiBySize": true
       }
      }
     ],
@@ -10070,7 +10228,7 @@
       "firstTimeOnly": false,
       "minCredit": null,
       "incomeNote": "≤80% AMI ($58,700 for 1 to $110,700 for 8, HUD June 2026); must not currently own a home",
-      "verified": "2026-12-04",
+      "verified": "2026-12-14",
       "details": {
        "incomeMax": 110700,
        "incomeText": "80% AMI: $58,700 (1) to $110,700 (8), HUD June 2026",
@@ -10090,9 +10248,60 @@
         "Live in home 5 years for forgiveness"
        ],
        "sourceUrl": "https://www.cityofwarren.org/wp-content/uploads/2026/10/HOME-DPA-Policies-Procedures-2026.pdf",
-       "checked": "2026-11-30"
+       "checked": "2026-12-14"
       },
       "loanTypesChecked": "2026-12-04"
+     }
+    ],
+    "Lansing": [
+     {
+      "id": "mi-lansing-dpa",
+      "name": "Lansing Down Payment Assistance",
+      "agency": "City of Lansing Community Development",
+      "url": "https://www.lansingmi.gov/down-payment-assistance",
+      "type": "forgivable",
+      "amountText": "Up to $23,000 (based on need)",
+      "amount": {
+       "max": 23000,
+       "pct": null,
+       "of": "price"
+      },
+      "rate": 0,
+      "forgiveYears": 5,
+      "loanTypes": [
+       "fha",
+       "va",
+       "conv",
+       "usda"
+      ],
+      "status": "active",
+      "firstTimeOnly": true,
+      "minCredit": null,
+      "incomeNote": "HOME income limits ($57,500 for 1 to $108,400 for 8); price caps apply",
+      "notes": "HOME-funded 0% loan subordinate to the first mortgage; forgiven after 5 years (existing homes) or 20 years (new construction); due in full if no longer your principal residence. Lansing city limits only; single-family/condo. Can't combine with MSHDA DPA (MSHDA first mortgage OK). Apply via lender through Capital Area Housing Partnership. Funding status not stated.",
+      "verified": "2026-12-14",
+      "details": {
+       "incomeMax": 108400,
+       "incomeText": "$57,500 (1) to $108,400 (8), city program income limits",
+       "incomeAmiBySize": true,
+       "priceMax": 294000,
+       "priceText": "Existing homes $219,000 (Ingham) / $226,000 (Eaton); new construction $294,000",
+       "education": true,
+       "educationText": "Approved homebuyer education course",
+       "contribAmt": 1000,
+       "contribText": "$1,000 minimum; liquid assets over $20,000 must go toward purchase",
+       "firstMortgage": false,
+       "firstMortgageText": "Fixed-rate loan from a licensed lender; no ARMs, balloons or land contracts",
+       "lenderText": "Lender submits file to Capital Area Housing Partnership",
+       "otherReqs": [
+        "Home within Lansing city limits, not in 100-year flood plain",
+        "Single-family or condo (no multi-unit)",
+        "Taxes and insurance escrowed",
+        "No cash back at closing"
+       ],
+       "sourceUrl": "https://www.lansingmi.gov/down-payment-assistance",
+       "checked": "2026-12-14"
+      }
      }
     ]
    },
@@ -10105,6 +10314,10 @@
     ],
     "Warren": [
      "26099"
+    ],
+    "Lansing": [
+     "26065",
+     "26045"
     ]
    }
   },
@@ -10159,13 +10372,13 @@
       "checked": "2026-12-04",
       "lenderList": "mn-mhfa",
       "agencyRates": {
-       "fha": 7.125,
-       "va": 7.125,
-       "usda": 7.125,
-       "conv": 7.5,
-       "date": "2026-12-11",
+       "fha": 7.0,
+       "va": 7.0,
+       "usda": 7.0,
+       "conv": 7.375,
+       "date": "2026-12-14",
        "url": "https://mnhousing.gov/lenders-and-partners/homeownership-lender-toolkit/homeownership-interest-rates",
-       "note": "Start Up 30-yr, 1.5% SRP column; conv = Fannie HFA Preferred / Freddie HFA Advantage; FHA/VA/RD combined; Step Up 30-yr is 7.250 / 7.625"
+       "note": "Start Up 30-yr, 1.5% SRP column; conv = Fannie HFA Preferred / Freddie HFA Advantage; FHA/VA/RD combined; Step Up 30-yr is 7.125 / 7.500"
       }
      }
     },
@@ -10216,11 +10429,11 @@
       "checked": "2026-12-04",
       "lenderList": "mn-mhfa",
       "agencyRates": {
-       "fha": 7.125,
-       "va": 7.125,
-       "usda": 7.125,
-       "conv": 7.5,
-       "date": "2026-12-11",
+       "fha": 7.0,
+       "va": 7.0,
+       "usda": 7.0,
+       "conv": 7.375,
+       "date": "2026-12-14",
        "url": "https://mnhousing.gov/lenders-and-partners/homeownership-lender-toolkit/homeownership-interest-rates",
        "note": "Start Up 30-yr with or without downpayment loan, 1.5% SRP column; conv = HFA Preferred/Advantage; FHA/VA/RD combined"
       }
@@ -10273,11 +10486,11 @@
       "checked": "2026-12-04",
       "lenderList": "mn-mhfa",
       "agencyRates": {
-       "fha": 7.125,
-       "va": 7.125,
-       "usda": 7.125,
-       "conv": 7.5,
-       "date": "2026-12-11",
+       "fha": 7.0,
+       "va": 7.0,
+       "usda": 7.0,
+       "conv": 7.375,
+       "date": "2026-12-14",
        "url": "https://mnhousing.gov/lenders-and-partners/homeownership-lender-toolkit/homeownership-interest-rates",
        "note": "Start Up 30-yr with or without downpayment loan, 1.5% SRP column; conv = HFA Preferred/Advantage; FHA/VA/RD combined"
       }
@@ -10859,7 +11072,7 @@
       "usda"
      ],
      "status": "active",
-     "verified": "2026-11-27",
+     "verified": "2026-12-14",
      "notes": "0% second mortgage, due at sale, refinance, move-out or first-mortgage payoff. No first-time-buyer requirement. Credit per servicer guidelines.",
      "rate": 0,
      "firstTimeOnly": false,
@@ -10882,14 +11095,14 @@
        "0% second, repaid on sale, refinance or payoff"
       ],
       "sourceUrl": "https://www.mshomecorp.com/smart7/",
-      "checked": "2026-11-30",
+      "checked": "2026-12-14",
       "lenderList": "ms-mhc",
       "agencyRates": {
        "fha": 7.04,
        "va": 7.04,
        "usda": 7.04,
        "conv": 7.24,
-       "date": "2026-12-13",
+       "date": "2026-12-14",
        "url": "https://www.mshomecorp.com/home/daily-rates-and-funds-copy/",
        "note": "MHC 'Today's Rates' for Smart7 (undated page; Government rate applied to FHA/VA/USDA, Conventional to conv); 30-yr fixed"
       }
@@ -10914,7 +11127,7 @@
       "usda"
      ],
      "status": "active",
-     "verified": "2026-11-27",
+     "verified": "2026-12-14",
      "notes": "0% second, due at refinance, move-out or first-mortgage payoff. First-time rule (no ownership in 3 years) waived in Target Areas and for veterans. Homebuyer education required.",
      "rate": 0,
      "firstTimeOnly": true,
@@ -10938,14 +11151,14 @@
        "0% second, repaid on sale, refinance or payoff"
       ],
       "sourceUrl": "https://www.mshomecorp.com/easy8/",
-      "checked": "2026-11-30",
+      "checked": "2026-12-14",
       "lenderList": "ms-mhc",
       "agencyRates": {
        "fha": 6.49,
        "va": 6.49,
        "usda": 6.49,
        "conv": 6.69,
-       "date": "2026-12-13",
+       "date": "2026-12-14",
        "url": "https://www.mshomecorp.com/home/daily-rates-and-funds-copy/",
        "note": "MHC 'Today's Rates' for Easy8 (undated page; Government rate applied to FHA/VA/USDA, Conventional to conv); 30-yr fixed"
       }
@@ -10973,8 +11186,8 @@
      "rate": 2,
      "termYears": 15,
      "firstTimeOnly": true,
-     "verified": "2026-11-27",
-     "notes": "2% second mortgage repaid over 15 years. First-time rule waived in target areas and for veterans. Mississippi REALTORS® adds $2,000 more (\"Trusty 10 Plus 2\") while funds last.",
+     "verified": "2026-12-14",
+     "notes": "2% second mortgage repaid over 15 years. First-time rule waived in target areas and for veterans. Mississippi REALTORS® adds $2,000 (\"Trusty10 Plus 2\") for buyers using an agent, while funds last.",
      "details": {
       "incomeMax": 137340,
       "incomeText": "County limits; highest $117,720 (1–2 people) / $137,340 (3+) in Lafayette Co. target area",
@@ -10995,14 +11208,14 @@
        "Extra $2,000 (Plus 2) if using a REALTOR, while funds last"
       ],
       "sourceUrl": "https://www.mshomecorp.com/trusty10/",
-      "checked": "2026-11-30",
+      "checked": "2026-12-14",
       "lenderList": "ms-mhc",
       "agencyRates": {
        "fha": 6.39,
        "va": 6.39,
        "usda": 6.39,
        "conv": 6.59,
-       "date": "2026-12-13",
+       "date": "2026-12-14",
        "url": "https://www.mshomecorp.com/home/daily-rates-and-funds-copy/",
        "note": "MHC 'Today's Rates' for Trusty10 (undated page; Government rate applied to FHA/VA/USDA, Conventional to conv); 30-yr fixed"
       }
@@ -11027,11 +11240,11 @@
       "usda"
      ],
      "status": "active",
-     "notes": "Mississippi Department of Education grant for full-time licensed public school teachers; forgiven after 3 years teaching in a critical teacher-shortage district. Home must be in the county where you teach. 1% own-funds contribution (not gifted) and 1 month reserves. 2026-2027 program live; subject to availability.",
+     "notes": "Mississippi Department of Education grant for licensed public school teachers in critical-shortage districts (68 counties); forgiven after 3 years teaching in the district under a loan agreement. Home must be in the county where you teach. 1% own-funds contribution (not gifted) and 1 month reserves. Subject to availability.",
      "forgiveYears": 3,
      "group": "profession",
      "incomeNote": "No income limit unless combined with another MHC product",
-     "verified": "2026-11-27",
+     "verified": "2026-12-14",
      "details": {
       "incomeText": "No income limit unless combined with another MHC loan product",
       "priceText": "Not stated",
@@ -11049,7 +11262,7 @@
        "Forgiven after 3 years of teaching in the district"
       ],
       "sourceUrl": "https://www.mshomecorp.com/housing-assistance-for-teachers/",
-      "checked": "2026-11-30",
+      "checked": "2026-12-14",
       "lenderList": "ms-mhc"
      }
     },
@@ -11074,7 +11287,7 @@
       "usda"
      ],
      "status": "active",
-     "verified": "2026-11-27",
+     "verified": "2026-12-14",
      "notes": "HOME-funded; MHC describes it as a grant (amount based on need) subject to an affordability period whose length isn't stated, so shown as deferred conservatively. No ownership in past 3 years; HUD-approved homebuyer education required. Assistance can’t exceed 50% of the price; county price limits.",
      "details": {
       "incomeText": "≤80% AMI; up to $78,500 for 4 people (Lafayette Co.); larger households higher, not listed",
@@ -11095,14 +11308,14 @@
        "Primary residence; affordability period applies"
       ],
       "sourceUrl": "https://www.mshomecorp.com/federal-programs/home/home4all/",
-      "checked": "2026-11-30",
+      "checked": "2026-12-14",
       "lenderList": "ms-mhc",
       "agencyRates": {
        "fha": 5.89,
        "va": 5.89,
        "usda": 5.89,
        "conv": 6.09,
-       "date": "2026-12-13",
+       "date": "2026-12-14",
        "url": "https://www.mshomecorp.com/home/daily-rates-and-funds-copy/",
        "note": "MHC 'Today's Rates' for Home4All (undated page; Government rate applied to FHA/VA/USDA, Conventional to conv); 30-yr fixed"
       },
@@ -11136,7 +11349,7 @@
       "firstTimeOnly": true,
       "incomeNote": "≤80% AMI (HOME income rules); price limit not currently published",
       "notes": "City OHCD lists 'Homebuyer & TBRA Assistance' (down payment and closing-cost aid) as a core HOME-funded program for first-time homebuyers; city describes it as loans. Home must be in Jackson city limits and kept as primary residence for a HUD affordability period (length not stated), so shown as deferred conservatively. Amount, price cap ($156,000 previously) and 8-hour education requirement not restated on current city pages; contact OHCD (601-960-2155). Funds limited to open application periods.",
-      "verified": "2026-12-04",
+      "verified": "2026-12-14",
       "loanTypesUnconfirmed": true,
       "details": {
        "incomeText": "Must meet HOME income limits (≤80% AMI); current figures not posted by the city",
@@ -11149,7 +11362,7 @@
         "Apply during open funding periods"
        ],
        "sourceUrl": "https://jacksonms.gov/government/city-departments/planning-and-development/office-of-housing-and-community-development/home-investment/",
-       "checked": "2026-12-04",
+       "checked": "2026-12-14",
        "incomeAmiPct": 80,
        "incomeAmiBySize": true,
        "priceLimitUnknown": true
@@ -11182,7 +11395,7 @@
       "incomeNote": "≤80% AMI",
       "status": "active",
       "notes": "HOME-funded forgivable loan for down payment and/or closing costs; forgiveness period not stated. Listed by the city as an ongoing application program. No homeownership in past 3 years. Single-family detached or new construction in Hattiesburg city limits; no manufactured homes. Amount based on bank and city underwriting.",
-      "verified": "2026-12-04",
+      "verified": "2026-12-14",
       "details": {
        "incomeText": "≤80% AMI by household size; city's posted table is 2022 (4 people $50,250), current limits higher",
        "education": true,
@@ -11347,7 +11560,6 @@
       "conv",
       "usda"
      ],
-     "loanTypesUnconfirmed": true,
      "incomeNote": "60%–140% AMI (state or county, whichever is less); Mineral County capped at 80%",
      "status": "active",
      "notes": "Shared-equity, no-interest second; repaid with an equity share on sale/transfer, refinance, change in occupancy or at end of 30-year term. Only in NeighborWorks-approved Montana counties. Requires fixed-rate fully amortizing first mortgage from an approved lender, 1% borrower funds, HomeStretch counseling and a deed restriction. First-time rule and credit minimum not stated on the site.",
@@ -11372,7 +11584,8 @@
       "checked": "2026-12-13",
       "incomeAmiPct": 140,
       "incomeAmiBySize": false
-     }
+     },
+     "loanTypesChecked": "2026-12-14"
     }
    ],
    "local": {
@@ -11472,7 +11685,8 @@
        "checked": "2026-12-13",
        "incomeAmiPct": 80,
        "incomeAmiBySize": true
-      }
+      },
+      "loanTypesChecked": "2026-12-14"
      }
     ],
     "Bozeman": [
@@ -11512,7 +11726,8 @@
        "checked": "2026-12-13",
        "incomeAmiPct": 80,
        "incomeAmiBySize": true
-      }
+      },
+      "loanTypesChecked": "2026-12-14"
      }
     ]
    },
@@ -11625,9 +11840,9 @@
      "rate": 0,
      "incomeNote": "Income and sales-price limits per NCHFA spreadsheet (not checked)",
      "details": {
-      "incomeText": "Varies by county and household size (bond limits); dollar figures not posted online, ask lender",
+      "incomeText": "Varies by county and household size (federal limits); dollar figures only in NCHFA's county lookup",
       "priceMax": 525000,
-      "priceText": "Up to $525,000",
+      "priceText": "Up to $525,000 (NCHFA Dec 2026 guide)",
       "education": true,
       "educationText": "Required for first-time buyers (one borrower; online or in-person approved course)",
       "contribText": "None required (full $15,000 must be used)",
@@ -11646,7 +11861,8 @@
       "sourceUrl": "https://www.nchfa.com/home-buyers/income-limits",
       "checked": "2026-11-30",
       "lenderList": "nc-nchfa",
-      "incomeLimitUnknown": true
+      "incomeLimitUnknown": true,
+      "limitsChecked": "2026-12-14"
      }
     },
     {
@@ -12107,8 +12323,8 @@
        "fha": 6.625,
        "va": 6.625,
        "usda": 6.625,
-       "conv": 7.125,
-       "date": "2026-12-11",
+       "conv": 7.0,
+       "date": "2026-12-14",
        "url": "https://www.nifa.org/interest-rates",
        "note": "HBA 1st loan rate (with assistance); Government = FHA/VA/USDA; assistance 2nd at 1%, 10-yr"
       }
@@ -12168,8 +12384,8 @@
        "fha": 7.25,
        "va": 7.25,
        "usda": 7.25,
-       "conv": 7.75,
-       "date": "2026-12-11",
+       "conv": 7.625,
+       "date": "2026-12-14",
        "url": "https://www.nifa.org/interest-rates",
        "note": "WHA 1st loan rate (with assistance); Government = FHA/VA/USDA; assistance 2nd at 1%, 10-yr"
       }
@@ -12226,7 +12442,8 @@
       },
       "loanTypesUnconfirmed": true,
       "reviewed": "2026-12-13",
-      "source": "https://www.pinnbank.com/omaha-100"
+      "source": "https://www.pinnbank.com/omaha-100",
+      "loanTypesChecked": "2026-12-14"
      }
     ],
     "Lincoln": [
@@ -12274,7 +12491,8 @@
        "incomeAmiPct": 80,
        "incomeAmiBySize": false
       },
-      "loanTypesUnconfirmed": true
+      "loanTypesUnconfirmed": true,
+      "loanTypesChecked": "2026-12-14"
      }
     ]
    },
@@ -12344,9 +12562,9 @@
        "va": 7.0,
        "usda": 7.0,
        "conv": 7.5,
-       "date": "2026-12-13",
+       "date": "2026-12-14",
        "url": "https://www.nhhousing.org/homeownership/rates/",
-       "note": "Lowest cash-DPA tier ($5,000 'Plus'), 30-yr: gov = Flex Plus (FHA/VA/USDA); conv = Preferred under 80% AMI Plus (over 80%: 7.750). $10k/$15k: gov 7.125/7.250, conv 7.625/7.750. First Government/Conventional (MRB) Plus $5k: 6.250/6.500; page undated"
+       "note": "Lowest cash-DPA tier ($5,000 'Plus'), 30-yr: gov = Flex Plus (FHA/VA/USDA); conv = Preferred under 80% AMI Plus (over 80%: 7.750). $10k/$15k: gov 7.125/7.250, conv 7.625/7.750 (over 80%: 7.875/8.000). First Government/Conventional (MRB) Plus $5k: 6.250/6.500; page undated"
       }
      }
     },
@@ -13085,9 +13303,9 @@
        "va": 6.875,
        "usda": 6.875,
        "conv": 7.0,
-       "date": "2026-12-13",
+       "date": "2026-12-14",
        "url": "https://housingnm.org/lenders-realtors/current-rates",
-       "note": "FirstHome first mortgage, 0+0 points; gov't = FHA/VA/USDA 6.875; conv = FNMA/FHLMC 7.000; page undated (checked 2026-12-13)"
+       "note": "FirstHome first mortgage, 0+0 points; gov't = FHA/VA/USDA 6.875; conv = FNMA/FHLMC 7.000; page undated"
       },
       "incomeLimitUnknown": true,
       "priceLimitUnknown": true
@@ -13142,9 +13360,9 @@
        "va": 6.875,
        "usda": 6.875,
        "conv": 7.0,
-       "date": "2026-12-13",
+       "date": "2026-12-14",
        "url": "https://housingnm.org/lenders-realtors/current-rates",
-       "note": "FirstHome first mortgage (FirstDown Plus third at 0%); page undated (checked 2026-12-13)"
+       "note": "FirstHome first mortgage (FirstDown Plus third at 0%); page undated"
       },
       "incomeLimitUnknown": true,
       "priceLimitUnknown": true
@@ -13205,9 +13423,9 @@
        "va": 6.875,
        "usda": 6.875,
        "conv": 7.0,
-       "date": "2026-12-13",
+       "date": "2026-12-14",
        "url": "https://housingnm.org/lenders-realtors/current-rates",
-       "note": "FirstHome first mortgage, 0+0 points; page undated (checked 2026-12-13)"
+       "note": "FirstHome first mortgage, 0+0 points; page undated"
       }
      },
      "minCredit": 620,
@@ -13257,10 +13475,10 @@
        "fha": 7.75,
        "va": 7.75,
        "usda": 7.75,
-       "conv": 7.875,
-       "date": "2026-12-13",
+       "conv": 7.75,
+       "date": "2026-12-14",
        "url": "https://housingnm.org/lenders-realtors/current-rates",
-       "note": "HomeForward first mortgage; conv = FNMA/FHLMC <80% AMI (>80% AMI 8.000); page undated (checked 2026-12-13)"
+       "note": "HomeForward first mortgage; gov't = FHA/VA/USDA 7.750; conv = FNMA/FHLMC <80% AMI 7.750 (>80% AMI 7.875); page undated"
       },
       "priceLimitUnknown": true
      },
@@ -13293,7 +13511,6 @@
       "conv",
       "usda"
      ],
-     "loanTypesUnconfirmed": true,
      "incomeNote": "≤120% AMI (4-person, by county)",
      "status": "active",
      "notes": "0% DPA loan for buyers of a newly built starter home (≤1,800 sq ft, never occupied) from an MFA-approved builder; repayment deferred until sale, transfer, refinance or move-out (no forgiveness reported). Must use a FirstHome or HomeForward first mortgage. State-funded (2026 HB 200, $10M, ~200 homes); first builder approved fall 2026, more pending. Per-home $50k/$75k confirmed on MFA builder application; loan terms and income limit from Albuquerque Journal.",
@@ -13320,7 +13537,8 @@
       "priceLimitUnknown": true
      },
      "reviewed": "2026-12-11",
-     "source": "https://www.abqjournal.com/business/will-new-mexicos-new-down-payment-subsidy-help-renters-afford-their-first-homes/3173951"
+     "source": "https://www.abqjournal.com/business/will-new-mexicos-new-down-payment-subsidy-help-renters-afford-their-first-homes/3173951",
+     "loanTypesChecked": "2026-12-14"
     }
    ],
    "local": {
@@ -13486,14 +13704,14 @@
       "usda"
      ],
      "status": "active",
-     "verified": "2026-11-27",
-     "notes": "0% interest, no-payment, non-forgivable 30-year second mortgage. 2% or 4% option (higher first-mortgage rate with 4%). No ownership in past 3 years. 640 min credit (660 manufactured). Homebuyer education required. Listed on Nov 25, 2026 rate sheet.",
+     "verified": "2026-12-14",
+     "notes": "0% interest, no-payment, non-forgivable 30-year second mortgage. 2% or 4% option (higher first-mortgage rate with 4%). No ownership in past 3 years. 640 min credit (660 manufactured). Homebuyer education required. Listed on Dec 11, 2026 rate sheet.",
      "rate": 0,
      "termYears": 30,
      "incomeNote": "County income/price limits; conventional ≤ 80% AMI, price ≤ $570,000",
      "details": {
       "incomeMax": 156100,
-      "incomeText": "By county: up to $133,800 (1–2 people) / $156,100 (3+) in Douglas; some targeted areas higher",
+      "incomeText": "By county (limits eff. June 15, 2026): up to $133,800 (1–2 people) / $156,100 (3+) in Douglas; some targeted areas higher",
       "priceMax": 770085,
       "priceText": "By county: $566,354 to $770,085 (Douglas); conventional option capped at $570,000",
       "education": true,
@@ -13502,9 +13720,9 @@
       "firstMortgageText": "Requires HIP 30-year fixed first mortgage (FHA, VA, USDA or conventional)",
       "maxDti": 50,
       "lenderRequired": true,
-      "lenderCount": 89,
+      "lenderCount": 91,
       "lenderUrl": "https://www.homeispossiblenv.org/find-lender-agent/find-lender.php",
-      "lenderText": "Use one of about 89 Home Is Possible lenders",
+      "lenderText": "Use one of about 91 Home Is Possible lenders",
       "otherReqs": [
        "No home owned as primary residence in last 3 years",
        "Primary residence",
@@ -13512,8 +13730,8 @@
        "DPA is a 0% non-forgivable 30-year second, due on sale/refi",
        "Conventional version: income at or below 80% of county AMI"
       ],
-      "sourceUrl": "https://www.homeispossiblenv.org/todays-rates",
-      "checked": "2026-11-30",
+      "sourceUrl": "https://www.homeispossiblenv.org/page/mcc-income-purchase-price-limits",
+      "checked": "2026-12-14",
       "lenderList": "nv-nhd",
       "agencyRates": {
        "fha": 6.875,
@@ -13550,7 +13768,7 @@
      "status": "paused",
      "incomeNote": "Price ≤ $570,000; income ≤ 300% of Federal Poverty Level (FHA/VA/USDA)",
      "verified": "2026-11-27",
-     "notes": "Down payment only (not closing costs). Forgiven after 3 years in the home. 640 min credit (680 manufactured). 6 months Nevada residency and homebuyer education required. Status uncertain: not on the Nov 25, 2026 HIP rate sheet, and the main-site Home First URL now shows the general Home Is Possible page; only the legacy d9 page still describes it. Confirm with a HIP lender.",
+     "notes": "Down payment only (not closing costs). Forgiven after 3 years in the home. 640 min credit (680 manufactured). Still paused (Dec 14, 2026): not on the Dec 11, 2026 HIP rate sheet and not among current HIP programs; only the legacy d9 page describes it. Confirm with a HIP lender.",
      "details": {
       "otherReqs": [
        "Program no longer described on agency site; Home First URL now shows the general homepage"
@@ -13581,7 +13799,7 @@
       "usda"
      ],
      "status": "active",
-     "verified": "2026-11-27",
+     "verified": "2026-12-14",
      "notes": "No first-time-buyer requirement. 0% no-payment, non-forgivable 30-year second mortgage; 3% or 5% option (higher first-mortgage rate with 5%). Conventional options for ≤80% AMI and over-80% AMI (≤ $165,000). 640 min credit (660 manufactured). Homebuyer education required.",
      "rate": 0,
      "termYears": 30,
@@ -13597,17 +13815,17 @@
       "firstMortgageText": "Requires HIP 30-year fixed first mortgage (FHA, VA, USDA or conventional)",
       "maxDti": 50,
       "lenderRequired": true,
-      "lenderCount": 89,
+      "lenderCount": 91,
       "lenderUrl": "https://www.homeispossiblenv.org/find-lender-agent/find-lender.php",
-      "lenderText": "Use one of about 89 Home Is Possible lenders",
+      "lenderText": "Use one of about 91 Home Is Possible lenders",
       "otherReqs": [
        "Primary residence",
        "Min credit 640 (660 manufactured)",
        "May own one other property outside Nevada",
        "DPA is a 0% non-forgivable 30-year second, due on sale/refi"
       ],
-      "sourceUrl": "https://www.homeispossiblenv.org/todays-rates",
-      "checked": "2026-11-30",
+      "sourceUrl": "https://www.homeispossiblenv.org/home-possible",
+      "checked": "2026-12-14",
       "lenderList": "nv-nhd",
       "agencyRates": {
        "fha": 7.625,
@@ -13646,8 +13864,8 @@
      "incomeNote": "Income ≤ $165,000 (conventional ≤ 80% AMI); price ≤ $832,750",
      "status": "active",
      "group": "profession",
-     "notes": "Licensed full-time K–12 public (rate sheet also says charter) school classroom teachers in Nevada. 0% no-payment note, prorated forgiveness over 5 years. Available through Dec 31, 2026. Page metadata mentions $10,000 but body and rate sheet say $7,500. Nov 2026 rate sheet lists FHA/VA/USDA-RD and conventional options.",
-     "verified": "2026-11-27",
+     "notes": "Licensed full-time K–12 public school classroom teachers in Nevada. 0% no-payment note, prorated forgiveness over 5 years. Program page says available through June 30, 2027. Page metadata mentions $10,000 but body and Dec 11, 2026 rate sheet say $7,500. Rate sheet lists FHA and conventional rows; agency's veterans page says it can pair with a VA loan.",
+     "verified": "2026-12-14",
      "details": {
       "incomeMax": 165000,
       "incomeText": "$165,000 (FHA); conventional version: 80% of county AMI",
@@ -13659,17 +13877,17 @@
       "firstMortgageText": "Requires HIP 30-year fixed first mortgage",
       "maxDti": 50,
       "lenderRequired": true,
-      "lenderCount": 89,
+      "lenderCount": 91,
       "lenderUrl": "https://www.homeispossiblenv.org/find-lender-agent/find-lender.php",
-      "lenderText": "Use one of about 89 Home Is Possible lenders",
+      "lenderText": "Use one of about 91 Home Is Possible lenders",
       "otherReqs": [
-       "Full-time classroom teacher at a Nevada K-12 public or charter school",
+       "Full-time classroom teacher at a Nevada K-12 public school",
        "Forgiven over 5 years living in the home",
        "Min credit 640 (660 manufactured)",
-       "Available through Dec 31, 2026"
+       "Available through June 30, 2027"
       ],
-      "sourceUrl": "https://homeispossiblenv.org/program/home-possible-teachers",
-      "checked": "2026-11-30",
+      "sourceUrl": "https://www.homeispossiblenv.org/home-possible-teachers",
+      "checked": "2026-12-14",
       "lenderList": "nv-nhd"
      }
     },
@@ -13698,8 +13916,8 @@
      ],
      "incomeNote": "Income ≤ $165,000; rural Nevada only (excludes Reno, Las Vegas, Henderson, North Las Vegas and urban Clark/Washoe townships)",
      "status": "active",
-     "notes": "0% deferred second mortgage, never forgiven; due at sale, refinance, move-out or 30-year maturity. Min credit 640 (program page says 680 for manufactured homes). A first-time-buyer version offers 2% or 4% with county income/price limits. Rates as of Nov 23, 2026; check address at HALmap.org.",
-     "verified": "2026-11-27",
+     "notes": "0% deferred second mortgage, never forgiven; due at sale, refinance, move-out or 30-year maturity. Min credit 640 (program page says 680 for manufactured homes). A first-time-buyer version offers 2% or 4% with county income/price limits. Listed on Dec 14, 2026 rate page; check address at HALmap.org.",
+     "verified": "2026-12-14",
      "details": {
       "incomeMax": 165000,
       "incomeText": "$165,000; first-time version uses county limits (lower); conventional ≤80% AMI option lower",
@@ -13719,14 +13937,14 @@
        "One-time use"
       ],
       "sourceUrl": "https://nvrural.org/programs/homeownership/down-payment-assistance/",
-      "checked": "2026-11-30",
+      "checked": "2026-12-14",
       "lenderList": "nv-nrh-launchpad",
       "agencyRates": {
        "fha": 7.375,
        "va": 7.375,
        "usda": 7.375,
        "conv": 7.625,
-       "date": "2026-12-11",
+       "date": "2026-12-14",
        "url": "https://nvrural.org/programs/homeownership/program-rates/",
        "note": "'Launchpad' w/3% DPA (5%: gov 7.625, conv 7.750); 'Launchpad for First-Time Homebuyers' 2%: gov 6.625/conv 6.875, 4%: 6.875/7.000; conv = <80% AMI (>80% AMI 3% also 7.625)"
       }
@@ -13757,8 +13975,8 @@
      ],
      "incomeNote": "≤ 80% AMI; Carson City, Douglas, Lyon, Storey and Washoe counties only (excludes Reno city limits)",
      "status": "active",
-     "notes": "0% forgivable second mortgage, no payments; forgiven in full after 5 years (not prorated), repayable if sold or refinanced earlier. Plus 2% permanent rate reduction. Limited funding; active on Nov 23, 2026 rate page.",
-     "verified": "2026-11-27",
+     "notes": "0% forgivable second mortgage, no payments; forgiven in full after 5 years (not prorated), repayable if sold or refinanced earlier. Plus 2% permanent rate reduction. Min credit 620 (TMS servicer only). Limited funding; active on Dec 14, 2026 rate page.",
+     "verified": "2026-12-14",
      "details": {
       "incomeMax": 93440,
       "incomeText": "80% AMI: $72,000–$93,440 by county (highest Storey/Washoe, gov't loans)",
@@ -13778,14 +13996,14 @@
        "Funding is limited"
       ],
       "sourceUrl": "https://nvrural.org/programs/homeownership/down-payment-assistance/",
-      "checked": "2026-11-30",
+      "checked": "2026-12-14",
       "lenderList": "nv-nrh",
       "agencyRates": {
-       "fha": 6.375,
-       "va": 6.375,
-       "usda": 6.375,
+       "fha": 6.5,
+       "va": 6.5,
+       "usda": 6.5,
        "conv": 6.75,
-       "date": "2026-12-11",
+       "date": "2026-12-14",
        "url": "https://nvrural.org/programs/homeownership/program-rates/",
        "note": "Kickstart ($20,000 + 2% discount); conv = <80% AMI; only Carson City, Douglas, Lyon, Storey, Washoe (excl. Reno)"
       },
@@ -13817,8 +14035,8 @@
      ],
      "incomeNote": "≤ 150% AMI by county (e.g. Clark $147,300, Washoe $175,200); price ≤ $832,750; rural Nevada incl. Clark/Washoe communities under 150,000 (excludes Reno, Las Vegas, Henderson, North Las Vegas, Enterprise, Paradise, Spring Valley, Sunrise Manor)",
      "status": "active",
-     "notes": "0% no-payment second mortgage forgiven at the end of 30 years; due earlier on sale, refinance or move-out. Can fund a 2% rate buydown. 6 months Nevada residency; prior NRH program users ineligible. Rate page (Nov 23, 2026): fully reserved, waitlist open, cannot close until moved off the waitlist. Agency page shows it open with limited funding (Nov 30, 2026).",
-     "verified": "2026-11-30",
+     "notes": "0% no-payment second mortgage forgiven at the end of 30 years; due earlier on sale, refinance or move-out. Can fund a 2% rate buydown. 6 months Nevada residency; prior NRH program users ineligible. Rate page (Dec 14, 2026): fully reserved; limited waitlist spots (TMS option only); cannot close until moved off the waitlist.",
+     "verified": "2026-12-14",
      "details": {
       "incomeMax": 175200,
       "incomeText": "150% AMI by county: $101,550 (Mineral) to $175,200 (Storey, Washoe)",
@@ -13835,20 +14053,20 @@
       "otherReqs": [
        "A borrower must be a Nevada resident 6+ months",
        "Not for prior NRH program users",
-       "Min credit 620",
-       "Funding is limited"
+       "Min credit 620 (TMS) / 640 (U.S. Bank)",
+       "Fully reserved; waitlist only (Dec 2026)"
       ],
       "sourceUrl": "https://nvrural.org/programs/homeownership/down-payment-assistance/",
-      "checked": "2026-11-30",
+      "checked": "2026-12-14",
       "lenderList": "nv-nrh",
       "agencyRates": {
        "fha": 7.0,
        "va": 7.0,
        "usda": 7.0,
        "conv": 7.375,
-       "date": "2026-12-11",
+       "date": "2026-12-14",
        "url": "https://nvrural.org/programs/homeownership/program-rates/",
-       "note": "Rural Rocks $20K, 0% discount, US Bank servicer (TMS same 7.000/7.375); with 2% discount US Bank 6.500/6.875 (TMS 6.375/6.750); conv = <80% AMI (>80% AMI 7.500 both); fully reserved, waitlist open"
+       "note": "Rural Rocks $20K, 0% discount, TMS servicer (waitlist is TMS only; US Bank gov 7.125 / conv 7.375); with 2% discount gov 6.500, conv 6.750 TMS / 6.875 US Bank; conv = <80% AMI (>80% AMI 7.500); fully reserved, waitlist open"
       }
      }
     },
@@ -13876,9 +14094,9 @@
       "usda"
      ],
      "incomeNote": "≤ 150% county AMI (Clark $147,300, Washoe $175,200, from 06/09/26); price ≤ $806,500",
-     "status": "active",
+     "status": "paused",
      "group": "profession",
-     "notes": "Essential workers (health care, education, public safety, construction labor) with 6 months Nevada residency; prior HIP recipients ineligible. 0% no-payment, non-forgivable 30-year second mortgage; $20,000 can instead buy 2% or 4% discount points, remainder to down payment/closing. FHA, VA, USDA-RD, Fannie HFA Preferred, Freddie HFA Advantage. $18M first-come revolving pool; not shown on the Nov 2026 HIP rate sheet, so availability should be confirmed. Min credit per HIP product (660 manufactured); confirmed via NHD press release (Dec 2025) and program administrator guide rev. 07/16/26.",
+     "notes": "Essential workers (health care, education, public safety, construction) with 6 months Nevada residency; prior HIP recipients ineligible. 0% no-payment, non-forgivable 30-year second of $20,000 (or 2%/4% discount points). PAUSED Dec 14, 2026: no longer listed among current HIP homebuyer programs, not on the Dec 11, 2026 rate sheet, and its /worker-advantage page now shows only generic HIP content. Only a stale mention remains on the HIP veterans page. Ask a HIP lender whether funds remain.",
      "verified": "2026-11-27",
      "details": {
       "incomeText": "150% of county AMI; 2025 list tops out at $167,700, 2026 limits updated June 2026",
@@ -13896,7 +14114,7 @@
        "Must sign high-cost loan acknowledgement"
       ],
       "sourceUrl": "https://www.homeispossiblenv.org/sites/default/files/2025-12/WorkerAdvantageComplianceInformation-revised.pdf",
-      "checked": "2026-11-30",
+      "checked": "2026-12-14",
       "lenderList": "nv-nhd",
       "incomeAmiPct": 150,
       "incomeAmiBySize": false
@@ -13930,7 +14148,7 @@
       "status": "active",
       "group": "employer",
       "notes": "For workers covered by the Culinary/Bartenders union contract with 2,000+ hours over 3 years. 0% loan, no payments; repaid at face value on sale, rental or refinance (not forgiven). No ownership in past 3 years. Buyer contributes 3.5% (FHA) or 1% (conventional). 8-hour homebuyer class plus counseling. Funds limited, first come first served.",
-      "verified": "2026-11-27",
+      "verified": "2026-12-14",
       "details": {
        "incomeMax": 127223,
        "incomeText": "$111,976 (1–3 people) / $127,223 (4+)",
@@ -13951,7 +14169,7 @@
         "0% loan repaid on sale, rental or refinance"
        ],
        "sourceUrl": "https://culinaryunion226.org/affiliates/housing-fund",
-       "checked": "2026-11-30",
+       "checked": "2026-12-14",
        "priceLimitUnknown": true
       }
      }
@@ -13982,24 +14200,24 @@
       ],
       "incomeNote": "Home Is Possible limits apply",
       "status": "active",
-      "notes": "Washoe County only: down payment and closing-cost help for new homes in the Alpine Vista development, paired with a builder-funded 4% rate buydown (HIP rate sheet Nov 25, 2026). Repayment/forgiveness terms not stated; treated conservatively as deferred. Not available for other homes.",
-      "verified": "2026-11-27",
+      "notes": "Washoe County only: $27,500 down payment and closing-cost help for new homes in the Alpine Vista development, paired with a builder-funded 4% rate buydown (HIP rate sheet Dec 11, 2026). Rate sheet shows no second mortgage for it, but repayment/forgiveness terms are not stated; treated conservatively as deferred. Not available for other homes.",
+      "verified": "2026-12-14",
       "details": {
        "education": true,
        "educationText": "Homebuyer education required (standard HIP rules)",
        "firstMortgage": true,
        "firstMortgageText": "Requires HIP first mortgage (FHA, VA, USDA or conventional)",
        "lenderRequired": true,
-       "lenderCount": 89,
+       "lenderCount": 91,
        "lenderUrl": "https://www.homeispossiblenv.org/find-lender-agent/find-lender.php",
-       "lenderText": "Use one of about 89 Home Is Possible lenders",
+       "lenderText": "Use one of about 91 Home Is Possible lenders",
        "otherReqs": [
         "New homes in Desert Wind Homes' Alpine Vista community (Washoe) only",
         "Pairs with 4% builder-funded rate buydown",
         "Min credit 640"
        ],
        "sourceUrl": "https://www.homeispossiblenv.org/todays-rates",
-       "checked": "2026-11-30",
+       "checked": "2026-12-14",
        "lenderList": "nv-nhd",
        "incomeLimitUnknown": true
       }
@@ -14069,9 +14287,9 @@
       "lenderList": "ny-sonyma",
       "agencyRates": {
        "conv": 7.2,
-       "date": "2026-12-13",
+       "date": "2026-12-14",
        "url": "https://hcr.ny.gov/current-rates",
-       "note": "Low Interest Rate program, 30-yr, 'With Down Payment Assistance' column (7.200%; 6.800% without). Achieving the Dream (income-limited) with DPA = 6.800%. Page undated (checked 2026-12-13); table not split by insurance type"
+       "note": "Low Interest Rate program, 30-yr, 'With Down Payment Assistance' column (7.200%; 6.800% without). Achieving the Dream (income-limited) with DPA = 6.800%. Page undated; table not split by insurance type"
       }
      }
     },
@@ -14124,9 +14342,9 @@
       "lenderList": "ny-sonyma",
       "agencyRates": {
        "conv": 7.2,
-       "date": "2026-12-13",
+       "date": "2026-12-14",
        "url": "https://hcr.ny.gov/current-rates",
-       "note": "Low Interest Rate program, 30-yr, 'With Down Payment Assistance' column (7.200%; 6.800% without). Achieving the Dream (income-limited) with DPA = 6.800%. Page undated (checked 2026-12-13); table not split by insurance type"
+       "note": "Low Interest Rate program, 30-yr, 'With Down Payment Assistance' column (7.200%; 6.800% without). Achieving the Dream (income-limited) with DPA = 6.800%. Page undated; table not split by insurance type"
       }
      }
     },
@@ -14177,9 +14395,9 @@
       "lenderList": "ny-sonyma",
       "agencyRates": {
        "conv": 7.2,
-       "date": "2026-12-13",
+       "date": "2026-12-14",
        "url": "https://hcr.ny.gov/current-rates",
-       "note": "Low Interest Rate program, 30-yr, 'With Down Payment Assistance' column (7.200%; 6.800% without). Achieving the Dream (income-limited) with DPA = 6.800%. Page undated (checked 2026-12-13); table not split by insurance type"
+       "note": "Low Interest Rate program, 30-yr, 'With Down Payment Assistance' column (7.200%; 6.800% without). Achieving the Dream (income-limited) with DPA = 6.800%. Page undated; table not split by insurance type"
       }
      }
     },
@@ -14206,7 +14424,7 @@
      "notes": "30-year fixed Conventional or FHA first mortgage bundled with SONYMA DPA; open to first-time and returning buyers. HCR page gives no DPA amount or forgiveness terms, so typed conservatively as deferred with amount unknown.",
      "verified": "2026-12-12",
      "details": {
-      "incomeText": "Under 80% AMI via Fannie Mae HomeReady lookup (Conventional Plus); FHA Plus term sheet lists no limit",
+      "incomeText": "Conventional Plus: under 80% AMI (Fannie Mae HomeReady lookup); FHA Plus: no income limit listed",
       "priceText": "No price cap; loan limits apply (Conv Plus up to $1,244,850 for 4-family, 2022 sheet)",
       "education": true,
       "educationText": "Required only if all borrowers are first-time buyers (HUD-approved agency, HomeView or MI course)",
@@ -14227,7 +14445,7 @@
       "sourceUrl": "https://hcr.ny.gov/system/files/documents/2022/03/sonyma-conventional-plus-corresp-1-5-22.pdf",
       "checked": "2026-12-12",
       "lenderList": "ny-sonyma",
-      "incomeLimitUnknown": true
+      "limitsChecked": "2026-12-14"
      }
     }
    ],
@@ -14740,7 +14958,7 @@
        "va": 7.75,
        "usda": 7.75,
        "conv": 7.875,
-       "date": "2026-12-11",
+       "date": "2026-12-14",
        "url": "https://ohiohome.org/rates/",
        "note": "Traditional First-Time Homebuyer, 30-yr fixed, with OHFA DPA (3.5% govt / 3% conv). Ohio Heroes with DPA: 7.5 govt / 7.625 conv. EDGE/Next Home rates higher."
       }
@@ -14795,7 +15013,7 @@
        "va": 7.625,
        "usda": 7.625,
        "conv": 7.75,
-       "date": "2026-12-11",
+       "date": "2026-12-14",
        "url": "https://ohiohome.org/rates/",
        "note": "Grants for Grads column, Traditional First-Time Homebuyer, 30-yr fixed with OHFA DPA"
       }
@@ -14841,7 +15059,8 @@
       "sourceUrl": "https://www.communitiesfirstohio.com/for-homebuyers/",
       "checked": "2026-11-30",
       "incomeLimitUnknown": true,
-      "priceLimitUnknown": true
+      "priceLimitUnknown": true,
+      "limitsChecked": "2026-12-14"
      }
     }
    ],
@@ -15052,13 +15271,13 @@
       "checked": "2026-12-11",
       "lenderList": "ok-ohfa",
       "agencyRates": {
-       "fha": 6.5,
-       "va": 6.5,
-       "usda": 6.5,
+       "fha": 6.375,
+       "va": 6.375,
+       "usda": 6.375,
        "conv": 6.625,
-       "date": "2026-12-11",
+       "date": "2026-12-14",
        "url": "https://www.ohfa.org/interest-rates/",
-       "note": "GOLD with 3.5% DPA, 30-yr; 'Government' rate = FHA/VA/USDA (not broken out); conv = GOLD Freddie HFA Advantage. DREAM w/ 3.5% DPA: govt 8.25, Freddie 8.375. GOLD 4Schools/Shield/State Employees: 6.375 govt / 6.5 Freddie"
+       "note": "GOLD with 3.5% DPA (page doesn't state term); 'Government' rate = FHA/VA/USDA (not broken out); conv = GOLD Freddie HFA Advantage. DREAM w/ 3.5% DPA: govt 8.25, Freddie 8.375. GOLD 4Schools/Shield/State Employees: 6.25 govt / 6.5 Freddie"
       }
      },
      "firstTimeOnly": false
@@ -15250,9 +15469,9 @@
         "fha": 6.79,
         "va": 6.79,
         "usda": 6.79,
-        "date": "2026-12-13",
+        "date": "2026-12-14",
         "url": "https://www.ehousingplus.com/tulsa-county-home-finance-authority/program-highlights/",
-        "note": "2026A lock rate with 3.5% DPA (5-yr forgivable 2nd), 620 FICO, 30-yr fixed; rate not dated on page; page undated"
+        "note": "First Home 2026A lock rate with 3.5% DPA (5-yr forgivable 2nd), 620 FICO; FHA/VA/USDA only; page says program started 11/24, rate otherwise undated; term not stated"
        }
       },
       "verified": "2026-12-11",
@@ -15855,7 +16074,8 @@
       "sourceUrl": "https://www.phfa.org/programs/ppd.aspx",
       "checked": "2026-12-13",
       "lenderList": "pa-phfa",
-      "incomeLimitUnknown": true
+      "incomeLimitUnknown": true,
+      "limitsChecked": "2026-12-14"
      }
     },
     {
@@ -16223,10 +16443,10 @@
        "fha": 6.875,
        "va": 6.875,
        "usda": 6.875,
-       "conv": 7.75,
-       "date": "2026-12-10",
+       "conv": 7.625,
+       "date": "2026-12-14",
        "url": "https://www.rihousing.com/interest-rates/",
-       "note": "RIHousing posted purchase rates, 30-yr, zero points: 'FHA, VA, RD Purchase' 6.875% (APR 7.684), Conventional 7.750% (APR 8.316); page does not post separate with/without-DPA rates"
+       "note": "RIHousing posted purchase rates, 20/30-yr, zero points: 'FHA, VA, RD Purchase' 6.875% (APR 7.684), Conventional 7.625% (APR 8.191); page does not post separate with/without-DPA rates"
       }
      }
     },
@@ -16279,10 +16499,10 @@
        "fha": 6.875,
        "va": 6.875,
        "usda": 6.875,
-       "conv": 7.75,
-       "date": "2026-12-10",
+       "conv": 7.625,
+       "date": "2026-12-14",
        "url": "https://www.rihousing.com/interest-rates/",
-       "note": "RIHousing posted purchase rates, 30-yr, zero points: 'FHA, VA, RD Purchase' 6.875% (APR 7.684), Conventional 7.750% (APR 8.316); page does not post separate with/without-DPA rates"
+       "note": "RIHousing posted purchase rates, 20/30-yr, zero points: 'FHA, VA, RD Purchase' 6.875% (APR 7.684), Conventional 7.625% (APR 8.191); page does not post separate with/without-DPA rates"
       }
      }
     },
@@ -16336,10 +16556,10 @@
        "fha": 6.875,
        "va": 6.875,
        "usda": 6.875,
-       "conv": 7.75,
-       "date": "2026-12-10",
+       "conv": 7.625,
+       "date": "2026-12-14",
        "url": "https://www.rihousing.com/interest-rates/",
-       "note": "RIHousing posted purchase rates, 30-yr, zero points: 'FHA, VA, RD Purchase' 6.875% (APR 7.684), Conventional 7.750% (APR 8.316); page does not post separate with/without-DPA rates; no separate FirstGenHomeRI rate"
+       "note": "RIHousing posted purchase rates, 20/30-yr, zero points: 'FHA, VA, RD Purchase' 6.875% (APR 7.684), Conventional 7.625% (APR 8.191); page does not post separate with/without-DPA rates; no separate FirstGenHomeRI rate"
       }
      }
     },
@@ -16453,7 +16673,7 @@
      "agency": "SC Housing",
      "url": "https://schousing.sc.gov/homebuyers/programs-homebuyers/palmetto-home-advantage",
      "type": "forgivable",
-     "amountText": "3% or 4% of loan",
+     "amountText": "Up to 4% of loan (0%, 3% or 4% options), forgiven over 10 years",
      "amount": {
       "max": null,
       "pct": 4,
@@ -16468,27 +16688,32 @@
       "usda"
      ],
      "status": "active",
-     "incomeNote": "Borrower income ≤ $135,750",
-     "verified": "2026-12-04",
+     "incomeNote": "Credit-qualifying income ≤ $140,000 (program guide eff. 8/11/2026)",
+     "verified": "2026-12-14",
      "notes": "Forgivable, no monthly payment. First-time, move-up and repeat buyers in all 46 counties; no price limit.",
      "details": {
       "incomeMax": 140000,
-      "incomeText": "$140,000 borrower income, any household size (2026-27 limits chart; program page still shows $135,750)",
-      "priceText": "No price limit",
-      "contribText": "Not stated; LTV up to 96.5% FHA, 97% conventional, 100% VA/USDA",
+      "incomeText": "$140,000 credit-qualifying income, any household size (program guide eff. 8/11/2026; program web page still shows $135,750)",
+      "priceText": "No program price limit; FHA/VA/USDA/conforming loan limits apply (no high-balance)",
+      "contribText": "None unless AUS/insurer requires; 3% on 2-unit homes",
       "firstMortgage": true,
       "firstMortgageText": "Requires SC Housing first mortgage (FHA, VA, USDA or conventional HFA Preferred/Advantage)",
       "lenderRequired": true,
       "lenderUrl": "https://schousing.sc.gov/homebuyers/find-lender",
       "lenderText": "Use an SC Housing approved lending partner (search by county)",
       "otherReqs": [
-       "DPA forgiven over 10 years",
-       "Min credit 640",
+       "DPA forgiven over 10 years; repaid if sold/refinanced first",
+       "Min credit 640 (660 manufactured/FHA manual)",
+       "Max DTI 50% (or AUS)",
+       "Homebuyer education required",
        "Statewide, all 46 counties"
       ],
-      "sourceUrl": "https://schousing.sc.gov/sites/schousing/files/Documents/Homebuyers/Marketing%20Fliers/10.01.26%20-%20Palmetto%20Home%20Advantage%20Flyer.pdf",
-      "checked": "2026-12-04",
-      "lenderList": "sc-schousing"
+      "sourceUrl": "https://schousing.sc.gov/sites/schousing/files/Documents/Homebuyers/Palmetto%20Home%20Advantage/PA-020%20Palmetto%20Home%20Advantage%20Program%20Guide%20(08.04.2026)%20.pdf",
+      "checked": "2026-12-14",
+      "lenderList": "sc-schousing",
+      "education": true,
+      "educationText": "Approved homebuyer course within 12 months before closing (all buyers, even repeat)",
+      "maxDti": 50
      },
      "firstTimeOnly": false
     },
@@ -16517,7 +16742,7 @@
      ],
      "incomeNote": "County limits, up to $164,500",
      "status": "active",
-     "notes": "0% second mortgage, no payments, repaid if you sell or refinance within 15 years. First-time rule (3 yrs) applies in 12 non-targeted counties only; one-time veteran waiver. Federal recapture tax may apply on sale within 9 years.",
+     "notes": "0% second mortgage, no payments, forgiven after 15 years in the home. First-time rule (3 yrs) applies in non-targeted counties; targeted-area repeat buyers eligible; one-time veteran waiver. Federal recapture tax may apply on sale within 9 years. Sub-options (First Generation, Families with Disabilities) may add a reduced rate.",
      "details": {
       "incomeMax": 164500,
       "incomeText": "By county and household size, 2026-27 (eff. 6/1/2026): e.g. Richland $95,800/$110,170; Charleston $117,500/$135,125; up to $164,500 (3+ people, Berkeley/Dorchester)",
@@ -16542,7 +16767,7 @@
       "checked": "2026-12-04",
       "lenderList": "sc-schousing"
      },
-     "verified": "2026-12-04"
+     "verified": "2026-12-14"
     },
     {
      "id": "sc-county",
@@ -16591,7 +16816,7 @@
      "forgiveYears": 15,
      "minCredit": 640,
      "notes": "Community option under the SC Housing Homebuyer (bond) program for designated counties; may include a reduced rate. Forgivable DPA; 15-year term assumed from bond DPA terms. First-time or move-up buyers, but cannot own a principal residence at closing.",
-     "verified": "2026-12-04"
+     "verified": "2026-12-14"
     },
     {
      "id": "sc-heroes",
@@ -16613,7 +16838,7 @@
      ],
      "status": "paused",
      "group": "profession",
-     "notes": "For teachers, law enforcement, firefighters, EMS, nurses, correctional officers, veterans, active duty and National Guard. SC Housing lists the program as currently closed for 2026 (funds used); watch for a 2027 round.",
+     "notes": "For teachers, law enforcement, firefighters, EMS, nurses, correctional officers, veterans, active duty and National Guard. SC Housing marks the program '2026 PROGRAM CLOSED'; watch for a 2027 round.",
      "details": {
       "incomeMax": 164500,
       "incomeText": "SC Housing bond county limits (2026-27); up to $164,500 (3+ people, targeted Berkeley/Dorchester)",
@@ -16640,7 +16865,7 @@
       "lenderList": "sc-schousing"
      },
      "firstTimeOnly": true,
-     "verified": "2026-12-04"
+     "verified": "2026-12-14"
     },
     {
      "id": "sc-mih",
@@ -16667,7 +16892,7 @@
      ],
      "incomeNote": "Bond county limits, or $135,000 with a lender first mortgage",
      "status": "active",
-     "notes": "Only for new single-family homes from participating builders (D.R. Horton, Gainey Construction, HDC of Rock Hill, McGuinn Homes, Oak and Ave), limited to 130 homes. First-time rule applies with the SC Housing bond loan; with a lender's own first mortgage you just can't own other real estate at closing.",
+     "notes": "Only for new homes from participating builders (McGuinn Homes – Columbia; D.R. Horton – Darlington/Sumter; Gainey Construction – Sumter; HDC of Rock Hill – coming soon; Oak and Ave – Spartanburg), 130 homes total. Can't combine with other SC Housing DPA (FHLB aid allowed). First-time rule applies with the SC Housing bond loan. SC Housing page now states income ≤ $135,000 or the county limit if lower.",
      "details": {
       "incomeMax": 164500,
       "incomeText": "Bond loans: county limits up to $164,500; lender first mortgages: $135,000",
@@ -16688,7 +16913,7 @@
       "checked": "2026-12-04",
       "lenderList": "sc-schousing"
      },
-     "verified": "2026-12-04"
+     "verified": "2026-12-14"
     }
    ],
    "local": {
@@ -16699,13 +16924,13 @@
       "agency": "Richland County",
       "url": "https://www.richlandcountysc.gov/Property-Business/Homes-and-Communities/Grants/Homeownership-Assistance",
       "type": "forgivable",
-      "amountText": "Up to $24,500",
+      "amountText": "Up to $24,500, forgiven over 5–10 years",
       "amount": {
        "max": 24500,
        "pct": null,
        "of": "price"
       },
-      "forgiveYears": 5,
+      "forgiveYears": 10,
       "loanTypes": [
        "fha",
        "va",
@@ -16719,7 +16944,7 @@
        "priceMax": 273000,
        "priceText": "$228,000 existing homes; $273,000 new construction",
        "education": true,
-       "educationText": "HUD-certified housing counseling required",
+       "educationText": "Homebuyer counseling from a HUD-approved agency",
        "contribAmt": 500,
        "contribText": "$500 minimum (may be waived if earnest money paid); savings over $20,000 must be used",
        "maxDti": 45,
@@ -16733,10 +16958,12 @@
         "$50 fee; apply in person before signing a contract"
        ],
        "sourceUrl": "https://www.richlandcountysc.gov/Property-Business/Homes-and-Communities/Grants/Homeownership-Assistance",
-       "checked": "2026-11-30"
+       "checked": "2026-12-14",
+       "incomeAmiBySize": true
       },
       "firstTimeOnly": true,
-      "verified": "2026-11-30"
+      "verified": "2026-12-14",
+      "notes": "Deferred forgivable second mortgage: under $15,000 forgiven after 5 years, $15,000+ after 10 years (prorated recapture if you move). Unincorporated Richland County/Blythewood; apply in person after a county workshop (2027 workshops monthly Jan–Oct)."
      }
     ],
     "Greenville County": [
@@ -16780,9 +17007,11 @@
         "No cash back; $325 loan fee at closing"
        ],
        "sourceUrl": "https://communityworkscarolina.org/lending/down-payment-assistance/",
-       "checked": "2026-11-30"
+       "checked": "2026-12-14",
+       "incomeAmiBySize": true
       },
-      "verified": "2026-11-30"
+      "verified": "2026-12-14",
+      "notes": "Greenville County HBA (GCRA funds) run by CommunityWorks; 0% forgivable second, forgiven over 10 years. CommunityWorks currently places new applicants on a waiting list."
      }
     ],
     "Spartanburg": [
@@ -16791,7 +17020,7 @@
       "name": "Homebuyer Assistance Program",
       "agency": "City of Spartanburg",
       "url": "https://www.cityofspartanburg.org/213/Homeowner-Resources",
-      "type": "deferred",
+      "type": "forgivable",
       "amountText": "Up to $20,000",
       "amount": {
        "max": 20000,
@@ -16806,7 +17035,7 @@
        "usda"
       ],
       "incomeNote": "≤80% AMI",
-      "status": "active",
+      "status": "paused",
       "details": {
        "incomeMax": 120400,
        "incomeText": "80% AMI ($50,600–$95,400 by size, 2026); up to 100% AMI ($120,400) for qualified properties",
@@ -16825,13 +17054,15 @@
         "Payment about 35% of income",
         "Third-party home inspection; $325 loan fee"
        ],
-       "sourceUrl": "https://communityworkscarolina.org/wp-content/uploads/2025/05/City-of-Spartanburg-HBA-Program-2025.pdf.pdf",
-       "checked": "2026-12-04",
-       "education": true
+       "sourceUrl": "https://communityworkscarolina.org/lending/down-payment-assistance/",
+       "checked": "2026-12-14",
+       "education": true,
+       "incomeAmiBySize": true
       },
-      "notes": "Run by CommunityWorks; 0% non-amortizing second loan secured by a restrictive covenant (city/CommunityWorks pages don't state forgiveness, so shown as deferred).",
-      "verified": "2026-12-04",
-      "rate": 0
+      "notes": "Run by CommunityWorks; CommunityWorks lists the program as paused (not accepting applications). 0% non-amortizing second secured by a restrictive covenant, forgiven over up to 20 years depending on amount.",
+      "verified": "2026-12-14",
+      "rate": 0,
+      "forgiveYears": 20
      }
     ],
     "Charleston": [
@@ -16867,13 +17098,13 @@
         "99-year affordability covenant; city has first right to buy on resale"
        ],
        "sourceUrl": "https://www.charleston-sc.gov/242/Homeownership-Initiative",
-       "checked": "2026-12-04",
+       "checked": "2026-12-14",
        "incomeAmiPct": 120,
        "incomeAmiBySize": false,
        "priceLimitUnknown": true
       },
       "loanTypesUnconfirmed": true,
-      "verified": "2026-12-04",
+      "verified": "2026-12-14",
       "notes": "CDBG-funded DPA with partner local lenders; amount, terms and loan types not published (brochure PDF is image-only). Shown as deferred to be conservative.",
       "loanTypesChecked": "2026-12-12"
      }
@@ -17091,7 +17322,8 @@
       "checked": "2026-12-12",
       "lenderList": "tn-thda",
       "incomeLimitUnknown": true,
-      "priceLimitUnknown": true
+      "priceLimitUnknown": true,
+      "limitsChecked": "2026-12-14"
      }
     },
     {
@@ -17139,7 +17371,8 @@
       "checked": "2026-12-12",
       "lenderList": "tn-thda",
       "incomeLimitUnknown": true,
-      "priceLimitUnknown": true
+      "priceLimitUnknown": true,
+      "limitsChecked": "2026-12-14"
      }
     },
     {
@@ -17189,7 +17422,8 @@
       "checked": "2026-12-12",
       "lenderList": "tn-thda",
       "incomeLimitUnknown": true,
-      "priceLimitUnknown": true
+      "priceLimitUnknown": true,
+      "limitsChecked": "2026-12-14"
      }
     },
     {
@@ -17237,7 +17471,8 @@
       "checked": "2026-12-12",
       "lenderList": "tn-thda",
       "incomeLimitUnknown": true,
-      "priceLimitUnknown": true
+      "priceLimitUnknown": true,
+      "limitsChecked": "2026-12-14"
      }
     }
    ],
@@ -17720,7 +17955,7 @@
      "verified": "2026-12-12",
      "details": {
       "incomeText": "Varies by county and household size (about 80% to 150–170% AMI); figures only via TSAHC's online calculator",
-      "priceText": "Varies by county; figures only via TSAHC's online calculator",
+      "priceText": "No price limit with Non-Bond DPA (no MCC); bond DPA/MCC has county limits (TSAHC calculator)",
       "education": true,
       "educationText": "Approved homebuyer education course required",
       "contribText": "Not stated",
@@ -17749,7 +17984,7 @@
       },
       "incomeAmiPct": 170,
       "incomeAmiBySize": false,
-      "priceLimitUnknown": true
+      "limitsChecked": "2026-12-14"
      }
     },
     {
@@ -17780,7 +18015,7 @@
      "group": "profession",
      "details": {
       "incomeText": "Varies by county and household size (about 80% to 150–170% AMI); figures only via TSAHC's online calculator",
-      "priceText": "Varies by county; figures only via TSAHC's online calculator",
+      "priceText": "No price limit with Non-Bond DPA (no MCC); bond DPA/MCC has county limits (TSAHC calculator)",
       "education": true,
       "educationText": "Approved homebuyer education course required",
       "contribText": "Not stated",
@@ -17809,7 +18044,7 @@
       },
       "incomeAmiPct": 170,
       "incomeAmiBySize": false,
-      "priceLimitUnknown": true
+      "limitsChecked": "2026-12-14"
      }
     }
    ],
@@ -17914,7 +18149,8 @@
        "checked": "2026-12-12",
        "incomeLimitUnknown": true
       },
-      "loanTypesUnconfirmed": true
+      "loanTypesUnconfirmed": true,
+      "loanTypesChecked": "2026-12-14"
      }
     ],
     "San Antonio": [
@@ -18479,7 +18715,7 @@
        "fha": 6.25,
        "va": 6.25,
        "conv": 6.625,
-       "date": "2026-12-11",
+       "date": "2026-12-14",
        "url": "https://utahhousingcorp.org/rate_adjustments",
        "note": "FirstHome (first-time buyers) Government / Conventional (<=80% AMI) base rate, 0 buydown; non-first-time: FHA/VA 7.125, HFA Advantage 7.500. DPA second = first rate +1% (traditional 6%) or 3.5% deferred"
       },
@@ -18532,7 +18768,7 @@
        "fha": 6.25,
        "va": 6.25,
        "conv": 6.625,
-       "date": "2026-12-11",
+       "date": "2026-12-14",
        "url": "https://utahhousingcorp.org/rate_adjustments",
        "note": "FirstHome Government / Conventional base rate; any UHC first allowed (FHA/VA 7.125, HFA Advantage 7.500)"
       },
@@ -18621,7 +18857,7 @@
        "fha": 6.25,
        "va": 6.25,
        "conv": 6.625,
-       "date": "2026-12-11",
+       "date": "2026-12-14",
        "url": "https://utahhousingcorp.org/rate_adjustments",
        "note": "FirstHome Government / Conventional base rate; any UHC first allowed (FHA/VA 7.125, HFA Advantage 7.500)"
       }
@@ -18807,13 +19043,13 @@
       "conv"
      ],
      "status": "active",
-     "verified": "2026-12-04",
+     "verified": "2026-12-14",
      "notes": "A true gift, never repaid. Down payment only. First-time buyers unless in a targeted area. Can’t be combined with the Plus Second or Closing Cost grant.",
      "details": {
       "incomeMax": 174000,
-      "incomeText": "DPA grant limits: $90,000 (1–2) to $103,000 (3+) most areas; up to $174,000 (3+) in DC suburbs",
+      "incomeText": "DPA/CCA grant limits (eff. 8/1/2026): $90,000 (1–2) to $103,000 (3+) most areas; up to $148,000/$174,000 in DC suburbs",
       "priceMax": 800000,
-      "priceText": "$500,000 most areas; up to $800,000 in Northern Virginia",
+      "priceText": "$500,000 most areas; $550,000–$675,000 metro areas; $800,000 in Northern Virginia (eff. 8/1/2026)",
       "education": true,
       "educationText": "Required for first-time buyers; Virginia Housing, HUD-agency, Framework or CreditSmart course (online OK)",
       "contribPct": 1,
@@ -18828,10 +19064,10 @@
        "First-time buyer unless buying in a targeted area",
        "Owner-occupied primary residence",
        "Can't combine with Plus Second or Closing Cost grant",
-       "Guidelines rev. Mar 2026; limits from Aug 19, 2025 update"
+       "Guidelines rev. Aug 2026; limits eff. Aug 1, 2026"
       ],
-      "sourceUrl": "https://s-www.virginiahousing.com/-/media/docs/partners/lenders/guidelines/dpa-grant-program-guidelines-and-procedures.pdf?sc_lang=en&hash=AF3353AE963541633AC4A90C657E16A1",
-      "checked": "2026-12-04",
+      "sourceUrl": "https://www.virginiahousing.com/-/media/docs/partners/lenders/guidelines/dpa-grant-program-guidelines-and-procedures.pdf?rev=0a424a0239e142e7b7ed6f955bc52ca1&sc_lang=en&hash=804219A8EE2D9DD91B2700ABE72912BF",
+      "checked": "2026-12-14",
       "lenderList": "va-vh"
      },
      "minCredit": 620
@@ -18854,13 +19090,13 @@
      ],
      "status": "active",
      "firstTimeOnly": true,
-     "verified": "2026-12-04",
+     "verified": "2026-12-14",
      "notes": "Grant, never repaid, for buyers using a VA or USDA (RHS) loan.",
      "details": {
       "incomeMax": 174000,
-      "incomeText": "Virginia Housing grant income limits; up to $174,000 (3+) in DC suburbs, lower elsewhere",
+      "incomeText": "DPA/CCA grant limits (eff. 8/1/2026): $90,000–$103,000 most areas; up to $174,000 (3+) in DC suburbs",
       "priceMax": 800000,
-      "priceText": "Virginia Housing sales price limits; $500,000 most areas, up to $800,000 in Northern Virginia",
+      "priceText": "$500,000 most areas; up to $800,000 in Northern Virginia (eff. 8/1/2026)",
       "education": true,
       "educationText": "Required for first-time buyers; Virginia Housing, HUD-agency, Framework or CreditSmart course (online OK)",
       "firstMortgage": true,
@@ -18875,7 +19111,7 @@
        "Owner-occupied primary residence"
       ],
       "sourceUrl": "https://www.virginiahousing.com/en/homebuyers/closing-cost-assistance-grant",
-      "checked": "2026-12-04",
+      "checked": "2026-12-14",
       "lenderList": "va-vh"
      },
      "minCredit": 620
@@ -18899,11 +19135,11 @@
      ],
      "status": "active",
      "termYears": 30,
-     "verified": "2026-12-04",
+     "verified": "2026-12-14",
      "notes": "30-year fixed second mortgage, no prepayment penalty. First-time or repeat buyers, including those over the grant income limits.",
      "details": {
       "incomeMax": 245000,
-      "incomeText": "Follows first mortgage: up to $245,000 with non-bond loans; bond limits $129,000–$217,000 (3+)",
+      "incomeText": "Follows first mortgage: up to $245,000 with non-bond loans (NoVA; $175,000 Richmond); bond limits $129,000–$217,000 (3+), eff. 8/1/2026",
       "priceText": "No price limit with non-bond first mortgage; bond loans $500,000–$800,000",
       "education": true,
       "educationText": "Required for first-time buyers; Virginia Housing, HUD-agency, Framework or CreditSmart course (online OK)",
@@ -18916,10 +19152,11 @@
       "otherReqs": [
        "Up to 3.5% (FHA) / 3% (conv.); 5% / 4.5% with 680+ credit",
        "Min credit 620 (FHA) or 640 (conventional)",
-       "30-year fixed second; can't combine with DPA or CCA grant"
+       "30-year fixed second; rate = first + 0.25% (FHA) / 0.125% (conv.)",
+       "Can't combine with DPA or CCA grant"
       ],
-      "sourceUrl": "https://s-www.virginiahousing.com/-/media/docs/partners/lenders/guidelines/plus-second-mortgage-program-guidelines-and-procedures.pdf?sc_lang=en&hash=E24D689395D6B4AC7BF8446E3FDD8A9D",
-      "checked": "2026-12-04",
+      "sourceUrl": "https://www.virginiahousing.com/-/media/docs/partners/lenders/guidelines/plus-second-mortgage-program-guidelines-and-procedures.pdf?rev=b73e03a415ce448e8ba457ac8752f97d&sc_lang=en&hash=7C8F8D83F520B8F3DFEC9AA394EABB24",
+      "checked": "2026-12-14",
       "lenderList": "va-vh"
      },
      "minCredit": 620
@@ -18949,7 +19186,7 @@
      "minCredit": 620,
      "incomeNote": "≤80% AMI",
      "notes": "0% deferred loan with no payments that's fully forgiven at the end of the affordability period: 5 years for $1,000-$14,999, 10 years for $15,000-$40,000. Fixed-rate first mortgages only (no ARM/203k). Median FICO 620 and 3 trade lines. Buyer contribution is 1% of price (50-80% AMI) or $500 (<50% AMI). Delivered through regional local providers. Guidelines revised Oct 2024; separate pilot (≤60% AMI) offers up to $50,000.",
-     "verified": "2026-11-23",
+     "verified": "2026-12-14",
      "details": {
       "incomeText": "≤80% of area median income by household size (HUD limits; figures not on DHCD page)",
       "priceText": "Up to 95% of area median sales price; varies by locality",
@@ -18971,7 +19208,7 @@
        "First-time buyer (no ownership in 3 years)"
       ],
       "sourceUrl": "https://www.dhcd.virginia.gov/sites/default/files/DocX/dpa/dpa-program-guidelines.pdf",
-      "checked": "2026-11-30",
+      "checked": "2026-12-14",
       "incomeAmiPct": 80,
       "incomeAmiBySize": true,
       "priceLimitUnknown": true
@@ -19003,7 +19240,7 @@
       "status": "active",
       "minCredit": null,
       "notes": "Run by NRHA's HomeNet Homeownership Center. Forgiveness terms aren't published, so treated as deferred. Not owned a home in past 3 years, household income at least $25,000, no bankruptcy in past 2 years. Can be paired with Virginia Housing SPARC (1% rate reduction). Apply at homenetnorfolk.org; (757) 314-4202. NRHA's homeownership page and its Nov 13, 2025 HomeNet article both say up to $40,000 (raised from $20,000 in Jan 2024); no $60,000 figure appears on nrha.us. NRHA does not publish allowed first-mortgage types.",
-      "verified": "2026-12-04",
+      "verified": "2026-12-14",
       "details": {
        "incomeMax": 104550,
        "incomeText": "80% AMI: $55,450 (1 person) to $104,550 (8 people)",
@@ -19015,7 +19252,7 @@
         "No bankruptcy in past 2 years"
        ],
        "sourceUrl": "https://nrha.us/housing/homeownership/",
-       "checked": "2026-12-04",
+       "checked": "2026-12-14",
        "priceLimitUnknown": true
       },
       "loanTypesUnconfirmed": true,
@@ -19044,7 +19281,7 @@
       ],
       "incomeNote": "80-120% AMI",
       "status": "active",
-      "verified": "2026-12-04",
+      "verified": "2026-12-14",
       "notes": "Only for homes in Ingleside, Monticello Village and Oakdale Farms. Forgiveness terms not published, so treated as deferred. Through NRHA HomeNet, (757) 314-4202. NRHA does not publish allowed first-mortgage types.",
       "details": {
        "incomeMax": 156850,
@@ -19057,7 +19294,7 @@
         "No bankruptcy in past 2 years"
        ],
        "sourceUrl": "https://nrha.us/housing/homeownership/",
-       "checked": "2026-12-04",
+       "checked": "2026-12-14",
        "priceLimitUnknown": true
       },
       "loanTypesUnconfirmed": true,
@@ -19089,7 +19326,7 @@
       "minCredit": null,
       "incomeNote": "80-120% AMI",
       "notes": "The city's only published purchase-assistance program; no general city DPA is listed on vbgov.com. 0% second mortgage with no payments, repaid with a share of appreciation on resale or transfer. Only for designated workforce housing units. Must live or work full-time in Virginia Beach, own no other real estate, and have net worth no more than 50% of price. PAUSED: applicants go on a waiting list and units aren't guaranteed. Housing & Neighborhood Preservation, 757-385-5750.",
-      "verified": "2026-11-23",
+      "verified": "2026-12-14",
       "details": {
        "incomeText": "80%–120% AMI by household size (figures in separate city guideline)",
        "priceText": "Only designated workforce units; net worth max 50% of price",
@@ -19106,7 +19343,7 @@
         "Owner-occupied with yearly affidavit"
        ],
        "sourceUrl": "https://www.vbgov.com/government/departments/housing-neighborhood-preservation/home-buyers/Pages/workforce-housing-buyers.aspx",
-       "checked": "2026-11-30",
+       "checked": "2026-12-14",
        "incomeAmiPct": 120,
        "incomeAmiBySize": true
       }
@@ -19140,7 +19377,7 @@
       "notes": "City-funded DPA administered by HOME. Usually not repaid if the buyer stays through the affordability period (typically 5 years, sometimes 10-15), but terms vary, so it's treated as deferred. Requires a buyer investment of at least $1,000 or 1% of price, no outstanding judgments or collections, and HOME counseling. HOME also runs Henrico, Chesterfield and state HOME-funded DPA in the region. City's FY2026 Action Plan funds this as HOME Inc.'s Keystone Program for First-Time Homebuyers ($500,000 CDBG, ~25 households citywide); per-household cap not published. Separate City of Richmond employee program via HOME (income ≤$175,000, price ≤$550,000; amount not published).",
       "loanTypesUnconfirmed": true,
       "details": {
-       "incomeText": "≤80% of area median income (city plan); household income at least $40,000 per HOME",
+       "incomeText": "≤80% AMI by household size: $63,600 (1) to $119,900 (8), 2026 Richmond region; household income at least $40,000",
        "education": true,
        "educationText": "HOME homebuyer education course plus pre-purchase counseling",
        "contribAmt": 1000,
@@ -19154,8 +19391,8 @@
         "No outstanding judgments or collections",
         "City funds ~25 households/yr ($500,000 CDBG, FY26)"
        ],
-       "sourceUrl": "https://www.rva.gov/sites/default/files/2025-04/PY25FY26%20AAP%20for%20Public%20Comment%20-%204-8-25.pdf",
-       "checked": "2026-12-04",
+       "sourceUrl": "https://homeofva.org/get-housing-help/buying-a-home/",
+       "checked": "2026-12-14",
        "incomeAmiPct": 80,
        "incomeAmiBySize": true
       },
@@ -19183,8 +19420,8 @@
       ],
       "incomeNote": "≤80% AMI (4-person $131,100, 2026)",
       "status": "active",
-      "verified": "2026-11-23",
-      "notes": "Shared-equity deferred loan with no monthly payments. Repay the principal plus a share of net appreciation (loan / price) at payoff. Requires a Virginia Housing first mortgage from a prequalified lender; the county packet references conventional first trusts, and FHA/VA/USDA aren't mentioned. Can't be used for ADU/WDU units. First-time = no ownership in prior 3 years.",
+      "verified": "2026-12-14",
+      "notes": "Shared-equity deferred loan with no monthly payments. Repay the principal plus a share of net equity at payoff (county example: $50,000 loan on $400,000 home = 12.5% of net equity). Requires a first mortgage from a prequalified Virginia Housing lender; the county packet references conventional first trusts, and FHA/VA/USDA aren't mentioned. Can't be used for ADU/WDU units. First-time = no ownership in prior 3 years. FCRHA also announced (Apr 2026) Virginia Housing-funded down payment loans for first-time buyers.",
       "details": {
        "incomeMax": 173050,
        "incomeText": "80% AMI: $91,750 (1 person), $131,100 (4) to $173,050 (8), 2026",
@@ -19204,7 +19441,7 @@
         "Funds first-come, first-served"
        ],
        "sourceUrl": "https://www.fairfaxcounty.gov/housing/sites/housing/files/Assets/documents/loan%20program/Fairfax-County-Down-Payment-Loan_Full%20Package.pdf",
-       "checked": "2026-11-30",
+       "checked": "2026-12-14",
        "lenderList": "va-vh",
        "priceLimitUnknown": true
       }
@@ -19230,7 +19467,7 @@
       ],
       "incomeNote": "County limits (4-person $131,120, 2025)",
       "status": "paused",
-      "verified": "2026-12-04",
+      "verified": "2026-12-14",
       "notes": "0% deferred second mortgage with no payments, repaid on sale/refinance plus a share of net appreciation (capped at 25%). Conventional first mortgage from a Virginia Housing lender required. PAUSED: the county says MIPAP is NOT accepting applications at this time.",
       "details": {
        "incomeMax": 173120,
@@ -19246,7 +19483,194 @@
         "Shared appreciation: repay loan plus share of appreciation"
        ],
        "sourceUrl": "https://www.arlingtonva.us/Government/Programs/Housing/Get-Help/Home-Ownership/MIPAP",
-       "checked": "2026-12-04"
+       "checked": "2026-12-14",
+       "lenderList": "va-vh"
+      }
+     }
+    ],
+    "Loudoun County": [
+     {
+      "id": "va-ldn-dpcc",
+      "name": "Loudoun Down Payment/Closing Cost Assistance (DPCC)",
+      "agency": "Loudoun County Dept. of Housing & Community Development",
+      "url": "https://www.loudoun.gov/1800/Homeownership-Loan-Programs",
+      "type": "forgivable",
+      "amountText": "Up to 10% of price or $70,000, whichever is less",
+      "amount": {
+       "max": 70000,
+       "pct": 10,
+       "of": "price"
+      },
+      "rate": 0,
+      "forgiveYears": 15,
+      "firstTimeOnly": true,
+      "minCredit": 620,
+      "loanTypes": [
+       "fha",
+       "va",
+       "conv"
+      ],
+      "status": "active",
+      "verified": "2026-12-14",
+      "incomeNote": "30–70% AMI ($49,850–$116,299)",
+      "notes": "0% second loan forgiven over 15 years (about 6.67% a year). Must have lived or worked in Loudoun 6+ months. ADU or existing market-rate home. Fixed-rate conventional, FHA, VA or VHDA first mortgage (no subprime/ARM; other types need approval). Limited funds, first-come first-served; ratified sales contract required to apply.",
+      "details": {
+       "incomeMax": 116299,
+       "incomeText": "$49,850–$116,299 household income, any household size",
+       "incomeAmiBySize": false,
+       "priceText": "No price cap stated",
+       "education": true,
+       "educationText": "Virginia Housing homebuyer education certificate before settlement",
+       "contribAmt": 1000,
+       "contribText": "At least $1,000 of own funds (more if large assets)",
+       "maxDti": 45,
+       "firstMortgage": false,
+       "firstMortgageText": "Fixed-rate conventional, FHA, VA or VHDA loan",
+       "lenderRequired": false,
+       "otherReqs": [
+        "Live or work in Loudoun County 6+ months",
+        "No home ownership in 3 years",
+        "DTI 34/45 (35/46 with compensating factors)",
+        "Limited funds, first-come first-served"
+       ],
+       "sourceUrl": "https://www.loudoun.gov/DocumentCenter/View/113171/Program-Information-for-Lenders-DPCC",
+       "checked": "2026-12-14"
+      }
+     },
+     {
+      "id": "va-ldn-dpccplus",
+      "name": "Loudoun DPCC Plus",
+      "agency": "Loudoun County Dept. of Housing & Community Development",
+      "url": "https://www.loudoun.gov/1800/Homeownership-Loan-Programs",
+      "type": "forgivable",
+      "amountText": "Up to 10% of price or $70,000, whichever is less",
+      "amount": {
+       "max": 70000,
+       "pct": 10,
+       "of": "price"
+      },
+      "rate": 0,
+      "forgiveYears": 15,
+      "firstTimeOnly": true,
+      "minCredit": 620,
+      "loanTypes": [
+       "fha",
+       "va",
+       "conv",
+       "usda"
+      ],
+      "status": "active",
+      "verified": "2026-12-14",
+      "incomeNote": "70–100% AMI ($116,300–$166,100)",
+      "notes": "For moderate-income buyers above the DPCC limit. 0% second loan forgiven over 15 years. Must have lived or worked in Loudoun 6+ months. ADU, AMPP or existing market-rate home. Conventional, FHA, VA, USDA Rural or VHDA first mortgage (no subprime/ARM). $200 servicing fee at closing. Limited funds, first-come first-served.",
+      "details": {
+       "incomeMax": 166100,
+       "incomeText": "$116,300–$166,100 household income, any household size",
+       "incomeAmiBySize": false,
+       "priceText": "No price cap stated",
+       "education": true,
+       "educationText": "Virginia Housing homebuyer education for all borrowers, 1 week before closing",
+       "contribAmt": 1500,
+       "contribText": "At least $1,500 of own funds; net worth max 50% of price",
+       "maxDti": 45,
+       "firstMortgage": false,
+       "firstMortgageText": "Conventional, FHA, VA, USDA Rural or VHDA loan (no subprime/ARM)",
+       "lenderRequired": false,
+       "otherReqs": [
+        "Live or work in Loudoun County 6+ months",
+        "No home ownership in 3 years",
+        "DTI 34/45 (35/46 with compensating factors)",
+        "Limited funds, first-come first-served"
+       ],
+       "sourceUrl": "https://loudoun.gov/DocumentCenter/View/204361/DPCC-Plus-Information-for-Lenders?bidId=",
+       "checked": "2026-12-14"
+      }
+     },
+     {
+      "id": "va-ldn-peg",
+      "name": "Loudoun Public Employee Homeownership Grant (PEG)",
+      "agency": "Loudoun County Dept. of Housing & Community Development",
+      "group": "employer",
+      "url": "https://www.loudoun.gov/1800/Homeownership-Loan-Programs",
+      "type": "forgivable",
+      "amountText": "$25,000",
+      "amount": {
+       "max": 25000,
+       "pct": null,
+       "of": "price"
+      },
+      "forgiveYears": 5,
+      "firstTimeOnly": null,
+      "minCredit": null,
+      "loanTypes": [
+       "fha",
+       "va",
+       "conv",
+       "usda"
+      ],
+      "loanTypesUnconfirmed": true,
+      "status": "active",
+      "verified": "2026-12-14",
+      "incomeNote": "30–70% AMI ($49,850–$116,300)",
+      "notes": "For employees (20+ hrs/week) of Loudoun County Government, Courts/Constitutional Officers or Loudoun County Public Schools buying in Loudoun. Secured loan forgiven over 5 years. Limited funds, first-come first-served. Allowed first-mortgage types and first-time rule not shown on the county summary page.",
+      "details": {
+       "incomeMax": 116300,
+       "incomeText": "$49,850–$116,300 household income, any household size",
+       "incomeAmiBySize": false,
+       "priceText": "No price cap stated",
+       "otherReqs": [
+        "Loudoun County government, courts or public schools employee",
+        "Home in Loudoun County",
+        "Limited funds, first-come first-served"
+       ],
+       "sourceUrl": "https://www.loudoun.gov/1800/Homeownership-Loan-Programs",
+       "checked": "2026-12-14"
+      }
+     }
+    ],
+    "Prince William County": [
+     {
+      "id": "va-pwc-fthb",
+      "name": "Prince William First-Time Homebuyers Program",
+      "agency": "Prince William County Office of Housing & Community Development",
+      "url": "https://www.pwcva.gov/department/housing-community-development/First%20Time%20Homebuyers%20Program",
+      "type": "deferred",
+      "amountText": "Amount not currently published (2023 county figures: 20–30% of price plus 3% closing costs)",
+      "amount": {
+       "max": null,
+       "pct": null,
+       "of": "price"
+      },
+      "firstTimeOnly": true,
+      "minCredit": null,
+      "loanTypes": [
+       "fha",
+       "va",
+       "conv",
+       "usda"
+      ],
+      "loanTypesUnconfirmed": true,
+      "status": "active",
+      "verified": "2026-12-14",
+      "incomeNote": "≤80% AMI",
+      "notes": "HOME-funded down payment and closing cost loan for buyers who live or work in Prince William County, Manassas or Manassas Park. 2023 county notice: 30-year deferred second, forgiven after 30 years as primary residence (so treated as deferred), 1% buyer contribution, 640 credit, $399,000 price cap; current figures not posted. Open application periods, first-come first-served while funds last. First mortgage from a Virginia Housing-approved lender; min credit per VHDA.",
+      "details": {
+       "incomeAmiPct": 80,
+       "incomeAmiBySize": true,
+       "incomeText": "≤80% of area median income by household size (2026 table on county site)",
+       "priceLimitUnknown": true,
+       "priceText": "Current limit not published ($399,000 in 2023)",
+       "firstMortgage": false,
+       "lenderRequired": true,
+       "lenderText": "Virginia Housing-approved local lender",
+       "lenderList": "va-vh",
+       "otherReqs": [
+        "Live or work in Prince William, Manassas or Manassas Park",
+        "No ownership interest in 3 years",
+        "Apply during open periods; funds limited"
+       ],
+       "sourceUrl": "https://www.pwcva.gov/department/housing-community-development/First%20Time%20Homebuyers%20Program",
+       "checked": "2026-12-14"
       }
      }
     ]
@@ -19266,6 +19690,14 @@
      "51013",
      "51600",
      "51610"
+    ],
+    "Loudoun County": [
+     "51107"
+    ],
+    "Prince William County": [
+     "51153",
+     "51683",
+     "51685"
     ]
    }
   },
@@ -19322,7 +19754,7 @@
        "fha": 6.75,
        "usda": 6.75,
        "conv": 6.75,
-       "date": "2026-12-11",
+       "date": "2026-12-14",
        "url": "https://vhfa.org/homebuyers/rates",
        "note": "VHFA MOVE 30-yr fixed (ASSIST requires MOVE; not VA); conv = Fannie/Freddie"
       }
@@ -19369,7 +19801,8 @@
       "incomeLimitUnknown": true,
       "priceLimitUnknown": true
      },
-     "loanTypesUnconfirmed": true
+     "loanTypesUnconfirmed": true,
+     "loanTypesChecked": "2026-12-14"
     },
     {
      "id": "vt-firstgen",
@@ -19421,7 +19854,7 @@
        "va": 6.75,
        "usda": 6.75,
        "conv": 6.75,
-       "date": "2026-12-11",
+       "date": "2026-12-14",
        "url": "https://vhfa.org/homebuyers/rates",
        "note": "VHFA MOVE rate; MOVE MCC / Advantage are 7.00 (FHA/RD/VA) and 7.25 (conv)"
       }
@@ -19512,7 +19945,8 @@
        "sourceUrl": "https://www.getahome.org/eligibility-for-sep/",
        "checked": "2026-11-30"
       },
-      "loanTypesUnconfirmed": true
+      "loanTypesUnconfirmed": true,
+      "loanTypesChecked": "2026-12-14"
      }
     ]
    },
@@ -19572,13 +20006,13 @@
       "checked": "2026-12-13",
       "lenderList": "wa-wshfc",
       "agencyRates": {
-       "fha": 7.75,
-       "va": 7.75,
-       "usda": 7.75,
-       "conv": 8.125,
-       "date": "2026-12-11",
+       "fha": 7.875,
+       "va": 7.875,
+       "usda": 7.875,
+       "conv": 8.0,
+       "date": "2026-12-14",
        "url": "https://heretohome.org/rates/",
-       "note": "Home Advantage 30-yr fixed with 4% DPA option, 1% orig fee; conv = Fannie/Freddie <80% AMI (>80% AMI 8.25%). Other tiers: 3% DPA 7.5% gov / 7.875% conv, 5% DPA 8.75% gov / 8.625% conv (no orig fee)"
+       "note": "Home Advantage 30-yr fixed with 4% DPA option, 1% orig fee; conv = Fannie/Freddie <80% AMI (>80% AMI 8.25%). Other tiers: 3% DPA 7.625% gov / 7.875% conv, 5% DPA 8.75% gov / 8.625% conv (no orig fee)"
       }
      }
     },
@@ -19630,11 +20064,11 @@
       "checked": "2026-12-13",
       "lenderList": "wa-wshfc",
       "agencyRates": {
-       "fha": 7.75,
-       "va": 7.75,
-       "usda": 7.75,
-       "conv": 8.125,
-       "date": "2026-12-11",
+       "fha": 7.875,
+       "va": 7.875,
+       "usda": 7.875,
+       "conv": 8.0,
+       "date": "2026-12-14",
        "url": "https://heretohome.org/rates/",
        "note": "Home Advantage 4% DPA rate option, 1% orig fee; conv = <80% AMI"
       }
@@ -19692,7 +20126,7 @@
        "va": 6.875,
        "usda": 6.875,
        "conv": 7.0,
-       "date": "2026-12-11",
+       "date": "2026-12-14",
        "url": "https://heretohome.org/rates/",
        "note": "House Key Opportunity 30-yr fixed, 1% orig fee; conv = Fannie/Freddie <80% AMI (>80% AMI 7.375%)"
       },
@@ -19751,7 +20185,7 @@
        "va": 6.875,
        "usda": 6.875,
        "conv": 7.0,
-       "date": "2026-12-11",
+       "date": "2026-12-14",
        "url": "https://heretohome.org/rates/",
        "note": "House Key Opportunity rate shown (conv <80% AMI); may instead pair with Home Advantage (no-DPA conv 7.25%)"
       }
@@ -19808,7 +20242,7 @@
        "va": 6.875,
        "usda": 6.875,
        "conv": 7.25,
-       "date": "2026-12-11",
+       "date": "2026-12-14",
        "url": "https://heretohome.org/rates/",
        "note": "Covenant Homeownership first mortgage, 1% orig fee; conv = <80% AMI (>80% AMI 7.375%)"
       }
@@ -19866,7 +20300,7 @@
        "va": 6.875,
        "usda": 6.875,
        "conv": 7.0,
-       "date": "2026-12-11",
+       "date": "2026-12-14",
        "url": "https://heretohome.org/rates/",
        "note": "House Key Opportunity rate shown (conv <80% AMI); may instead pair with Home Advantage"
       }
@@ -20023,7 +20457,7 @@
         "va": 6.875,
         "usda": 6.875,
         "conv": 7.0,
-        "date": "2026-12-11",
+        "date": "2026-12-14",
         "url": "https://heretohome.org/rates/",
         "note": "House Key Opportunity rate shown (conv <80% AMI); may instead pair with Home Advantage. Uses WSHFC lender list; ARCH has no separate list found"
        }
@@ -20123,13 +20557,13 @@
       "conv"
      ],
      "status": "active",
-     "verified": "2026-11-28",
+     "verified": "2026-12-14",
      "notes": "10-year fixed second mortgage repaid monthly alongside the WHEDA Advantage first mortgage (same rate). Not limited to first-time buyers. Min credit 620 conventional / 640 FHA (first-mortgage requirement). WHEDA income limits apply.",
      "rate": "Same as WHEDA first mortgage",
      "minCredit": 620,
      "details": {
       "incomeMax": 189420,
-      "incomeText": "Up to $189,420 (3+ people, Madison target area); varies by county",
+      "incomeText": "Up to $189,420 (3+ people, Madison target area); varies by county (WHEDA limits eff. June 13, 2026)",
       "priceMax": 886290,
       "priceText": "Up to $886,290 (2-4 units); 1-unit up to $566,364",
       "education": true,
@@ -20147,7 +20581,7 @@
        "Owner-occupied primary residence"
       ],
       "sourceUrl": "https://www.wheda.com/globalassets/documents/mortgage-lending/easy-close-dpa/easy-close-dpa-eligibility-matrix.pdf",
-      "checked": "2026-11-30",
+      "checked": "2026-12-14",
       "lenderList": "wi-wheda"
      }
     },
@@ -20168,7 +20602,7 @@
       "conv"
      ],
      "status": "paused",
-     "verified": "2026-11-28",
+     "verified": "2026-12-14",
      "notes": "0% deferred, no monthly payments; due when the first mortgage is paid off or refinanced. Requires a WHEDA Conventional or FHA first mortgage; can't be combined with Easy Close. Separate (lower) income and purchase-price limits; home must be in a high-housing-need area. WHEDA's site says 'Capital Access DPA is currently unavailable' (Nov 2026).",
      "rate": 0,
      "termYears": 30,
@@ -20184,8 +20618,9 @@
        "0%, no payments, 30-year deferred"
       ],
       "sourceUrl": "https://www.wheda.com/homeownership-and-renters/home-buyers/available-programs",
-      "checked": "2026-11-30",
-      "incomeLimitUnknown": true
+      "checked": "2026-12-14",
+      "incomeLimitUnknown": true,
+      "lenderList": "wi-wheda"
      }
     }
    ],
@@ -20211,14 +20646,14 @@
        "usda"
       ],
       "status": "active",
-      "verified": "2026-11-28",
+      "verified": "2026-12-14",
       "firstTimeOnly": true,
-      "incomeNote": "Household income limits (e.g., $86,700 for 4 people)",
+      "incomeNote": "Household income limits ($60,700 for 1 to $114,450 for 8); max price $290,000",
       "notes": "Forgivable grant for homes in the City of Milwaukee. You must live in the home at least 5 years; the city doesn't publish a detailed forgiveness schedule. No home ownership in the last 3 years. First-mortgage rate can't exceed the Freddie Mac 30-yr average by more than 2%.",
       "details": {
-       "incomeMax": 133980,
-       "incomeText": "Up to $133,980 (8 people); $38,640 for 1 person",
-       "priceText": "No price limit stated",
+       "incomeMax": 114450,
+       "incomeText": "$60,700 (1 person) to $114,450 (8 people), per city page",
+       "priceText": "Purchase price up to $290,000",
        "education": true,
        "educationText": "8 hours of counseling from a HUD-approved agency",
        "contribAmt": 1000,
@@ -20231,10 +20666,13 @@
         "Current City of Milwaukee resident buying in the city",
         "No home owned in past 3 years",
         "Live in home at least 5 years",
-        "Third-party home inspection"
+        "Purchase price up to $290,000",
+        "Third-party home inspection; no cash-out"
        ],
-       "sourceUrl": "https://city.milwaukee.gov/ImageLibrary/Groups/cityDCD/housing/nidc/Applications/MILWAUKEEHOMEDOWNPAYMENTASSISTANCEPROGRAMguidelines.pdf",
-       "checked": "2026-11-30"
+       "sourceUrl": "https://city.milwaukee.gov/DCD/NIDC/MILWAUKEE-HOME-DOWN-PAYMENT-ASSISTANCE-PROGRAM",
+       "checked": "2026-12-14",
+       "incomeAmiBySize": true,
+       "priceMax": 290000
       }
      }
     ],
@@ -20259,7 +20697,7 @@
       ],
       "status": "active",
       "notes": "Deferred until sale, transfer, cash-out refinance, or move-out; repay the greater of the loan amount or the city's proportional share of appreciation. City of Madison homes only; buyer contributes at least 1%. No ownership in last 3 years (some exceptions).",
-      "verified": "2026-11-28",
+      "verified": "2026-12-14",
       "firstTimeOnly": true,
       "incomeNote": "Low-to-moderate income limits (e.g., $106,800 for 4 people, 2026)",
       "details": {
@@ -20283,7 +20721,8 @@
         "Front ratio 25%-38%"
        ],
        "sourceUrl": "https://www.cityofmadison.com/dpced/community-development/documents/HBAD-UnderwritingManual0626%20accessibility%20checked%20%20has%20new%20inc%20limits%20TG_BD%20edit%205-20-2026.pdf",
-       "checked": "2026-11-30"
+       "checked": "2026-12-14",
+       "incomeAmiBySize": true
       }
      }
     ],
@@ -20308,7 +20747,7 @@
        "usda"
       ],
       "status": "active",
-      "verified": "2026-11-30",
+      "verified": "2026-12-14",
       "rate": 0,
       "incomeNote": "Brown County AMI-based income limits",
       "notes": "0% loan, no monthly payments; repaid when you no longer live in the home. $8,000 is the typical top of the range, not a published cap. Mostly Brown County; buyer contributes $1,000 and completes NWGB education. Subject to available funds.",
@@ -20331,7 +20770,55 @@
         "Owner-occupied"
        ],
        "sourceUrl": "https://nwgreenbay.org/wp-content/uploads/2026/05/NWGB-Purchase-Assistance-Programs-and-Requirements-2026.pdf",
-       "checked": "2026-11-30"
+       "checked": "2026-12-14",
+       "incomeAmiBySize": true
+      }
+     }
+    ],
+    "Kenosha": [
+     {
+      "id": "wi-kenosha-home",
+      "name": "Kenosha HOME Homebuyer Assistance",
+      "agency": "City of Kenosha Community Development",
+      "url": "https://www.kenosha.org/departments/city_development/community_development/home_investment_partnership_program.php",
+      "type": "deferred",
+      "amountText": "Down payment grant + closing cost grant (up to 3% of price); possible gap loan up to 17% of price",
+      "amount": {
+       "max": null,
+       "pct": null,
+       "of": "price"
+      },
+      "loanTypes": [
+       "fha",
+       "va",
+       "conv",
+       "usda"
+      ],
+      "status": "active",
+      "firstTimeOnly": false,
+      "minCredit": null,
+      "incomeNote": "80% of Kenosha County median income by household size",
+      "notes": "City HOME program: down payment and closing cost grants repayable if you leave within 5 years (reduced 20% per year); VA buyers up to $5,000 grant forgiven after 5 years; optional 0% second mortgage deferred 10 years then 3% over 20 years (gap up to 17% of price). Shown conservatively as deferred. Must not own other residential property at closing. City page does not state current funding status or dollar income limits.",
+      "verified": "2026-12-14",
+      "details": {
+       "incomeAmiPct": 80,
+       "incomeAmiBySize": true,
+       "incomeText": "80% of Kenosha County median income (HUD), by household size",
+       "priceText": "No price limit stated",
+       "education": true,
+       "educationText": "HUD-certified homebuyer counseling",
+       "contribText": "25% of required down payment or $1,000, whichever is greater",
+       "firstMortgage": false,
+       "firstMortgageText": "Fixed-rate private-lender mortgage covering at least 80% of price",
+       "maxDti": 45,
+       "otherReqs": [
+        "Home in City of Kenosha; owner-occupied deed restriction",
+        "Front-end DTI about 30% or less",
+        "No other residential property at closing",
+        "U.S. citizen or qualified alien"
+       ],
+       "sourceUrl": "https://www.kenosha.org/departments/city_development/community_development/home_investment_partnership_program.php",
+       "checked": "2026-12-14"
       }
      }
     ]
@@ -20345,6 +20832,9 @@
     ],
     "Green Bay": [
      "55009"
+    ],
+    "Kenosha": [
+     "55059"
     ]
    }
   },
@@ -20480,11 +20970,9 @@
       "incomeNote": "≤80% AMI (Huntington-Ashland HUD limits); 2023 table: $39,950 (1) to $75,350 (8)",
       "status": "active",
       "notes": "HOME-funded 0% loan ($1,000 to $25,000, up to 25% of price), 15-year term; balance forgiven if requirements are met for the first 120 months. Homes in City of Huntington, Cabell County or Wayne County. First-time buyer (no ownership in 3 yrs) or displaced homemaker. Buyer invests at least $500. First mortgage must be pre-qualified by a lender (application mentions USDA or WVHDF 'or equivalent mortgage product'); FHA/VA/conventional not stated. FY2026 Action Plan funds it (about $100,000-$125,000, 5 households). Contact HOME Program Manager, (304) 696-5540 ext. 2103.",
-      "reviewed": "2026-12-11",
-      "source": "City of Huntington 2024 DPA application (2023 income / 2024 price limits) and FY2026 Annual Action Plan",
       "details": {
        "incomeText": "80% AMI; 2023 table tops out at $75,350 (8 people); current limits not posted",
-       "priceText": "2024 limits: $171,000 existing homes, $238,450 new homes",
+       "priceText": "June 2024 limits: $171,000 existing homes, $238,450 new homes",
        "education": true,
        "educationText": "Certified HUD housing counseling course required",
        "contribAmt": 500,
@@ -20500,8 +20988,10 @@
        "sourceUrl": "https://www.cityofhuntington.com/assets/pdf/2024_DPA_Application.pdf",
        "incomeAmiPct": 80,
        "incomeAmiBySize": true,
-       "priceLimitUnknown": true
-      }
+       "checked": "2026-12-14",
+       "priceMax": 238450
+      },
+      "verified": "2026-12-14"
      }
     ]
    },
@@ -20541,13 +21031,13 @@
      "status": "active",
      "firstTimeOnly": false,
      "notes": "0% loan, no monthly payments; due at sale, refinance or 30-year maturity. Covers down payment, closing costs and prepaids. Pairs only with WCDA First-Time Homebuyer, Spruce Up or Edge loans; first-time rule (no ownership in 3 years) applies with First-Time Homebuyer and Spruce Up, not Edge. $1,500 minimum borrower contribution (may be a gift).",
-     "verified": "2026-11-27",
+     "verified": "2026-12-14",
      "rate": 0,
      "termYears": 30,
      "details": {
       "incomeMax": 207900,
-      "incomeText": "With First-Time/Spruce Up: by county, up to $207,900 (Teton, 3+). With Edge: $140,140 qualifying",
-      "priceText": "With First-Time/Spruce Up: up to $1,306,974 (Teton). No price limit with Edge",
+      "incomeText": "With First-Time/Spruce Up: by county, $101,254–$207,900 (Teton, 3+). With Edge: $140,140 qualifying (eff. 6/22/2026)",
+      "priceText": "With First-Time/Spruce Up: $566,354 most counties, up to $1,306,974 (Teton). No price limit with Edge",
       "education": true,
       "educationText": "Required for first-time buyers (Wyoming Housing Network course)",
       "contribAmt": 1500,
@@ -20564,7 +21054,7 @@
        "Owner-occupied primary residence"
       ],
       "sourceUrl": "https://www.wyomingcda.com/wp-content/uploads/2026/06/WCDA-June-2026-PP-and-Income-Limits.pdf",
-      "checked": "2026-11-30",
+      "checked": "2026-12-14",
       "lenderList": "wy-wcda"
      }
     },
@@ -20589,7 +21079,7 @@
      ],
      "status": "active",
      "notes": "Fixed-rate, fully amortizing loan with low monthly payments, max 10-year term. Covers down payment, closing costs and prepaids. Pairs only with WCDA Advantage (no first-time requirement). $1,500 minimum borrower contribution (may be a gift).",
-     "verified": "2026-11-27",
+     "verified": "2026-12-14",
      "firstTimeOnly": false,
      "details": {
       "incomeMax": 140140,
@@ -20610,7 +21100,7 @@
        "Owner-occupied primary residence"
       ],
       "sourceUrl": "https://www.wyomingcda.com/wp-content/uploads/2026/06/WCDA-June-2026-PP-and-Income-Limits.pdf",
-      "checked": "2026-11-30",
+      "checked": "2026-12-14",
       "lenderList": "wy-wcda"
      }
     }
@@ -20621,7 +21111,7 @@
       "id": "wy-chy-whw",
       "name": "Welcome Home Wyoming",
       "agency": "Housing Authority of the City of Cheyenne",
-      "url": "https://www.ehousingplus.com/wp-content/uploads/Cheyenne-US-Bank-Guide-06-10-26b.pdf",
+      "url": "https://www.ehousingplus.com/homeownership/welcome-home-wyoming/program-highlights/",
       "type": "deferred",
       "amountText": "3% or 4% of the first-mortgage amount",
       "amount": {
@@ -20629,7 +21119,7 @@
        "pct": 4,
        "of": "loan"
       },
-      "minCredit": null,
+      "minCredit": 640,
       "loanTypes": [
        "fha",
        "va",
@@ -20638,13 +21128,13 @@
       ],
       "status": "active",
       "firstTimeOnly": false,
-      "notes": "0% second mortgage, no payments; forgiven only at month 360 and due on sale or refinance before then, so treated as deferred (conservative). Assisted rates in 17 counties incl. Laramie; county income limits apply; credit minimum set by lender/agency.",
-      "verified": "2026-11-27",
+      "notes": "0% second mortgage, no payments; forgiven only after month 360 and due on sale or refinance before then, so treated as deferred (conservative). Assistance in 17 counties incl. Laramie, Natrona, Albany; unassisted loans statewide. Program page lists 640 min FICO for FHA/VA/USDA; conventional follows U.S. Bank guides. Guide rev. 11/02/2026.",
+      "verified": "2026-12-14",
       "rate": 0,
       "termYears": 30,
       "details": {
        "incomeMax": 140140,
-       "incomeText": "$140,140 all counties (FHA/VA/USDA and Fannie >80% AMI), eff. 5/12/2026",
+       "incomeText": "$140,140 all counties (FHA/VA/USDA and Fannie >80% AMI, eff. 5/12/2026); Fannie/Freddie ≤80% AMI by county (e.g. Laramie $83,520)",
        "priceText": "No price limit",
        "education": true,
        "educationText": "HUD-standard course for every primary borrower, before closing",
@@ -20659,8 +21149,8 @@
         "Manufactured homes: 660 credit, 45% DTI",
         "No first-time buyer requirement"
        ],
-       "sourceUrl": "https://www.ehousingplus.com/wp-content/uploads/Cheyenne-US-Bank-Guide-06-10-26b.pdf",
-       "checked": "2026-11-30"
+       "sourceUrl": "https://www.ehousingplus.com/wp-content/uploads/Cheyenne-US-Bank-Guide-11-02-26.pdf",
+       "checked": "2026-12-14"
       }
      }
     ]
@@ -22723,7 +23213,7 @@
   "ms-mhc": {
    "agency": "Mississippi Home Corporation",
    "url": "https://www.mshomecorp.com/participating-lenders/",
-   "asOf": "2026-11-30",
+   "asOf": "2026-12-14",
    "names": [
     "Acrisure Mortgage",
     "Alcova Mortgage",
@@ -24026,7 +24516,7 @@
   "sc-schousing": {
    "agency": "SC Housing",
    "url": "https://schousing.sc.gov/homebuyers/find-lender",
-   "asOf": "2026-11-30",
+   "asOf": "2026-12-14",
    "names": null
   },
   "sd-sdhda": {
