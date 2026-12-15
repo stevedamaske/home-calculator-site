@@ -432,7 +432,11 @@
       const g = p.govEmp, m = empMatch(p), lv = (g.levels || []).map(l => EMP_LBL[l]).join(' or ');
       const pick = m && !empPicked() ? ` — pick ${lv} government above to confirm` : '';
       if (g.only) chips.push(m ? `<span class="chip ${pick ? 'w' : 'g'}">For ${escR(g.who)}${pick}</span>` : `<span class="chip b">Only for ${escR(g.who)}</span>`);
-      else if (g.extra) chips.push(m ? `<span class="chip ${pick ? 'w' : 'g'}">${escR(g.extra)}${g.add > 0 || g.max != null ? ' — included in the amount' : ''}${pick}</span>` : `<span class="chip">${escR(g.extra)}</span>`);
+      else if (g.extra){
+        const picked = [['empLocal','county or city'],['empState','state'],['empFed','federal']].filter(([id]) => $(id).checked).map(x => x[1]);
+        const not = $('govEmp').checked && picked.length ? ` — not included: it's for ${lv} government employees and you picked ${picked.join(' and ')}` : '';
+        chips.push(m ? `<span class="chip ${pick ? 'w' : 'g'}">${escR(g.extra)}${g.add > 0 || g.max != null ? ' — included in the amount' : ''}${pick}</span>` : `<span class="chip">${escR(g.extra)}${not}</span>`);
+      }
     }
     if (p.minCredit) chips.push(`<span class="chip ${credit < p.minCredit ? 'b':''}">${p.minCredit}+ credit</span>`);
     if (p.incomeNote && !(p.details && (p.details.incomeAmiPct > 0 || p.details.incomeMax > 0))) chips.push(`<span class="chip">${p.incomeNote}</span>`);
