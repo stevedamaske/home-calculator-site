@@ -152,10 +152,12 @@
   .btn.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
   /* "Show N programs…" under the assistance list: tinted so it reads as more to see, not a footnote */
   .btn.more{background:var(--accent-soft);color:var(--accent);border-color:var(--accent);font-weight:600}
+  .btn.more.good{background:var(--good-soft);color:var(--good);border-color:var(--good)}
+  .btn.more.bad{background:var(--bad-soft);color:var(--bad);border-color:var(--bad)}
   .btn.more::after{content:"\25BE";margin-left:6px}
   .btn.more.open{background:var(--bg);color:var(--ink);border-color:var(--line);font-weight:400}
   .btn.more.open::after{content:"\25B4"}
-  .btn.more:hover{border-color:var(--accent)}
+  .btn.more:hover{filter:brightness(1.1)}
   footer{max-width:1180px;margin:0 auto;padding:0 20px 12px;color:var(--muted);font-size:11px;line-height:1.4}
   footer p{margin:0 0 4px}
   /* one line until opened: the disclaimers stay out of the way and barely move the results column at the bottom of the page */
@@ -228,6 +230,7 @@
   .prog .payback.warn .helpi:hover,.prog .payback.warn .helpi[aria-expanded="true"]{background:var(--warn);color:var(--card)}
   .prog .payback.bad .helpi:hover,.prog .payback.bad .helpi[aria-expanded="true"]{background:var(--bad);color:var(--card)}
   .loanhead{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:14px 0 4px;padding-top:10px;border-top:1px solid var(--line)}
+  .goodhead{font-size:12px;font-weight:600;color:var(--good);text-transform:uppercase;letter-spacing:.04em;margin:12px 0 6px}
   .nofithead{font-size:12px;font-weight:600;color:var(--bad);text-transform:uppercase;letter-spacing:.04em;margin:12px 0 6px}
   .proglist{max-height:420px;overflow:auto;margin-bottom:10px}
   .wrap > div{min-width:0}
