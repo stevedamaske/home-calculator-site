@@ -7,6 +7,9 @@ Sources (all public, no keys):
   * HUD FHA forward mortgage limits by county      -> FHA limits, 1-4 units
   * Census ACS 5-year summary file, tables B25103 (median real estate taxes paid) and
     B25077 (median home value)                     -> county property-tax estimate (taxes / value)
+  * Census ACS 5-year table B19113 (median family income), counties and states
+                                                   -> rough area-median-income figure the page uses to flag
+                                                      assistance programs whose income limit is a % of AMI
 
 Limits are written for the calendar year the script runs in (the January run picks up the new year).
 If a source for that year isn't published yet, the previous geo.json values for that part are kept
@@ -129,7 +132,8 @@ if fha is None:
     fha_year = None
 
 # ---------- 4. ACS property-tax estimate ----------
-def acs_table(year, table):
+def acs_table(year, table, level='0500000US'):
+    # level: 0500000US = counties (5-digit FIPS keys), 0400000US = states (2-digit FIPS keys)
     txt = try_get(f'https://www2.census.gov/programs-surveys/acs/summary_file/{year}/table-based-SF/data/5YRData/acsdt5y{year}-{table}.dat')
     if not txt: return None
     rdr = csv.reader(io.StringIO(txt), delimiter='|')
@@ -137,8 +141,8 @@ def acs_table(year, table):
     out = {}
     for r in rdr:
         g = r[gi]
-        if g.startswith('0500000US'):
-            try: out[g[-5:]] = float(r[vi])
+        if g.startswith(level):
+            try: out[g[len(level):]] = float(r[vi])
             except ValueError: pass
     return out
 
@@ -154,6 +158,23 @@ for y in (YEAR - 2, YEAR - 3):
 if tax is None:
     sys.exit('ACS tables not found; nothing written.')
 
+# ---------- 4b. ACS median family income (for "% of area median income" program limits) ----------
+# HUD's income limits use metro-area medians trended forward, so this county figure is only an estimate;
+# the page says so and allows a margin before it flags a program. Missing table = previous values kept.
+print('Census ACS median family income')
+mfi_c, mfi_s = acs_table(acs_year, 'b19113'), acs_table(acs_year, 'b19113', '0400000US')
+mfi_year = acs_year
+if mfi_c and mfi_s:
+    mfi_c = {c: int(round(v, -2)) for c, v in mfi_c.items() if v > 0}
+    fips_st = {v: k for k, v in st_fips.items()}
+    mfi_s = {fips_st[k]: int(round(v, -2)) for k, v in mfi_s.items() if k in fips_st and v > 0}
+    print(f'  ACS {acs_year - 4}-{acs_year}: {len(mfi_c):,} counties, {len(mfi_s)} states')
+else:
+    pc = prev.get('counties', {})
+    mfi_c = {c: v['m'] for c, v in pc.items() if 'm' in v}
+    mfi_s, mfi_year = prev.get('mfiState') or {}, prev.get('mfiYear')
+    print(f'  B19113 not available; kept {len(mfi_c):,} previous county values')
+
 # ---------- 5. Assemble ----------
 base = [min(v['lim'][i] for v in conf.values()) for i in range(4)]
 floor = [min(v[i] for v in fha.values()) for i in range(4)] if fha else None
@@ -166,6 +187,7 @@ for c in set(conf) | set(county_names):
     st = conf[c]['st'] if c in conf else next((k for k, v in st_fips.items() if v == c[:2]), '')
     e = {'n': name, 's': st}
     if c in tax: e['t'] = tax[c]
+    if c in mfi_c: e['m'] = mfi_c[c]
     if c in conf and conf[c]['lim'] != base: e['c'] = conf[c]['lim']
     if fha and c in fha and fha[c] != floor: e['f'] = fha[c]
     counties[c] = e
@@ -181,10 +203,12 @@ geo = {
         'conf': f'FHFA {conf_year} conforming loan limits by county',
         'fha': f'HUD {fha_year} FHA forward mortgage limits by county' if fha_year else None,
         'tax': f'U.S. Census Bureau, American Community Survey {acs_year - 4}-{acs_year} 5-year estimates (B25103 median real estate taxes / B25077 median home value)',
+        'mfi': f'U.S. Census Bureau, American Community Survey {mfi_year - 4}-{mfi_year} 5-year estimates (B19113 median family income)' if mfi_year else None,
     },
     'confYear': conf_year, 'confBase': base,
     'fhaYear': fha_year, 'fhaFloor': floor,
     'taxYear': acs_year,
+    'mfiYear': mfi_year if mfi_c else None, 'mfiState': dict(sorted(mfi_s.items())),
     'counties': dict(sorted(counties.items())),
     'zips': dict(sorted(zips.items())),
 }
