@@ -261,6 +261,14 @@
         "url": "https://answers.hud.gov/FHA/s/article/How-does-HUD-define-a-first-time-homebuyer"
       }
     },
+    "govEmp": {
+      "title": "Government employee",
+      "text": "Some cities, counties and states have down payment help only for their own employees, and some regular programs give public workers more (a bigger grant or a waived requirement). Tick this if you work for a government, then pick which one: county or city, state, or federal. Programs that are only for a kind of employee you aren't move to “Doesn't work for you”; ones that give you more show it on the card and add it to the amount. Each program sets its own rules — some count public schools, courts or quasi-government agencies, some need a minimum time on the job — so confirm with the program. Teachers, first responders and military programs are listed separately on each card.",
+      "link": {
+        "label": "HUD: buying a home and local help",
+        "url": "https://www.hud.gov/helping-americans/buying-a-home"
+      }
+    },
     "preapproval": {
       "title": "Lender pre-approval",
       "text": "Pre-qualified is a quick estimate; pre-approved means the lender checked your income, credit and assets. Copy the rate and points from page 1 of your Loan Estimate — the quoted rate already includes the points, so the calculator won't lower it again — and Total Closing Costs from section J on page 2. The approved amount warns you if a home goes over it. These numbers replace the market estimates; turn this off to go back. They're saved only in this browser.",
@@ -339,7 +347,7 @@
     },
     "dpaNoFit": {
       "title": "Doesn't work for you",
-      "text": "These programs have a rule your numbers don't meet right now, based on what you entered: income, home price or debt-to-income over the program's limit, a credit score under its minimum, a first-time-buyer rule, a loan type it doesn't take, or the program being paused. Each card says in red which rule. This isn't a final answer: agencies count income and household size in their own ways, and limits change, so if one is close, call the program or a HUD-approved housing counselor to check. Change your numbers above and a program moves to the tab that fits.",
+      "text": "These programs have a rule your numbers don't meet right now, based on what you entered: income, home price or debt-to-income over the program's limit, a credit score under its minimum, a first-time-buyer or government-employee rule, a loan type it doesn't take, or the program being paused. Each card says in red which rule. This isn't a final answer: agencies count income and household size in their own ways, and limits change, so if one is close, call the program or a HUD-approved housing counselor to check. Change your numbers above and a program moves to the tab that fits.",
       "link": {
         "label": "HUD: find a free housing counselor",
         "url": "https://www.hud.gov/helping-americans/buying-a-home"

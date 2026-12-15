@@ -81,6 +81,13 @@
   .hint a, footer a{color:var(--accent)}
   .check{display:flex;gap:8px;align-items:center;font-size:14px;margin:0 0 12px;cursor:pointer}
   .check input{width:16px;height:16px;accent-color:var(--accent);flex:none}
+  .empgrp{margin:0 0 4px}
+  .empgrp > .check{align-items:flex-start}
+  .empgrp > .check input{margin-top:2px}
+  .empgrp .check > span{display:inline;font-size:14px;color:var(--ink);margin:0}
+  .empsub{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;margin:-4px 0 12px 24px}
+  .empsub .check{margin:0}
+  .emplbl{flex-basis:100%;font-size:13px;color:var(--muted)}
   .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:12px}
   .seg button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:13px;padding:7px 12px;cursor:pointer}
   .seg button.on{background:var(--accent);color:var(--on-accent)}
@@ -332,6 +339,15 @@
           <option value="640">640 – 659</option><option value="620">620 – 639</option><option value="580">580 – 619</option><option value="500">500 – 579</option>
         </select></div></label>
       </div>
+      <div class="empgrp">
+        <label class="check" id="govEmpLbl"><input type="checkbox" id="govEmp"> <span>Government employee? <em style="font-style:normal;color:var(--muted)">(some assistance is only for, or pays more to, public workers)</em></span></label>
+        <div class="empsub hide" id="govEmpSub" role="group" aria-label="Which government do you work for?">
+          <span class="emplbl">I work for (check all that apply):</span>
+          <label class="check"><input type="checkbox" id="empLocal"> County or city</label>
+          <label class="check"><input type="checkbox" id="empState"> State</label>
+          <label class="check"><input type="checkbox" id="empFed"> Federal</label>
+        </div>
+      </div>
       <div class="row">
         <label class="t-fha"><span>County FHA loan limit <em style="font-style:normal;opacity:.7">(optional)</em></span><div class="field"><i>$</i><input id="fhaLimit" data-money placeholder="look up your county"></div>
           <div class="hint" id="fhaLimitHint">Leave blank unless your loan is large; your lender can confirm your county's limit.</div></label>
@@ -553,6 +569,6 @@
 <div class="pop hide" id="helpPop" role="dialog" aria-modal="false" aria-labelledby="helpTitle"><button class="px" type="button" aria-label="Close">×</button><b id="helpTitle"></b><div id="helpText"></div><a id="helpLink" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"></a></div>
 <div class="toast" id="toast" role="status" aria-live="polite">Copied</div>
 
-<script src="app.js?v=8b6bb66c22"></script>
+<script src="app.js?v=8369656cda"></script>
 </body>
 </html>

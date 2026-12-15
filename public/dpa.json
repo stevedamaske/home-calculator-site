@@ -3049,7 +3049,16 @@
        "priceLimitUnknown": true
       },
       "verified": "2026-12-04",
-      "loanTypesChecked": "2026-12-13"
+      "loanTypesChecked": "2026-12-13",
+      "govEmp": {
+       "only": false,
+       "levels": [
+        "local"
+       ],
+       "who": "City of New Haven employees",
+       "extra": "+$2,500 for city employees",
+       "add": 2500
+      }
      }
     ]
    },
@@ -3200,6 +3209,14 @@
       ],
       "sourceUrl": "https://dhcd.dc.gov/eahp",
       "checked": "2026-11-30"
+     },
+     "govEmp": {
+      "only": true,
+      "levels": [
+       "local",
+       "state"
+      ],
+      "who": "DC government employees"
      }
     },
     {
@@ -4566,6 +4583,15 @@
        "lenderList": "ga-investatlanta",
        "incomeAmiPct": 140,
        "incomeAmiBySize": true
+      },
+      "govEmp": {
+       "only": false,
+       "levels": [
+        "local"
+       ],
+       "who": "public servants (civil servants)",
+       "extra": "Up to $30,000 instead of $20,000 for civil servants — confirm your job counts",
+       "max": 30000
       }
      },
      {
@@ -4809,7 +4835,15 @@
        "checked": "2026-12-12",
        "incomeLimitUnknown": true
       },
-      "loanTypesUnconfirmed": true
+      "loanTypesUnconfirmed": true,
+      "govEmp": {
+       "only": false,
+       "levels": [
+        "local"
+       ],
+       "who": "first responders and public servants",
+       "extra": "Enhanced help for public servants — terms not published yet"
+      }
      },
      {
       "id": "we-dekalb",
@@ -4950,6 +4984,15 @@
        "incomeAmiPct": 80,
        "incomeAmiBySize": true,
        "priceLimitUnknown": true
+      },
+      "govEmp": {
+       "only": false,
+       "levels": [
+        "local"
+       ],
+       "who": "City of Augusta and Richmond County Sheriff’s Office employees",
+       "extra": "Up to $15,000 instead of $10,000 for City/RCSO employees (Employee Incentive / Officer Next Door)",
+       "max": 15000
       }
      }
     ],
@@ -5054,6 +5097,15 @@
        "sourceUrl": "https://georgiabuyerdpa.com/cobb",
        "checked": "2026-12-12",
        "lenderList": "ga-cobb"
+      },
+      "govEmp": {
+       "only": false,
+       "levels": [
+        "local"
+       ],
+       "who": "Cobb County and City of Marietta employees",
+       "extra": "+$10,000 grant for Cobb County employees ($10,000–$15,000 for eligible City of Marietta employees)",
+       "add": 10000
       }
      }
     ],
@@ -5109,7 +5161,16 @@
        "incomeAmiBySize": true
       },
       "loanTypesUnconfirmed": true,
-      "loanTypesChecked": "2026-12-04"
+      "loanTypesChecked": "2026-12-04",
+      "govEmp": {
+       "only": false,
+       "levels": [
+        "local"
+       ],
+       "who": "Clayton County employees",
+       "extra": "Up to $10,000 instead of $7,500 for county employees",
+       "max": 10000
+      }
      }
     ]
    },
@@ -8534,7 +8595,14 @@
       }
      },
      "rate": 0,
-     "minCredit": 640
+     "minCredit": 640,
+     "govEmp": {
+      "only": true,
+      "levels": [
+       "state"
+      ],
+      "who": "State of Maryland employees"
+     }
     },
     {
      "id": "md-fta5",
@@ -9165,7 +9233,14 @@
        "priceText": "No price limit stated"
       },
       "loanTypesUnconfirmed": true,
-      "loanTypesChecked": "2026-12-11"
+      "loanTypesChecked": "2026-12-11",
+      "govEmp": {
+       "only": true,
+       "levels": [
+        "local"
+       ],
+       "who": "Baltimore City and quasi-City agency employees"
+      }
      },
      {
       "id": "bal-v2v",
@@ -9496,7 +9571,14 @@
        "lenderList": "md-mmp"
       },
       "rate": 0,
-      "minCredit": 640
+      "minCredit": 640,
+      "govEmp": {
+       "only": true,
+       "levels": [
+        "local"
+       ],
+       "who": "Montgomery County Government employees"
+      }
      }
     ],
     "Howard County": [
@@ -11027,7 +11109,14 @@
       },
       "firstTimeOnly": true,
       "loanTypesUnconfirmed": true,
-      "loanTypesChecked": "2026-12-04"
+      "loanTypesChecked": "2026-12-04",
+      "govEmp": {
+       "only": true,
+       "levels": [
+        "local"
+       ],
+       "who": "City of Kansas City employees"
+      }
      }
     ]
    },
@@ -11959,7 +12048,15 @@
        "lenderList": "nc-clt"
       },
       "loanTypesUnconfirmed": true,
-      "loanTypesChecked": "2026-12-04"
+      "loanTypesChecked": "2026-12-04",
+      "govEmp": {
+       "only": false,
+       "levels": [
+        "local"
+       ],
+       "who": "City of Charlotte, Mecklenburg County and CMS employees",
+       "extra": "1B savings match waived for City of Charlotte, Mecklenburg County and CMS employees"
+      }
      }
     ],
     "Raleigh": [
@@ -12963,7 +13060,14 @@
        "priceLimitUnknown": true
       },
       "loanTypesUnconfirmed": true,
-      "loanTypesChecked": "2026-12-12"
+      "loanTypesChecked": "2026-12-12",
+      "govEmp": {
+       "only": true,
+       "levels": [
+        "local"
+       ],
+       "who": "City of Newark employees"
+      }
      }
     ],
     "Jersey City": [
@@ -15284,7 +15388,15 @@
        "note": "GOLD with 3.5% DPA (page doesn't state term); 'Government' rate = FHA/VA/USDA (not broken out); conv = GOLD Freddie HFA Advantage. DREAM w/ 3.5% DPA: govt 8.25, Freddie 8.375. GOLD 4Schools/Shield/State Employees: 6.25 govt / 6.5 Freddie"
       }
      },
-     "firstTimeOnly": false
+     "firstTimeOnly": false,
+     "govEmp": {
+      "only": false,
+      "levels": [
+       "state"
+      ],
+      "who": "Oklahoma state employees",
+      "extra": "Special rates for state employees — ask an OHFA lender"
+     }
     },
     {
      "id": "ok-rei",
@@ -19630,6 +19742,13 @@
        ],
        "sourceUrl": "https://www.loudoun.gov/1800/Homeownership-Loan-Programs",
        "checked": "2026-12-14"
+      },
+      "govEmp": {
+       "only": true,
+       "levels": [
+        "local"
+       ],
+       "who": "Loudoun County government, courts and public schools employees"
       }
      }
     ],
