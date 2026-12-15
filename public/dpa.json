@@ -1,7 +1,7 @@
 {
  "updatedAt": "2026-12-14T22:30:00-05:00",
  "deepState": null,
- "note": "Programs marked “Checked with agency” (388 of 405) were confirmed on the agency’s or lender’s own site on that date; the rest come from current state guides and are re-checked against each agency on a rolling weekly basis. Lender grants apply only in the lender’s eligible areas. Always confirm amounts and eligibility with the program. Local lists cover each state’s largest cities and counties and can miss smaller programs; a few city websites (for example Portland, Maine) block automated checks, so also ask your city or county housing office.",
+ "note": "Programs marked “Checked with agency” (394 of 410) were confirmed on the agency’s or lender’s own site on that date; the rest come from current state guides and are re-checked against each agency on a rolling weekly basis. Lender grants apply only in the lender’s eligible areas. Always confirm amounts and eligibility with the program. Local lists cover each state’s largest cities and counties and can miss smaller programs; a few city websites (for example Portland, Maine) block automated checks, so also ask your city or county housing office.",
  "national": [
   {
    "id": "chenoa",
@@ -2366,6 +2366,56 @@
        "checked": "2026-12-12"
       }
      }
+    ],
+    "San Mateo County": [
+     {
+      "id": "smc-edpap",
+      "name": "Employee Down Payment Assistance Program (EDPAP)",
+      "agency": "County of San Mateo Dept. of Housing",
+      "url": "https://www.smcgov.org/housing/edpap-employee-down-payment-assistance-program",
+      "type": "repay",
+      "amountText": "$100,000 second loan (+$5,000 closing-cost grant if moving into the county)",
+      "amount": {
+       "max": 100000,
+       "pct": null,
+       "of": "price"
+      },
+      "rate": 3,
+      "termYears": 30,
+      "minCredit": null,
+      "loanTypes": [
+       "fha",
+       "va",
+       "conv",
+       "usda"
+      ],
+      "loanTypesUnconfirmed": true,
+      "status": "active",
+      "verified": "2026-12-15",
+      "group": "employer",
+      "notes": "For full-time, permanent County of San Mateo and Housing Authority of the County of San Mateo employees with 18+ months of service. Payments deferred 5 years, then repaid over 30 years at 3%. Quarterly drawing (five names) among eligible applicants with a Monterra Credit Union pre-approval; 2027 dates released January 2027.",
+      "govEmp": {
+       "only": true,
+       "levels": [
+        "local"
+       ],
+       "who": "County of San Mateo and San Mateo County Housing Authority employees"
+      },
+      "details": {
+       "incomeText": "No income limit",
+       "lenderRequired": true,
+       "lenderText": "Pre-approval from Monterra Credit Union required",
+       "otherReqs": [
+        "Full-time permanent County of San Mateo or HACSM employee, 18+ months",
+        "Can't currently own a home in San Mateo County",
+        "Home in San Mateo County",
+        "Selected by quarterly drawing",
+        "Deferred 5 years, then 3% over 30 years"
+       ],
+       "sourceUrl": "https://www.smcgov.org/housing/edpap-employee-down-payment-assistance-program",
+       "checked": "2026-12-15"
+      }
+     }
     ]
    },
    "areaCounties": {
@@ -2383,6 +2433,9 @@
     ],
     "Santa Clara County / San Jose": [
      "06085"
+    ],
+    "San Mateo County": [
+     "06081"
     ]
    }
   },
@@ -3200,15 +3253,16 @@
      "details": {
       "incomeText": "No income limit",
       "priceText": "No price cap; first loan can't exceed FHA loan limit for DC",
-      "contribText": "None required",
+      "contribText": "No cash contribution required",
       "otherReqs": [
-       "Must be a DC government employee",
-       "For buying a first home",
-       "DC single-family, condo or co-op, principal residence",
-       "First responders/educators: $10,000 grant + $15,000 match, 5-year service"
+       "Full-time DC government employee in good standing, 1+ year of service (DC public and public charter schools count)",
+       "First home, in DC (single-family, condo or co-op), principal residence",
+       "Up to $20,000 0% deferred loan plus up to $5,000 matching grant",
+       "First responders: up to $15,000 match plus a $10,000 recoverable grant (5-year service)",
+       "Can be combined with HPAP; subject to funding"
       ],
-      "sourceUrl": "https://dhcd.dc.gov/eahp",
-      "checked": "2026-11-30"
+      "sourceUrl": "https://dhcd.dc.gov/page/eahp-–-eligibility-how-apply-and-program-details",
+      "checked": "2026-12-15"
      },
      "govEmp": {
       "only": true,
@@ -3216,8 +3270,10 @@
        "local",
        "state"
       ],
-      "who": "DC government employees"
-     }
+      "who": "full-time DC government employees (1+ year; incl. DC public and charter schools)"
+     },
+     "firstTimeOnly": true,
+     "verified": "2026-12-15"
     },
     {
      "id": "dc-4me",
@@ -3257,6 +3313,59 @@
       "lenderList": "dc-dchfa"
      },
      "minCredit": 640
+    },
+    {
+     "id": "dc-4me-emp",
+     "name": "DC4ME (DC government employees)",
+     "agency": "DCHFA",
+     "url": "https://www.dchfa.org/homeownership/dc4me/",
+     "type": "deferred",
+     "amountText": "Up to 3% of price, with a reduced-rate DC4ME first mortgage",
+     "amount": {
+      "max": null,
+      "pct": 3,
+      "of": "price"
+     },
+     "rate": 0,
+     "termYears": 30,
+     "firstTimeOnly": true,
+     "minCredit": 640,
+     "loanTypes": [
+      "fha",
+      "va",
+      "conv",
+      "usda"
+     ],
+     "loanTypesUnconfirmed": true,
+     "status": "active",
+     "verified": "2026-12-15",
+     "group": "employer",
+     "notes": "For full-time employees of the DC Government, DC independent agencies and DC public schools. Optional 0% deferred DPA loan, due after 30 years or on sale, refinance, rental or move-out, paired with DCHFA's reduced-rate DC4ME first mortgage (max loan $726,200). Lender must be DC4ME-approved and apply 5+ days before closing. You don't have to live in DC now.",
+     "govEmp": {
+      "only": true,
+      "levels": [
+       "local",
+       "state"
+      ],
+      "who": "full-time DC Government, DC independent agency and DC public school employees"
+     },
+     "details": {
+      "incomeMax": 199200,
+      "incomeText": "Household income up to $199,200",
+      "maxDti": 50,
+      "firstMortgage": true,
+      "firstMortgageText": "DCHFA DC4ME reduced-rate first mortgage (max $726,200)",
+      "lenderRequired": true,
+      "lenderText": "DC4ME-approved lender",
+      "otherReqs": [
+       "Full-time DC Government, DC independent agency or DC public school employee",
+       "No home owned anywhere in the last 3 years",
+       "1-unit home in DC; principal residence",
+       "DTI under 50%"
+      ],
+      "sourceUrl": "https://www.frontdoor.dc.gov/dc4me",
+      "checked": "2026-12-15"
+     }
     }
    ],
    "local": {}
@@ -3570,6 +3679,52 @@
       },
       "loanTypesUnconfirmed": true,
       "loanTypesChecked": "2026-12-14"
+     },
+     {
+      "id": "wil-emp",
+      "name": "Employee Homebuyer Assistance (Live Near Your Work)",
+      "agency": "City of Wilmington",
+      "url": "https://wilmingtonde.gov/government/city-departments/human-resources/facts-about-city-employment/recruitment",
+      "type": "grant",
+      "amountText": "Up to $4,000 (not more than your down payment and closing costs)",
+      "amount": {
+       "max": 4000,
+       "pct": null,
+       "of": "price"
+      },
+      "minCredit": null,
+      "loanTypes": [
+       "fha",
+       "va",
+       "conv",
+       "usda"
+      ],
+      "loanTypesUnconfirmed": true,
+      "status": "active",
+      "verified": "2026-12-15",
+      "group": "employer",
+      "notes": "For City of Wilmington employees past probation buying a 1-unit home inside city limits. Taxable grant (1099 issued); must keep it as your primary residence for 5 years; once per 5 years; subject to available funds.",
+      "govEmp": {
+       "only": true,
+       "levels": [
+        "local"
+       ],
+       "who": "City of Wilmington employees (past probation)"
+      },
+      "details": {
+       "contribAmt": 1000,
+       "contribText": "At least $1,000 cash of your own",
+       "education": true,
+       "educationText": "Homeownership counseling (HUD-approved course)",
+       "otherReqs": [
+        "City of Wilmington employee who has finished probation",
+        "1-unit home inside Wilmington city limits",
+        "Primary residence for 5 years",
+        "Grant is taxable income"
+       ],
+       "sourceUrl": "https://wilmingtonde.gov/home/showpublisheddocument/648/637511406997330000",
+       "checked": "2026-12-15"
+      }
      }
     ],
     "Sussex County": [
@@ -4990,8 +5145,8 @@
        "levels": [
         "local"
        ],
-       "who": "City of Augusta and Richmond County Sheriff’s Office employees",
-       "extra": "Up to $15,000 instead of $10,000 for City/RCSO employees (Employee Incentive / Officer Next Door)",
+       "who": "Augusta-Richmond County employees",
+       "extra": "Augusta Employee Incentive: up to $15,000 for Augusta-Richmond County employees (income-based)",
        "max": 15000
       }
      }
@@ -5103,8 +5258,8 @@
        "levels": [
         "local"
        ],
-       "who": "Cobb County and City of Marietta employees",
-       "extra": "+$10,000 grant for Cobb County employees ($10,000–$15,000 for eligible City of Marietta employees)",
+       "who": "Cobb County Government (Board of Commissioners) employees, or City of Marietta employees buying in Marietta",
+       "extra": "+$10,000 grant for full-time Cobb County Government employees with 12+ months (not school district or city staff); City of Marietta employees buying in Marietta: +$10,000, or $15,000 for public safety",
        "add": 10000
       }
      }
@@ -5168,7 +5323,7 @@
         "local"
        ],
        "who": "Clayton County employees",
-       "extra": "Up to $10,000 instead of $7,500 for county employees",
+       "extra": "Up to $10,000 instead of $7,500 for eligible Clayton County employees",
        "max": 10000
       }
      }
@@ -9559,14 +9714,17 @@
        "lenderUrl": "https://mmp.maryland.gov/lenders-and-partner-listings/search-lender-directory",
        "lenderText": "Use an MMP-approved lender (101 on the July 2026 list)",
        "otherReqs": [
-        "Approved Montgomery County Government employee",
+        "Full-time permanent employee in an eligible Montgomery County Government department/unit or MCPS bargaining unit",
         "Must also meet county Workforce Housing income limits (may be lower)",
         "Home in Montgomery County",
         "Min credit 640",
-        "County says funding is limited"
+        "County says funding is limited",
+        "First-time buyer (no home in 3 yrs); waived for a veteran’s one-time exemption or in Targeted Areas",
+        "Can’t combine with other MMP or County assistance",
+        "Borrower puts in 1% of price from own funds"
        ],
        "sourceUrl": "https://mmp.maryland.gov/home-loans/montgomery-county-specialty-products",
-       "checked": "2026-12-14",
+       "checked": "2026-12-15",
        "contribPct": 1,
        "lenderList": "md-mmp"
       },
@@ -9577,8 +9735,9 @@
        "levels": [
         "local"
        ],
-       "who": "Montgomery County Government employees"
-      }
+       "who": "eligible Montgomery County Government employees (non-union in listed departments, or MCGEO OPT/SLT units — not Fire/Police units) and MCPS employees (SEIU, MCEA, MCAAP/MCBOA)"
+      },
+      "firstTimeOnly": true
      }
     ],
     "Howard County": [
@@ -9730,6 +9889,53 @@
        "checked": "2026-12-14"
       }
      }
+    ],
+    "Charles County": [
+     {
+      "id": "chas-hk4e",
+      "name": "House Keys 4 Employees (Charles County Government)",
+      "agency": "Charles County Commissioners / Maryland Mortgage Program",
+      "url": "https://charlescountymd.gov/home/showpublisheddocument/3325/638440365929570000",
+      "type": "deferred",
+      "amountText": "$5,000 county loan plus state House Keys 4 Employees match",
+      "amount": {
+       "max": 5000,
+       "pct": null,
+       "of": "price"
+      },
+      "rate": 0,
+      "minCredit": 640,
+      "loanTypes": [
+       "fha",
+       "va",
+       "conv",
+       "usda"
+      ],
+      "status": "active",
+      "verified": "2026-12-15",
+      "group": "employer",
+      "notes": "Charles County Government employees (including Charles County Public Schools staff, through the county) with 1+ year of service get a 0% deferred $5,000 county loan, and the State matches it through House Keys 4 Employees. Must use a Maryland Mortgage Program loan from a CDA-approved lender. Amount shown is the county's share only.",
+      "govEmp": {
+       "only": true,
+       "levels": [
+        "local"
+       ],
+       "who": "Charles County Government and Charles County Public Schools employees (1+ year)"
+      },
+      "details": {
+       "firstMortgage": true,
+       "firstMortgageText": "Maryland Mortgage Program first mortgage",
+       "lenderRequired": true,
+       "lenderText": "CDA (MMP) approved lender",
+       "otherReqs": [
+        "Charles County Government or CCPS employee, 1+ year",
+        "Maryland Mortgage Program loan required",
+        "County share is a 0% deferred loan; state adds a match"
+       ],
+       "sourceUrl": "https://www.ccboe.com/staff/myccps/benefits/house-keys-for-employees-hk4e",
+       "checked": "2026-12-15"
+      }
+     }
     ]
    },
    "areaCounties": {
@@ -9747,6 +9953,9 @@
     ],
     "Anne Arundel County": [
      "24003"
+    ],
+    "Charles County": [
+     "24017"
     ]
    }
   },
@@ -19718,7 +19927,7 @@
       },
       "forgiveYears": 5,
       "firstTimeOnly": null,
-      "minCredit": null,
+      "minCredit": 620,
       "loanTypes": [
        "fha",
        "va",
@@ -19727,21 +19936,26 @@
       ],
       "loanTypesUnconfirmed": true,
       "status": "active",
-      "verified": "2026-12-14",
+      "verified": "2026-12-15",
       "incomeNote": "30–70% AMI ($49,850–$116,300)",
-      "notes": "For employees (20+ hrs/week) of Loudoun County Government, Courts/Constitutional Officers or Loudoun County Public Schools buying in Loudoun. Secured loan forgiven over 5 years. Limited funds, first-come first-served. Allowed first-mortgage types and first-time rule not shown on the county summary page.",
+      "notes": "For employees (20+ hrs/week, 12+ months) of Loudoun County Government, Courts/Constitutional Officers or Loudoun County Public Schools buying in Loudoun. $25,000 0% loan secured by a 5-year second lien, forgiven 20% a year while you stay employed and live there. Household income $45,650–$106,500; 620 middle credit score. Limited funds, first-come first-served. Applications move to Neighborly (from Nov 10, 2026).",
       "details": {
-       "incomeMax": 116300,
-       "incomeText": "$49,850–$116,300 household income, any household size",
+       "incomeMax": 106500,
+       "incomeText": "Household income $45,650–$106,500",
        "incomeAmiBySize": false,
        "priceText": "No price cap stated",
        "otherReqs": [
-        "Loudoun County government, courts or public schools employee",
+        "Loudoun County government, courts/constitutional officers or public schools (LCPS) employee, 20+ hrs/week, 12+ months (not probationary)",
         "Home in Loudoun County",
-        "Limited funds, first-come first-served"
+        "First-time buyer, or sell any property outside Loudoun before settlement",
+        "Middle credit score 620+",
+        "Forgiven 20% a year over 5 years; unforgiven balance due if you leave county/LCPS employment or sell",
+        "Limited funds, first-come first-served; can’t combine with DPCC"
        ],
        "sourceUrl": "https://www.loudoun.gov/1800/Homeownership-Loan-Programs",
-       "checked": "2026-12-14"
+       "checked": "2026-12-15",
+       "contribAmt": 1000,
+       "contribText": "At least $1,000 of your own money"
       },
       "govEmp": {
        "only": true,
@@ -19797,6 +20011,55 @@
        "checked": "2026-12-14"
       }
      }
+    ],
+    "Alexandria": [
+     {
+      "id": "alx-ehip",
+      "name": "Employee Homeownership Incentive Program (EHIP)",
+      "agency": "City of Alexandria Office of Housing",
+      "url": "https://www.alexandriava.gov/sites/default/files/2026-05/EHIP%20Brochure%202026.pdf",
+      "type": "deferred",
+      "amountText": "$15,000 (≤80% AMI), $11,500 (80–120% AMI) or $7,500 (over 120% AMI); prorated for part-time",
+      "amount": {
+       "max": 15000,
+       "pct": null,
+       "of": "price"
+      },
+      "rate": 0,
+      "minCredit": null,
+      "loanTypes": [
+       "fha",
+       "va",
+       "conv",
+       "usda"
+      ],
+      "loanTypesUnconfirmed": true,
+      "status": "active",
+      "verified": "2026-12-15",
+      "group": "employer",
+      "notes": "Interest-free deferred loan for employees (20+ hrs/week) of the City of Alexandria, Alexandria City Public Schools, the Sheriff, Commonwealth's Attorney, Clerk of Court, local courts, Court Services, Registrar, Library and Health Department, buying a home in the city. Repayment is triggered if you stop living there; forgiveness not stated, so shown as deferred. Amount shown is the top tier; it drops with income. Can combine with the city's FHAP.",
+      "govEmp": {
+       "only": true,
+       "levels": [
+        "local",
+        "state"
+       ],
+       "who": "City of Alexandria, ACPS and Alexandria court/constitutional-office employees"
+      },
+      "details": {
+       "incomeText": "No cap; amount by income — $15,000 up to 80% AMI, $11,500 at 80–120%, $7,500 above",
+       "priceMax": 750000,
+       "priceText": "Up to $750,000",
+       "otherReqs": [
+        "Eligible Alexandria public employer, 20+ hrs/week (part-time prorated)",
+        "Home in the City of Alexandria; any property type",
+        "Ratified purchase contract to apply",
+        "Primary residence"
+       ],
+       "sourceUrl": "https://www.alexandriava.gov/sites/default/files/2026-05/EHIP%20Brochure%202026.pdf",
+       "checked": "2026-12-15"
+      }
+     }
     ]
    },
    "areaCounties": {
@@ -19822,6 +20085,9 @@
      "51153",
      "51683",
      "51685"
+    ],
+    "Alexandria": [
+     "51510"
     ]
    }
   },
