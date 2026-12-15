@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-14T22:00:00-05:00",
+ "updatedAt": "2026-12-14T22:30:00-05:00",
  "deepState": null,
  "note": "Programs marked “Checked with agency” (388 of 405) were confirmed on the agency’s or lender’s own site on that date; the rest come from current state guides and are re-checked against each agency on a rolling weekly basis. Lender grants apply only in the lender’s eligible areas. Always confirm amounts and eligibility with the program. Local lists cover each state’s largest cities and counties and can miss smaller programs; a few city websites (for example Portland, Maine) block automated checks, so also ask your city or county housing office.",
  "national": [
@@ -1352,8 +1352,7 @@
       "notes": "Forgiven in equal monthly installments over 60 months. Home must be in Little Rock city limits and owner-occupied for 5 years; no ownership in past 3 years; city-approved counseling; first mortgage from a lender with an Arkansas office, which requests the assistance; repairs completed before approval. City documents do not restrict first-mortgage type (only assumptions and city mortgage subsidy are barred); no cash back, funds cannot buy down the rate.",
       "verified": "2026-12-04",
       "details": {
-       "incomeMax": 97900,
-       "incomeText": "80% AMI; up to $97,900 (8 people). City flyer limits effective April 1, 2025 (newest posted)",
+       "incomeText": "80% AMI; up to $97,900 (8 people). City flyer limits effective April 1, 2025 (newest posted) — older table, so checked against current HUD limits for the county",
        "priceText": "Not published",
        "education": true,
        "educationText": "Homebuyer counseling course acceptable to the City",
@@ -1370,7 +1369,9 @@
        ],
        "sourceUrl": "https://littlerock.gov/wp-content/uploads/dpa-flyer-updated-income-limits-2025.pdf",
        "checked": "2026-12-04",
-       "priceLimitUnknown": true
+       "priceLimitUnknown": true,
+       "incomeAmiPct": 80,
+       "incomeAmiBySize": true
       },
       "loanTypesUnconfirmed": true,
       "loanTypesChecked": "2026-12-04"
@@ -7091,8 +7092,7 @@
       "incomeNote": "<80% AMI (Topeka)",
       "notes": "City of Topeka program run with Housing and Credit Counseling Inc. (HCCI); first mortgage from Capitol Federal; homes up to $75,000 in Topeka city limits. Loan structure not stated by the city, so listed as deferred.",
       "details": {
-       "incomeMax": 92240,
-       "incomeText": "Below 80% AMI; city's 2024 table: $48,960 (1 person) to $69,840 (4) to $92,240 (8)",
+       "incomeText": "Below 80% AMI; city's 2024 table: $48,960 (1 person) to $69,840 (4) to $92,240 (8) — older table, so checked against current HUD limits for the county",
        "priceMax": 75000,
        "priceText": "Sales price up to $75,000",
        "education": true,
@@ -7111,7 +7111,9 @@
         "HUD-funded; city Housing Services Division"
        ],
        "sourceUrl": "https://cot-wp-uploads.s3.amazonaws.com/wp-content/uploads/HousingSvcs/TOTO+Program.pdf",
-       "checked": "2026-12-11"
+       "checked": "2026-12-11",
+       "incomeAmiPct": 80,
+       "incomeAmiBySize": true
       },
       "verified": "2026-12-11",
       "loanTypesChecked": "2026-12-13"
@@ -8145,7 +8147,7 @@
       "verified": "2026-12-13",
       "notes": "0% forgivable loan per the city application (updated 2026-03-17): nothing forgiven in years 1-5, then 20% per year in years 6-10; prorated repayment on sale, refinance or transfer. Minimum 1% buyer funds, max 103% LTV, homebuyer education; 1-4 units. City web page (2022) still says $10,000-$20,000.",
       "details": {
-       "incomeText": "80% AMI: $67,340 (1 person) to $126,984 (8 people), effective June 1, 2025 (latest table in city application)",
+       "incomeText": "80% AMI: $67,340 (1 person) to $126,984 (8 people), effective June 1, 2025 (latest table in city application) — older table, so checked against current HUD limits for the county",
        "priceText": "No price limit published",
        "education": true,
        "educationText": "Homebuyer course from a HUD-certified counselor",
@@ -8160,7 +8162,8 @@
        ],
        "sourceUrl": "https://www.springfield-ma.gov/housing/fileadmin/housing/Down_Payment_Assistance/Down_Payment_Assistance_Application_Updated_03.17.26.pdf",
        "checked": "2026-12-13",
-       "incomeMax": 126984
+       "incomeAmiPct": 80,
+       "incomeAmiBySize": true
       },
       "loanTypesUnconfirmed": true,
       "loanTypesChecked": "2026-12-13"
@@ -12804,8 +12807,7 @@
       "notes": "0% deferred payment loan; funds go to closing costs first, then down payment. 5-10 year affordability period with full repayment on sale/refinance; the county describes partial (1/5 per year) forgiveness afterward but the wording is ambiguous, so treated conservatively as deferred. No home ownership in past 3 years. Requires 3% buyer investment and 8 hours of HUD-approved homebuyer education. Pre-apply online or call (856) 384-6930.",
       "verified": "2026-11-28",
       "details": {
-       "incomeMax": 126100,
-       "incomeText": "≤80% AMI: $66,850 (1) to $126,100 (8), FY2025 table posted by county",
+       "incomeText": "≤80% AMI: $66,850 (1) to $126,100 (8), FY2025 table posted by county — older table, so checked against current HUD limits for the county",
        "priceText": "HUD 95%-of-median limit; was $290,000 single-family in spring 2024 manual",
        "education": true,
        "educationText": "At least 8 hours of HUD-approved homebuyer education",
@@ -12825,7 +12827,9 @@
        ],
        "sourceUrl": "https://www.gloucestercountynj.gov/DocumentCenter/View/13589",
        "checked": "2026-11-30",
-       "priceLimitUnknown": true
+       "priceLimitUnknown": true,
+       "incomeAmiPct": 80,
+       "incomeAmiBySize": true
       }
      }
     ],
@@ -18232,15 +18236,16 @@
        "lenderText": "Pre-qualify with your own lender; City works with lender on HIP package",
        "sourceUrl": "https://www.sa.gov/Directory/Departments/NHSD/Housing-Support/Homeowner-Support/HIP",
        "checked": "2026-12-12",
-       "incomeMax": 159350,
-       "incomeText": "≤120% AMI: up to $159,350 (8 people); City page still shows 2025 limits",
+       "incomeText": "≤120% AMI: up to $159,350 (8 people); City page still shows 2025 limits — older table, so checked against current HUD limits for the county",
        "priceMax": 332800,
        "priceText": "$301,700 existing / $332,800 new construction",
        "otherReqs": [
         "Home inside San Antonio city limits",
         "25% of loan is never forgiven (repaid on sale/refi)",
         "Must pass HIP property review and inspection"
-       ]
+       ],
+       "incomeAmiPct": 120,
+       "incomeAmiBySize": true
       }
      }
     ],
