@@ -462,8 +462,8 @@
       const nFit = [...local, ...st.programs].filter(p => progFit(p).fits).length;
       const where = area ? `${area}, ${st.name}` : st.name;
       const hasLocalOpts = Object.keys(st.local||{}).length && !area;
-      const noFitBtn = noFit.length ? `<button type="button" class="btn sm" id="dpaNoFit" style="margin:0 8px 10px 0">${dpaShowNoFit ? `Hide programs you don't qualify for` : `Show ${noFit.length} program${noFit.length>1?'s':''} you don't qualify for`}</button>` : '';
-      const toggle = otherTypes.length ? `<button type="button" class="btn sm" id="dpaOtherTypes" style="margin:0 0 10px">${dpaShowOtherTypes ? `Hide programs for other loan types` : `Show ${otherTypes.length} program${otherTypes.length>1?'s':''} for other loan types`}</button>` : '';
+      const noFitBtn = noFit.length ? `<button type="button" class="btn sm more${dpaShowNoFit?' open':''}" id="dpaNoFit" aria-expanded="${dpaShowNoFit}" style="margin:0 8px 10px 0">${dpaShowNoFit ? `Hide programs you don't qualify for` : `Show ${noFit.length} program${noFit.length>1?'s':''} you don't qualify for`}</button>` : '';
+      const toggle = otherTypes.length ? `<button type="button" class="btn sm more${dpaShowOtherTypes?' open':''}" id="dpaOtherTypes" aria-expanded="${dpaShowOtherTypes}" style="margin:0 0 10px">${dpaShowOtherTypes ? `Hide programs for other loan types` : `Show ${otherTypes.length} program${otherTypes.length>1?'s':''} for other loan types`}</button>` : '';
       // The program list re-renders on every recalculation. A newly chosen program jumps to the top with the list scrolled
       // to it; after that its card holds its spot as the numbers change. With none chosen, the list keeps its scroll position.
       const pl = $('dpaAvail').querySelector('.proglist'), keepScroll = pl ? pl.scrollTop : 0;

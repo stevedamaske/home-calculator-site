@@ -150,6 +150,12 @@
   .btn{border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:13px;padding:8px 12px;border-radius:8px;cursor:pointer}
   .btn:hover{border-color:var(--accent)}
   .btn.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+  /* "Show N programs…" under the assistance list: tinted so it reads as more to see, not a footnote */
+  .btn.more{background:var(--accent-soft);color:var(--accent);border-color:var(--accent);font-weight:600}
+  .btn.more::after{content:"\25BE";margin-left:6px}
+  .btn.more.open{background:var(--bg);color:var(--ink);border-color:var(--line);font-weight:400}
+  .btn.more.open::after{content:"\25B4"}
+  .btn.more:hover{border-color:var(--accent)}
   footer{max-width:1180px;margin:0 auto;padding:0 20px 12px;color:var(--muted);font-size:11px;line-height:1.4}
   footer p{margin:0 0 4px}
   /* one line until opened: the disclaimers stay out of the way and barely move the results column at the bottom of the page */
