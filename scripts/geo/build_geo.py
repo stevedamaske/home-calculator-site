@@ -7,7 +7,9 @@ Sources (all public, no keys):
   * HUD FHA forward mortgage limits by county      -> FHA limits, 1-4 units
   * Census ACS 5-year summary file, tables B25103 (median real estate taxes paid) and
     B25077 (median home value)                     -> county property-tax estimate (taxes / value)
-  * Census ACS 5-year table B19113 (median family income), counties and states
+  * HUD Section 8 income limits (FY of the run year, else the year before): each county's HUD area, its
+    median family income and the 80% ("low income") limits for 1-8 people -> exact AMI checks on the page
+  * Census ACS 5-year table B19113 (median family income), counties and states (fallback estimate)
                                                    -> rough area-median-income figure the page uses to flag
                                                       assistance programs whose income limit is a % of AMI
 
@@ -200,6 +202,52 @@ else:
     mfi_s, mfi_year = prev.get('mfiState') or {}, prev.get('mfiYear')
     print(f'  B19113 not available; kept {len(mfi_c):,} previous county values')
 
+# ---------- 4c. HUD income limits (what most "% of AMI" programs actually use) ----------
+def hud_il(fy):
+    yy = str(fy)[2:]
+    data = try_get(f'https://www.huduser.gov/portal/datasets/il/il{yy}/Section8-FY{yy}.xlsx', True)
+    if not data: return None
+    ws = openpyxl.load_workbook(io.BytesIO(data), read_only=True).active
+    rows = ws.iter_rows(values_only=True)
+    hdr = [str(x or '').strip() for x in next(rows)]
+    ix = {h: i for i, h in enumerate(hdr)}
+    med = f'median{fy}'
+    need = ['state', 'county', 'hud_area_code', med] + [f'l80_{n}' for n in range(1, 9)]
+    if any(k not in ix for k in need): print(f'  HUD FY{fy} file has unexpected columns: {hdr[:12]}'); return None
+    areas, county = {}, {}
+    for r in rows:
+        if not r or r[ix['state']] in (None, ''): continue
+        try:
+            fips = str(r[ix['state']]).zfill(2) + str(r[ix['county']]).zfill(3)
+            v = [int(r[ix[med]])] + [int(r[ix[f'l80_{n}']]) for n in range(1, 9)]
+        except (TypeError, ValueError): continue
+        code = str(r[ix['hud_area_code']]).strip()
+        areas[code] = v
+        # New England lists towns, which can sit in different HUD areas: keep the county's highest area so a
+        # buyer is never ruled out by a neighbouring town's lower limits
+        if fips not in county or v[0] > areas[county[fips]][0]: county[fips] = code
+    print(f'  HUD FY{fy}: {len(areas):,} HUD areas, {len(county):,} counties')
+    return areas, county
+
+print('HUD income limits')
+hud_year = hud = None
+for fy in (YEAR, YEAR - 1):
+    hud = hud_il(fy)
+    if hud: hud_year = fy; break
+if hud:
+    area_codes = sorted(set(hud[1].values()))
+    hud_areas = [hud[0][c] for c in area_codes]
+    hud_ix = {c: i for i, c in enumerate(area_codes)}
+    hud_cty = {f: hud_ix[c] for f, c in hud[1].items()}
+    # CT: HUD may still key Connecticut by the old 8 counties; give each planning region its old counties' best area
+    for old, regions in CT_REGIONS.items():
+        if old in hud_cty:
+            for rg in regions:
+                if rg not in hud_cty or hud_areas[hud_cty[old]][0] > hud_areas[hud_cty[rg]][0]: hud_cty[rg] = hud_cty[old]
+else:
+    hud_year, hud_areas, hud_cty = prev.get('hudYear'), prev.get('hudAreas') or [], {c: v['h'] for c, v in prev.get('counties', {}).items() if 'h' in v}
+    print(f'  HUD income limits not available; kept {len(hud_cty):,} previous county links')
+
 # ---------- 5. Assemble ----------
 base = [min(v['lim'][i] for v in conf.values()) for i in range(4)]
 floor = [min(v[i] for v in fha.values()) for i in range(4)] if fha else None
@@ -213,6 +261,7 @@ for c in set(conf) | set(county_names):
     e = {'n': name, 's': st}
     if c in tax: e['t'] = tax[c]
     if c in mfi_c: e['m'] = mfi_c[c]
+    if c in hud_cty: e['h'] = hud_cty[c]
     if c in conf and conf[c]['lim'] != base: e['c'] = conf[c]['lim']
     if fha and c in fha and fha[c] != floor: e['f'] = fha[c]
     counties[c] = e
@@ -228,12 +277,15 @@ geo = {
         'conf': f'FHFA {conf_year} conforming loan limits by county',
         'fha': f'HUD {fha_year} FHA forward mortgage limits by county' if fha_year else None,
         'tax': f'U.S. Census Bureau, American Community Survey {acs_year - 4}-{acs_year} 5-year estimates (B25103 median real estate taxes / B25077 median home value)',
+        'hud': f'HUD FY {hud_year} Section 8 income limits (median family income and 80% limits by household size)' if hud_year else None,
         'mfi': f'U.S. Census Bureau, American Community Survey {mfi_year - 4}-{mfi_year} 5-year estimates (B19113 median family income, county or its metro area, whichever is higher)' if mfi_year else None,
     },
     'confYear': conf_year, 'confBase': base,
     'fhaYear': fha_year, 'fhaFloor': floor,
     'taxYear': acs_year,
     'mfiYear': mfi_year if mfi_c else None, 'mfiState': dict(sorted(mfi_s.items())),
+    # HUD income limits: county 'h' indexes hudAreas; each is [median family income, 80% limit for 1..8 people]
+    'hudYear': hud_year, 'hudAreas': hud_areas,
     'counties': dict(sorted(counties.items())),
     'zips': dict(sorted(zips.items())),
 }

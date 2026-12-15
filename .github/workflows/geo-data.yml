@@ -1,7 +1,7 @@
 name: ZIP and county data
-# Builds public/geo.json (ZIP -> county, county loan limits, county property-tax estimate)
-# from Census, FHFA and HUD files. Runs early January (new loan limits) and mid-December
-# (new Census survey data), or by hand from the Actions tab.
+# Builds public/geo.json (ZIP -> county, county loan limits, county property-tax estimate, HUD income limits)
+# from Census, FHFA and HUD files. Runs early January (new loan limits), early May and June (HUD's new
+# income limits, usually out by May 1), mid-December (new Census survey data), or by hand from the Actions tab.
 on:
   workflow_dispatch:
     inputs:
@@ -11,6 +11,8 @@ on:
         default: false
   schedule:
     - cron: "17 14 3 1 *"
+    - cron: "17 14 5 5 *"
+    - cron: "17 14 5 6 *"
     - cron: "17 14 18 12 *"
 permissions:
   contents: write
