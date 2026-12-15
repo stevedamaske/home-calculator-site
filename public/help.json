@@ -344,6 +344,22 @@
         "label": "HUD: find a free housing counselor",
         "url": "https://www.hud.gov/helping-americans/buying-a-home"
       }
+    },
+    "dpaBest": {
+      "title": "Best fit",
+      "text": "Programs whose rules you meet, based on what you entered: income, home price and debt-to-income within the limits we can check, your credit score at or above the minimum, the first-time-buyer rule, and the loan type picked at the top. They're sorted by how much they're worth on this home, so the best value comes first. Orange tags mark rules a program hasn't published, so ask. Meeting the rules here isn't approval: the program and a participating lender make the final call.",
+      "link": {
+        "label": "HUD: find a free housing counselor",
+        "url": "https://www.hud.gov/helping-americans/buying-a-home"
+      }
+    },
+    "dpaGood": {
+      "title": "Possible good fit",
+      "text": "Programs whose rules you meet except one: they don't take the loan type picked at the top (FHA, conventional or VA). If another loan type could work for you, switch it at the top to see these in Best fit, along with that loan's payment and costs. A lender can tell you which loan types you qualify for.",
+      "link": {
+        "label": "CFPB: compare loan types",
+        "url": "https://www.consumerfinance.gov/owning-a-home/loan-options/"
+      }
     }
   }
 }
