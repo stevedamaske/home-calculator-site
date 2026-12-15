@@ -221,6 +221,38 @@
    "title": "Assistance amount",
    "text": "{{dpaCalc}}"
   },
+  "payGrant": {
+   "title": "Grant",
+   "text": "Money toward your down payment or closing costs that you never pay back, as long as you follow the program's rules (for example, living in the home as your main residence). Some programs or lenders report a grant as income, so ask whether it's taxable.",
+   "link": {
+    "label": "HUD: buying a home & free housing counselors",
+    "url": "https://www.hud.gov/helping-americans/buying-a-home"
+   }
+  },
+  "payForgivable": {
+   "title": "Forgivable loan",
+   "text": "It's recorded as a second loan on the home, but it's forgiven over time if you keep living there and stay current on your mortgage. If you sell, refinance or move out before the forgiveness period ends, you may have to repay some or all of it, so it fits best if you plan to stay.",
+   "link": {
+    "label": "HUD: buying a home & free housing counselors",
+    "url": "https://www.hud.gov/helping-americans/buying-a-home"
+   }
+  },
+  "payDeferred": {
+   "title": "Deferred loan",
+   "text": "A second loan with no monthly payment. You repay it in one lump sum when you sell, refinance or pay off your first mortgage, usually out of the sale money. Most charge no interest, so you owe back what you borrowed; if a program charges interest, the amount you owe grows every year. A few instead take a share of your home's increase in value — check the program's notes.",
+   "link": {
+    "label": "HUD: buying a home & free housing counselors",
+    "url": "https://www.hud.gov/helping-americans/buying-a-home"
+   }
+  },
+  "payRepay": {
+   "title": "Repayable loan",
+   "text": "A second loan with its own monthly payment on top of your mortgage until it's paid off. Lenders count that payment in your debt-to-income ratio, which can lower how much house you qualify for. Red means its rate is at or above your mortgage rate, so it costs more than your mortgage itself; orange means a low or 0% rate. A HUD-approved housing counselor can compare your options for free.",
+   "link": {
+    "label": "HUD: buying a home & free housing counselors",
+    "url": "https://www.hud.gov/helping-americans/buying-a-home"
+   }
+  },
   "firstTime": {
    "title": "First-time buyer",
    "text": "Most programs count you as a first-time buyer if you haven't owned the home you live in at any point in the last 3 years — including a home you bought earlier and still own. You can usually still qualify if you're a single parent or displaced homemaker who only owned a home with a former spouse, or if your only home was a mobile home not on a permanent foundation. Some programs use a different window (12 or 24 months, or never owned) and many waive the rule for veterans or homes in targeted areas — see each program's notes and requirements. Leave this unchecked to see only programs open to repeat buyers.",
