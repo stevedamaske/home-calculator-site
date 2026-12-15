@@ -60,7 +60,7 @@
   .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
   .row > *, .row3 > *{min-width:0}
-  .row3.rowinc{grid-template-columns:1.45fr 1.05fr 1.2fr}
+  .row3.rowinc{grid-template-columns:1.8fr .8fr 1.4fr}
   @media (max-width:520px){.row,.row3{grid-template-columns:1fr}}
   label{display:block;margin-bottom:12px}
   label > span{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
@@ -319,7 +319,7 @@
       <h2>Your income <em style="font-style:normal;text-transform:none;letter-spacing:0;opacity:.7">(optional — for DTI and assistance limits)</em></h2>
       <div class="row3 rowinc">
         <label><span id="incomeLbl">Gross annual income</span><div class="field"><i>$</i><input id="income" data-money placeholder="before taxes"><span class="perseg" id="incomePer" role="group" aria-label="Income period"><button type="button" data-v="yr" class="on" aria-label="per year">/yr</button><button type="button" data-v="mo" aria-label="per month">/mo</button></span></div></label>
-        <label><span>Household size</span><div class="field"><select id="hhSize"><option value="">Not entered</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8 or more</option></select></div></label>
+        <label><span>Household</span><div class="field"><select id="hhSize"><option value="1" selected>1 person</option><option value="2">2 people</option><option value="3">3 people</option><option value="4">4 people</option><option value="5">5 people</option><option value="6">6 people</option><option value="7">7 people</option><option value="8">8 or more</option></select></div></label>
         <label><span>Other monthly debts</span><div class="field"><i>$</i><input id="debts" data-money placeholder="car, cards, student loans"></div></label>
       </div>
     </div>
@@ -524,6 +524,6 @@
 <div class="pop hide" id="helpPop" role="dialog" aria-modal="false" aria-labelledby="helpTitle"><button class="px" type="button" aria-label="Close">×</button><b id="helpTitle"></b><div id="helpText"></div><a id="helpLink" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"></a></div>
 <div class="toast" id="toast" role="status" aria-live="polite">Copied</div>
 
-<script src="app.js?v=c7b574aa77"></script>
+<script src="app.js?v=39aa71ba0b"></script>
 </body>
 </html>

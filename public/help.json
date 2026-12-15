@@ -79,7 +79,7 @@
   },
   "hhSize": {
    "title": "Household size",
-   "text": "Everyone who will live in the home, children included. Most down payment assistance programs set their income limit by household size and count the income of every adult who will live there, not only the people on the loan. This is used only to check those limits; leave it blank and programs whose limits go by household size are checked against their largest-household limit.",
+   "text": "Everyone who will live in the home, children included. Most down payment assistance programs set their income limit by household size and count the income of every adult who will live there, not only the people on the loan. It starts at 1 person; change it if more people will live with you. It's used only to check those limits.",
    "link": {
     "label": "HUD: income limits",
     "url": "https://www.huduser.gov/portal/datasets/il.html"
