@@ -217,17 +217,33 @@
     const dti = R && S && S.income > 0 ? (R.monthly + S.debts) / S.income * 100 : null;
     return { income: yr, price, units, dti };
   }
-  // Area median income for the home's county (geo.json): HUD's income limits for its HUD area when available
-  // ([median, 80% limit for 1..8 people]), otherwise a Census median-family-income estimate. Needs a ZIP in the
-  // assistance state; null until then (and until geo.json has loaded — this starts the load).
-  function amiInfo(){
-    if (geoState === 'idle') loadGeo();
-    if (!GEO) return null;
-    const st = $('dpaState').value, c = zipSel && GEO.counties[zipSel];
-    if (!c || (st && c.s !== st)) return null;
+  // Area median income data for one county (geo.json): HUD's income limits for its HUD area when available
+  // ([median, 80% limit for 1..8 people]), otherwise a Census median-family-income estimate.
+  function countyAmi(f){
+    const c = GEO.counties[f]; if (!c) return null;
     const hud = c.h != null && GEO.hudAreas && GEO.hudAreas[c.h];
     if (hud) return { hud, med: hud[0], where: `${c.n}, ${c.s}`, src: `HUD FY ${GEO.hudYear} income limits` };
     return c.m > 0 ? { hud: null, med: c.m, where: `${c.n}, ${c.s}`, src: `Census estimate${GEO.mfiYear ? ` ${GEO.mfiYear - 4}–${GEO.mfiYear}` : ''}` } : null;
+  }
+  // Which program a local area belongs to (for programs that only cover some counties)
+  function progArea(p, st){
+    const S = DPA.states[st]; if (!S || !S.local) return null;
+    for (const [a, list] of Object.entries(S.local)) if (list.some(x => x.id === p.id)) return a;
+    return null;
+  }
+  // The counties a program's AMI limit could apply to for this buyer: the ZIP's county when it's in the
+  // assistance state; otherwise every county the program covers there (its local area, or the whole state), so
+  // the buyer is checked against the HIGHEST limit anywhere they could be buying. null until geo.json loads.
+  function amiInfo(p){
+    if (geoState === 'idle') loadGeo();
+    if (!GEO) return null;
+    const st = $('dpaState').value, c = zipSel && GEO.counties[zipSel];
+    if (c && (!st || c.s === st)){ const A = countyAmi(zipSel); return A ? { list: [A], county: true } : null; }
+    if (!st) return null;
+    const area = progArea(p, st), ac = area && DPA.states[st].areaCounties && DPA.states[st].areaCounties[area];
+    const fs = ac && ac.length ? ac : Object.keys(GEO.counties).filter(f => GEO.counties[f].s === st);
+    const list = fs.map(countyAmi).filter(Boolean);
+    return list.length ? { list, county: false, where: area ? `${area}, ${st}` : (DPA.states[st].name || st) } : null;
   }
   const hhSize = () => { const v = +$('hhSize').value; return v > 0 ? Math.min(v, 8) : null; };
   // HUD's household-size adjustments (4 people = 100%), used for limits other than HUD's published 80% table
@@ -251,8 +267,13 @@
   // 3% under it; with only the Census estimate it's ruled out only when more than 10% over (orange within 10%).
   function limitChecks(p){
     const d = p.details || {}, b = buyerNums();
-    const ami = d.incomeAmiPct > 0 && b.income != null ? amiInfo() : null;
-    const AL = ami ? amiLimit(d, ami) : null, amiLim = AL ? AL.lim : null;
+    let ami = d.incomeAmiPct > 0 && b.income != null ? amiInfo(p) : null, AL = null;
+    if (ami){
+      ami.list.forEach(A => { const x = amiLimit(d, A); if (!AL || x.lim > AL.lim){ AL = x; AL.A = A; } });
+      AL.anywhere = !ami.county;   // no ZIP: AL is the highest limit anywhere the program applies in the state
+      ami = Object.assign({}, AL.A, { county: ami.county, where: ami.county ? AL.A.where : ami.where });
+    }
+    const amiLim = AL ? AL.lim : null;
     const over = AL ? (AL.exact ? 0 : 0.10) : 0, near = AL ? (AL.exact ? 0.03 : 0.10) : 0;
     const overAmi = amiLim != null && b.income > amiLim * (1 + over);
     const nearAmi = amiLim != null && !overAmi && b.income > amiLim * (1 - near);
@@ -271,6 +292,7 @@
     if (!f.okFirst) out.push('first-time buyers only');
     if (!f.okCredit) out.push(`needs ${p.minCredit}+ credit`);
     if (L.overMax) out.push(`income ${fmt0(L.b.income)} is over the ${fmt0(d.incomeMax)} limit`);
+    else if (L.overAmi && L.AL.anywhere) out.push(`income ${fmt0(L.b.income)} is over the highest ${d.incomeAmiPct}%-of-area-median limit anywhere in ${L.ami.where} (${fmt0(L.amiLim)}${L.AL.by ? ` for ${L.AL.size} ${L.AL.size === 1 ? 'person' : 'people'}` : ''})`);
     else if (L.overAmi) out.push(`income ${fmt0(L.b.income)} is over ${d.incomeAmiPct}% of area median (${L.AL.exact ? '' : 'about '}${fmt0(L.amiLim)}${L.AL.by ? ` for ${L.AL.size}${L.AL.sizeKnown ? '' : '+'} ${L.AL.size === 1 ? 'person' : 'people'}` : ''} in ${L.ami.where})`);
     if (!L.okPrice) out.push(`price is over the ${fmt0(d.priceMax)} limit`);
     if (!L.okDti) out.push(`DTI ${L.b.dti.toFixed(1)}% is over the ${d.maxDti}% max`);
@@ -304,7 +326,8 @@
       const est = L.amiLim != null ? ` (${AL.exact ? '' : '≈'}${fmt0(L.amiLim)}${who})` : '';
       chips.push(b.income == null ? `<span class="chip">Income ≤ ${pct}% of area median</span>`
         : L.ami == null ? `<span class="chip w">Income limit ${pct}% of area median — ${geoState === 'failed' ? 'ask the program' : geoState === 'ready' ? 'enter your ZIP to check' : 'checking…'}</span>`
-        : L.overAmi ? `<span class="chip b">Income over ${pct}% of area median${est}</span>`
+        : L.overAmi ? `<span class="chip b">Income over ${pct}% of area median${est}${AL.anywhere ? ` — the highest anywhere in ${escR(L.ami.where)}` : ''}</span>`
+        : AL.anywhere ? `<span class="chip w">Income limit ${pct}% of area median — up to ${fmt0(L.amiLim)} in ${escR(L.ami.where)}; enter your ZIP for your county's limit</span>`
         : AL.by && !AL.sizeKnown ? `<span class="chip w">Income limit ${pct}% of area median depends on household size — enter it to check</span>`
         : L.nearAmi ? `<span class="chip w">Income close to ${pct}% of area median${est} — confirm</span>`
         : `<span class="chip g">Income ≤ ${pct}% of area median${est}</span>`);
@@ -323,7 +346,7 @@
     const rows = [];
     const row = (k, v) => { if (v) rows.push(`<dt>${k}</dt><dd>${v}</dd>`); };
     row('Income', escR(d.incomeText || (d.incomeMax > 0 ? 'Up to ' + fmt0(d.incomeMax) : '')) + (L.amiLim != null
-      ? `<div class="hint">${L.AL.exact
+      ? `<div class="hint">${L.AL.anywhere ? `Without a ZIP code this is checked against the highest limit anywhere in ${escR(L.ami.where)}: ${fmt0(L.amiLim)} (${escR(L.ami.where === L.AL.A.where ? '' : L.AL.A.where)}${L.AL.by ? `, ${L.AL.size} ${L.AL.size === 1 ? 'person' : 'people'}` : ''}). Enter a ZIP for your county's own limit.` : L.AL.exact
           ? `${escR(L.ami.src)} for ${escR(L.ami.where)}: area median ${fmt0(L.ami.med)}; HUD's 80% limit for ${L.AL.size} ${L.AL.size === 1 ? 'person' : 'people'} is ${fmt0(L.ami.hud[L.AL.size])}. This program's ${d.incomeAmiPct}% limit${L.AL.by ? ` for ${L.AL.size}${L.AL.sizeKnown ? '' : '+'} ${L.AL.size === 1 ? 'person' : 'people'}` : ''} works out to ${fmt0(L.amiLim)}.${L.AL.by && !L.AL.sizeKnown ? ' Enter your household size for your own limit.' : ''} Programs count the income of everyone in the household; the program has the final number.`
           : `Estimate (${escR(L.ami.src)}): area median family income for ${escR(L.ami.where)} is about ${fmt0(L.ami.med)}, so ${d.incomeAmiPct}% is about ${fmt0(L.amiLim)}. HUD's figures weren't available for this county — the program has the final number.`}</div>` : ''));
     row('Price', escR(d.priceText || (d.priceMax > 0 ? 'Up to ' + fmt0(d.priceMax) : '')));
