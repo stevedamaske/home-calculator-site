@@ -87,7 +87,8 @@
    "firstTimeOnly": false,
    "verified": "2026-12-14",
    "rate": null,
-   "termYears": 10
+   "termYears": 10,
+   "rateAboveFirst": 1
   },
   {
    "id": "nhf",

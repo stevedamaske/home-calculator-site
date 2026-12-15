@@ -176,6 +176,23 @@
 
   // ---------- down payment assistance programs ----------
   const TYPE_LBL = { grant:'Grant', forgivable:'Forgivable', deferred:'Deferred 0%', repay:'Repayable' };
+  // A down payment LOAN rather than need-based help: repaid monthly and open to any income. Listed in its own
+  // group under the real assistance, and never picked as "Best fit".
+  const isLoanOnly = p => { const d = p.details || {}; return p.type === 'repay' && !(d.incomeMax > 0 || d.incomeAmiPct > 0 || d.incomeLimitUnknown); };
+  // One plain-English line on whether (and how) the money is paid back.
+  function payBackText(p){
+    if (p.type === 'grant') return 'A grant: you never pay it back.';
+    if (p.type === 'forgivable') return p.forgiveYears ? `You don’t pay it back if you keep living in the home for ${p.forgiveYears} year${p.forgiveYears > 1 ? 's' : ''} (sell or refinance sooner and you may owe some or all of it).` : 'You don’t pay it back if you stay in the home long enough (ask the program how long).';
+    if (p.type === 'deferred') return 'No monthly payment, but it’s a loan: you pay it back when you sell, refinance or pay off your mortgage.';
+    const amt = progAmount(p), n = +p.termYears;
+    const first = num($(RATE_ID[loanType] || 'rateConv'));
+    const r = typeof p.rate === 'number' ? p.rate : (p.rateAboveFirst != null && first > 0 ? first + p.rateAboveFirst : null);
+    if (amt > 0 && n > 0 && r != null){
+      const m = pmt(amt, r / 100, n * 12);
+      return `A second loan with its own monthly payment: about ${fmt0(m)}/mo for ${n} years${r > 0 ? ` at ${+r.toFixed(3)}%` : ' at 0%'}${p.rateAboveFirst != null && typeof p.rate !== 'number' ? ` (your ${first}% rate + ${p.rateAboveFirst}%)` : ''}, on top of your mortgage.`;
+    }
+    return 'A second loan you pay back every month, on top of your mortgage' + (n > 0 ? ` (${n}-year term)` : '') + '. Ask the program for the rate.';
+  }
   const LT_LBL = { fha:'FHA', va:'VA', conv:'Conventional', usda:'USDA' };
   const GROUP_LBL = { profession:'Teachers, first responders & military', employer:'Employer program', lender:'Lender grant · eligible areas only' };
   function allPrograms(){
@@ -396,6 +413,7 @@
       <div class="top"><div><div class="nm">${p.name}</div><div class="ag">${p.agency}</div></div>
         <div class="act"><a href="${p.url}" target="_blank" rel="noopener">Details</a>${usable ? `<button class="btn sm ${sel?'':'primary'}" data-use="${p.id}">${sel?'Using':'Use'}</button>` : ''}</div></div>
       <div class="amt">${p.amountText}${amt!=null && p.amount.pct!=null ? ` — <b>${fmt0(amt)}</b> on this home` : ''}</div>
+      <div class="payback ${p.type}">${payBackText(p)}</div>
       <div class="chips">${chips.join('')}</div>
       ${reqHtml(p)}
       ${p.notes ? `<div class="nt">${p.notes}</div>` : ''}
@@ -421,9 +439,10 @@
       // the chosen program always stays in the main list (with its red flag) so it can't vanish from under the user
       const shown = typeOk.filter(p => isSel(p) || !forType(p) || progFit(p).fits);
       const noFit = typeOk.filter(p => !isSel(p) && forType(p) && !progFit(p).fits);
+      const help = shown.filter(p => !isLoanOnly(p)), loans = shown.filter(isLoanOnly);
       const lt = LT_LBL[loanType];
       const open = [...local, ...st.programs].filter(p => forType(p) && p.status!=='paused' && p.status!=='upcoming');
-      const fitting = [...local, ...st.programs, ...natOther].filter(p => progFit(p).fits);
+      const fitting = [...local, ...st.programs, ...natOther].filter(p => progFit(p).fits && !isLoanOnly(p));
       const best = fitting.map(p => ({ p, v: progFit(p).value })).sort((a,b) => b.v - a.v)[0];
       dpaBestId = best && best.v > 0 ? best.p.id : null;
       const nFit = [...local, ...st.programs].filter(p => progFit(p).fits).length;
@@ -432,8 +451,8 @@
       const noFitBtn = noFit.length ? `<button type="button" class="btn sm" id="dpaNoFit" style="margin:0 8px 10px 0">${dpaShowNoFit ? `Hide programs you don't qualify for` : `Show ${noFit.length} program${noFit.length>1?'s':''} you don't qualify for`}</button>` : '';
       const toggle = otherTypes.length ? `<button type="button" class="btn sm" id="dpaOtherTypes" style="margin:0 0 10px">${dpaShowOtherTypes ? `Hide programs for other loan types` : `Show ${otherTypes.length} program${otherTypes.length>1?'s':''} for other loan types`}</button>` : '';
       const pl = $('dpaAvail').querySelector('.proglist'), keepScroll = pl ? pl.scrollTop : 0;
-      $('dpaAvail').innerHTML = `<div class="avail">${open.length ? `<b>${open.length} program${open.length>1?'s':''}</b> for ${lt} loans in ${where}.` : `No open state or local programs for ${lt} loans listed for ${where}.`}${open.length && nFit < open.length ? ` ${nFit ? nFit : 'None'} fit${nFit===1?'s':''} your credit score${$('firstTime').checked?'':', repeat-buyer status'} and the program's income, price and DTI limits.` : ''}${hasLocalOpts ? ' Pick your city or county for local programs.' : ''}<div class="hint" style="margin-top:2px">Showing programs that take ${lt} loans; switch the loan type at the top to see that type's programs. Sorted by the most assistance on this home for your credit score, first-time status and (where entered) income, price and DTI. Programs that don't fit are greyed out at the bottom. Open "Requirements &amp; lenders" on a program for its full rules.</div></div>
-        <div class="proglist">${shown.length ? sortByFit(shown).map(p => progCard(p, scope.get(p.id))).join('') : `<div class="hint">None of the ${lt} programs here fit the numbers you entered — see why below.</div>`}${dpaShowNoFit && noFit.length ? `<div class="nofithead">Don't fit your numbers (${noFit.length})</div>` + sortByFit(noFit).map(p => progCard(p, scope.get(p.id))).join('') : ''}</div>
+      $('dpaAvail').innerHTML = `<div class="avail">${help.length ? `<b>${help.length} program${help.length>1?'s':''}</b> you may qualify for` : `<b>No assistance programs</b> fit your numbers`} in ${where} for ${lt} loans.${noFit.length ? ` ${noFit.length} more ${noFit.length>1?'don’t':'doesn’t'} fit what you entered — tap the button below to see why.` : ''}${hasLocalOpts ? ' Pick your city or county to add local programs.' : ''}<div class="hint" style="margin-top:2px">Best value for your numbers first. Green tags mean you meet that rule; orange means the program hasn't published the number, so ask; red means you don't meet it. Open "Requirements &amp; lenders" for the full rules. Changing the loan type at the top changes the list.</div></div>
+        <div class="proglist">${help.length ? sortByFit(help).map(p => progCard(p, scope.get(p.id))).join('') : `<div class="hint">No assistance programs here fit the numbers you entered${noFit.length ? ' — see why below' : ''}.</div>`}${loans.length ? `<div class="loanhead">Down payment loans — not based on income</div><div class="hint" style="margin:-2px 0 8px">These lend you the down payment as a second loan with its own monthly payment. Anyone can apply whatever their income, so they aren't help so much as extra borrowing. Check the programs above first.</div>` + sortByFit(loans).map(p => progCard(p, scope.get(p.id))).join('') : ''}${dpaShowNoFit && noFit.length ? `<div class="nofithead">Don't fit your numbers (${noFit.length})</div>` + sortByFit(noFit).map(p => progCard(p, scope.get(p.id))).join('') : ''}</div>
         ${noFitBtn}${toggle}`;
       if ($('dpaNoFit')) $('dpaNoFit').onclick = () => { dpaShowNoFit = !dpaShowNoFit; renderDpa(); };
       if ($('dpaOtherTypes')) $('dpaOtherTypes').onclick = () => { dpaShowOtherTypes = !dpaShowOtherTypes; renderDpa(); };
