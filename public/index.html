@@ -207,6 +207,10 @@
   .clearbtn:focus-visible{outline:2px solid var(--bad);outline-offset:2px}
   .using{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;background:var(--accent-soft);color:var(--accent);border-radius:8px;padding:7px 10px;margin-bottom:12px}
   .using a{cursor:pointer;text-decoration:underline}
+  .using.bad{background:var(--bad-soft);color:var(--bad)}
+  .using.bad .warni{background:var(--bad)}
+  .prog .nofit{font-size:12px;color:var(--bad);background:var(--bad-soft);border-radius:6px;padding:5px 8px;margin-bottom:6px}
+  .nofithead{font-size:12px;font-weight:600;color:var(--bad);text-transform:uppercase;letter-spacing:.04em;margin:12px 0 6px}
   .proglist{max-height:420px;overflow:auto;margin-bottom:10px}
   .wrap > div{min-width:0}
   #itemsWrap{overflow-x:auto}
@@ -518,6 +522,6 @@
 <div class="pop hide" id="helpPop" role="dialog" aria-modal="false" aria-labelledby="helpTitle"><button class="px" type="button" aria-label="Close">×</button><b id="helpTitle"></b><div id="helpText"></div><a id="helpLink" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"></a></div>
 <div class="toast" id="toast" role="status" aria-live="polite">Copied</div>
 
-<script src="app.js?v=09d6c42fb2"></script>
+<script src="app.js?v=6ea5c9760a"></script>
 </body>
 </html>

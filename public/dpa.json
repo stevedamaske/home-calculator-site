@@ -1,15 +1,15 @@
 {
- "updatedAt": "2026-12-13T02:07:20-05:00",
+ "updatedAt": "2026-12-14T19:45:00-05:00",
  "deepState": null,
  "note": "Programs marked “Checked with agency” (379 of 396) were confirmed on the agency’s or lender’s own site on that date; the rest come from current state guides and are re-checked against each agency on a rolling weekly basis. Lender grants apply only in the lender’s eligible areas. Always confirm amounts and eligibility with the program. Local lists cover each state’s largest cities and counties and can miss smaller programs; a few city websites (for example Portland, Maine) block automated checks, so also ask your city or county housing office.",
  "national": [
   {
    "id": "chenoa",
-   "name": "Chenoa Fund",
+   "name": "Chenoa Fund (forgivable)",
    "agency": "CBC Mortgage Agency",
    "url": "https://chenoafund.org",
    "type": "forgivable",
-   "amountText": "Up to 5% of price (lower of price or appraised value)",
+   "amountText": "3.5% or 5% of price (lower of price or appraised value)",
    "amount": {
     "max": null,
     "pct": 5,
@@ -21,11 +21,11 @@
     "fha",
     "usda"
    ],
-   "incomeNote": "No income limit",
+   "incomeNote": "≤115% AMI",
    "status": "active",
-   "notes": "Forgivable after 36 on-time payments; a repayable version exists for higher incomes.",
+   "notes": "Forgiven after 36 on-time payments on the FHA first mortgage; 0%, no monthly payment. Over 115% of area median income, only the repayable version is available.",
    "details": {
-    "incomeText": "No income limit (per Chenoa Fund state page)",
+    "incomeText": "Forgivable version: qualifying income at or below 115% of area median income (HUD) for the home’s county. No income limit on the repayable version.",
     "priceText": "No program price limit stated; FHA loan limits apply",
     "firstMortgage": true,
     "firstMortgageText": "Paired with an FHA first mortgage from a Chenoa-approved lender",
@@ -37,11 +37,56 @@
      "No first-time buyer requirement",
      "Assistance up to 5% of lower of price or appraised value"
     ],
-    "sourceUrl": "https://www.chenoafund.org/texas/",
-    "checked": "2026-11-30"
+    "sourceUrl": "https://chenoafund.org/program-guidelines-announcement-interest-rate-increase-02-24-25/",
+    "checked": "2026-12-14",
+    "incomeAmiPct": 115
    },
    "firstTimeOnly": false,
-   "verified": "2026-11-30"
+   "verified": "2026-12-14",
+   "rate": 0,
+   "termYears": 30
+  },
+  {
+   "id": "chenoa-repay",
+   "name": "Chenoa Fund (repayable)",
+   "agency": "CBC Mortgage Agency",
+   "url": "https://chenoafund.org",
+   "type": "repay",
+   "amountText": "3.5% or 5% of price (lower of price or appraised value)",
+   "amount": {
+    "max": null,
+    "pct": 5,
+    "of": "price"
+   },
+   "forgiveYears": null,
+   "minCredit": 600,
+   "loanTypes": [
+    "fha",
+    "usda"
+   ],
+   "incomeNote": "No income limit",
+   "status": "active",
+   "notes": "Repayable second mortgage: 10-year term at a rate 1% above your FHA first mortgage rate (loans locked since April 1, 2025), with a monthly payment.",
+   "details": {
+    "incomeText": "No income limit (repayable version)",
+    "priceText": "No program price limit stated; FHA loan limits apply",
+    "firstMortgage": true,
+    "firstMortgageText": "Paired with an FHA first mortgage from a Chenoa-approved lender",
+    "lenderRequired": true,
+    "lenderUrl": "https://www.chenoafund.org/contact-us/",
+    "lenderText": "Use a Chenoa Fund approved lender (find one via Chenoa's contact/find-a-lender page)",
+    "otherReqs": [
+     "Min 600 credit score (FHA)",
+     "No first-time buyer requirement",
+     "Assistance up to 5% of lower of price or appraised value"
+    ],
+    "sourceUrl": "https://chenoafund.org/program-guidelines-announcement-interest-rate-increase-02-24-25/",
+    "checked": "2026-12-14"
+   },
+   "firstTimeOnly": false,
+   "verified": "2026-12-14",
+   "rate": null,
+   "termYears": 10
   },
   {
    "id": "nhf",
@@ -398,7 +443,8 @@
      "Application on or before 1/29/2027"
     ],
     "sourceUrl": "https://www.td.com/us/en/personal-banking/mortgage/low-down-payment-affordable-home-loans",
-    "checked": "2026-12-13"
+    "checked": "2026-12-13",
+    "incomeAmiPct": 50
    }
   },
   {
@@ -624,7 +670,8 @@
       "sourceUrl": "https://www.ahfc.us/application/files/9717/8612/8650/SFY_2027_Annual_Plan_Amendment_1-1.pdf",
       "checked": "2026-12-04",
       "contribAmt": 1000,
-      "firstMortgageText": "Fixed-rate, fully amortizing first mortgage, generally from an AHFC-approved lender (no interest-only, ARM, balloon or owner financing)"
+      "firstMortgageText": "Fixed-rate, fully amortizing first mortgage, generally from an AHFC-approved lender (no interest-only, ARM, balloon or owner financing)",
+      "incomeAmiPct": 80
      },
      "loanTypesChecked": "2026-12-04"
     }
@@ -820,7 +867,8 @@
         "Repay over up to 5 years at 1%"
        ],
        "sourceUrl": "https://juneau.org/?p=311022",
-       "checked": "2026-12-11"
+       "checked": "2026-12-11",
+       "incomeAmiPct": 120
       }
      }
     ]
@@ -992,7 +1040,8 @@
       ],
       "sourceUrl": "https://www.ahfa.com/homebuyers/programs-available/affordable-income-subsidy-grant",
       "checked": "2026-11-30",
-      "lenderList": "al-ahfa"
+      "lenderList": "al-ahfa",
+      "incomeAmiPct": 80
      },
      "minCredit": 640
     }
@@ -1039,7 +1088,8 @@
         "5-year restrictive covenant"
        ],
        "sourceUrl": "https://www.birminghamal.gov/government/city-departments/community-development/homebuyer-down-payment-assistance-program",
-       "checked": "2026-12-11"
+       "checked": "2026-12-11",
+       "incomeAmiPct": 80
       },
       "loanTypesChecked": "2026-12-12"
      }
@@ -1336,7 +1386,8 @@
         "$1M total CDBG-DR allocation"
        ],
        "sourceUrl": "https://littlerock.gov/government/city-departments/housing-and-neighborhood/community-development-block-grant-disaster-recovery/homebuyer-assistance-program-hap/",
-       "checked": "2026-12-04"
+       "checked": "2026-12-04",
+       "incomeAmiPct": 150
       }
      }
     ]
@@ -1736,7 +1787,8 @@
        ],
        "sourceUrl": "https://pimaida.org/programs-and-impact/arizona-is-home/",
        "checked": "2026-11-30",
-       "lenderList": "az-pimaida"
+       "lenderList": "az-pimaida",
+       "incomeAmiPct": 120
       }
      }
     ]
@@ -2580,7 +2632,8 @@
         "Silent second repaid on sale, refinance or payoff"
        ],
        "sourceUrl": "https://www.auroragov.org/residents/community_development/down_payment_assistance",
-       "checked": "2026-12-12"
+       "checked": "2026-12-12",
+       "incomeAmiPct": 120
       }
      }
     ],
@@ -2816,7 +2869,8 @@
       ],
       "sourceUrl": "https://www.chfa.org/assets/1/6/Next_Move_with_Deferred_DPA_FAQ_7.13.261.pdf",
       "checked": "2026-12-04",
-      "lenderList": "ct-chfa"
+      "lenderList": "ct-chfa",
+      "incomeAmiPct": 120
      },
      "verified": "2026-12-04"
     }
@@ -2953,7 +3007,8 @@
         "Current on property taxes"
        ],
        "sourceUrl": "https://www.newhavenct.gov/home/showpublisheddocument/26434/638956072571900000",
-       "checked": "2026-12-04"
+       "checked": "2026-12-04",
+       "incomeAmiPct": 120
       },
       "verified": "2026-12-04",
       "loanTypesChecked": "2026-12-13"
@@ -3417,7 +3472,8 @@
         "First-time buyer (no home in 3 years)"
        ],
        "sourceUrl": "https://www.wilmingtonde.gov/Home/Components/News/News/6662/225",
-       "checked": "2026-11-30"
+       "checked": "2026-11-30",
+       "incomeAmiPct": 100
       }
      },
      {
@@ -3496,7 +3552,8 @@
         "Funds for closing/settlement costs only; no cash back"
        ],
        "sourceUrl": "https://sussexcountyde.gov/sites/default/files/PDFs/Sussex_County_Comp_Plan_Annual_Report_2026.pdf",
-       "checked": "2026-12-13"
+       "checked": "2026-12-13",
+       "incomeAmiPct": 120
       }
      }
     ]
@@ -3743,7 +3800,8 @@
        ],
        "sourceUrl": "https://www.jacksonville.gov/departments/neighborhoods/housing-and-community-development/housing-services",
        "checked": "2026-12-12",
-       "lenderList": "fl-jax"
+       "lenderList": "fl-jax",
+       "incomeAmiPct": 80
       },
       "loanTypesUnconfirmed": true,
       "loanTypesChecked": "2026-12-04"
@@ -3798,7 +3856,8 @@
        ],
        "sourceUrl": "https://www.tampa.gov/housing-and-community-development/programs/mortgage-assistance",
        "checked": "2026-12-12",
-       "lenderList": "fl-tampa"
+       "lenderList": "fl-tampa",
+       "incomeAmiPct": 140
       }
      }
     ],
@@ -3900,7 +3959,8 @@
         "Fixed-rate mortgage only"
        ],
        "sourceUrl": "https://www.miamidade.gov/resources/housing/documents/guidelines/affordable-housing-and-homeownership-program-guidelines.pdf",
-       "checked": "2026-12-12"
+       "checked": "2026-12-12",
+       "incomeAmiPct": 140
       }
      }
     ],
@@ -4342,7 +4402,8 @@
        "DPA: 0%, 2%, 3%, 4% or 5% of base loan amount"
       ],
       "sourceUrl": "https://dca.georgia.gov/document/resources/2025-georgia-dream-seller-guide-0/download",
-      "checked": "2026-12-12"
+      "checked": "2026-12-12",
+      "incomeAmiPct": 150
      }
     }
    ],
@@ -4392,7 +4453,8 @@
        ],
        "sourceUrl": "https://www.investatlanta.com/homebuyers/homebuyer-programs-downpayment-assistance",
        "checked": "2026-12-12",
-       "lenderList": "ga-investatlanta"
+       "lenderList": "ga-investatlanta",
+       "incomeAmiPct": 120
       }
      },
      {
@@ -4438,7 +4500,8 @@
        ],
        "sourceUrl": "https://www.investatlanta.com/homebuyers/homebuyer-programs-downpayment-assistance",
        "checked": "2026-12-12",
-       "lenderList": "ga-investatlanta"
+       "lenderList": "ga-investatlanta",
+       "incomeAmiPct": 140
       }
      },
      {
@@ -4489,7 +4552,8 @@
        ],
        "sourceUrl": "https://www.atlantahousing.org/wp-content/uploads/2026/03/Guidelines-for-Lenders-2026.pdf",
        "checked": "2026-12-12",
-       "lenderList": "ga-atlantahousing"
+       "lenderList": "ga-atlantahousing",
+       "incomeAmiPct": 80
       }
      },
      {
@@ -4536,7 +4600,8 @@
         "No manufactured homes"
        ],
        "sourceUrl": "https://www.investatlanta.com/homebuyers/homebuyer-programs-downpayment-assistance",
-       "checked": "2026-12-12"
+       "checked": "2026-12-12",
+       "incomeAmiPct": 120
       }
      }
     ],
@@ -4813,7 +4878,8 @@
         "First-time buyer (no ownership in 3 years), single parent or displaced homemaker"
        ],
        "sourceUrl": "https://www.augustaga.gov/882/Home-Ownership",
-       "checked": "2026-12-12"
+       "checked": "2026-12-12",
+       "incomeAmiPct": 80
       }
      }
     ],
@@ -4967,7 +5033,8 @@
        ],
        "sourceUrl": "https://hud.claytoncountyga.gov/down-payment-assistance-program/",
        "checked": "2026-12-12",
-       "lenderList": "ga-clayton"
+       "lenderList": "ga-clayton",
+       "incomeAmiPct": 80
       },
       "loanTypesUnconfirmed": true,
       "loanTypesChecked": "2026-12-04"
@@ -5056,7 +5123,8 @@
       "priceText": "No price limit stated",
       "sourceUrl": "https://hhocmortgage.org/loan-products/",
       "checked": "2026-12-13",
-      "lenderList": "hi-hhoc"
+      "lenderList": "hi-hhoc",
+      "incomeAmiPct": 80
      },
      "loanTypesChecked": "2026-12-13"
     },
@@ -5105,7 +5173,8 @@
       "priceText": "No price limit stated",
       "sourceUrl": "https://hhocmortgage.org/loan-products/",
       "checked": "2026-12-13",
-      "lenderList": "hi-hhoc"
+      "lenderList": "hi-hhoc",
+      "incomeAmiPct": 130
      },
      "loanTypesChecked": "2026-12-13"
     },
@@ -5204,7 +5273,8 @@
       "priceText": "No price limit stated",
       "sourceUrl": "https://hhocmortgage.org/loan-products/",
       "checked": "2026-12-13",
-      "lenderList": "hi-hhoc"
+      "lenderList": "hi-hhoc",
+      "incomeAmiPct": 120
      },
      "loanTypesChecked": "2026-12-13"
     },
@@ -5355,7 +5425,8 @@
         "Perpetual County lien; repay on sale/move-out/cash-out"
        ],
        "sourceUrl": "https://www.mauicounty.gov/DocumentCenter/View/126144/First-Time-Home-Buyers-Brochure",
-       "checked": "2026-12-13"
+       "checked": "2026-12-13",
+       "incomeAmiPct": 140
       }
      }
     ],
@@ -5648,7 +5719,8 @@
         "Liquid asset limit set by HUD ($40,000–$100,000)"
        ],
        "sourceUrl": "https://www.davenportiowa.com/UserFiles/Servers/Server_6481372/File/Departments/CPED/Housing%20Program%20Brochures/2025/Down%20Payment%20Program_revised%2012.03.2025.pdf",
-       "checked": "2026-12-04"
+       "checked": "2026-12-04",
+       "incomeAmiPct": 80
       },
       "verified": "2026-12-04",
       "notes": "Grant funded with federal (HUD) money; no repayment terms stated by the city. Apply by calling 563-326-7765."
@@ -5860,7 +5932,8 @@
         "Keep 2 months of payments in savings after closing"
        ],
        "sourceUrl": "https://www.cityofboise.org/media/18029/homeownership-opportunity-program-policy-2025-revision.pdf",
-       "checked": "2026-12-11"
+       "checked": "2026-12-11",
+       "incomeAmiPct": 80
       },
       "verified": "2026-12-11"
      }
@@ -6280,7 +6353,8 @@
         "Must pass City scofflaw check"
        ],
        "sourceUrl": "https://nhschicago.org/homegrown/",
-       "checked": "2026-12-11"
+       "checked": "2026-12-11",
+       "incomeAmiPct": 150
       }
      }
     ],
@@ -6370,7 +6444,8 @@
         "Must pass general and lead-paint inspections"
        ],
        "sourceUrl": "https://www.kanecountyil.gov/Lists/Events/Attachments/818/Attachment-Help%20for%20Homeowners.pdf",
-       "checked": "2026-11-30"
+       "checked": "2026-11-30",
+       "incomeAmiPct": 80
       },
       "loanTypesUnconfirmed": true,
       "loanTypesChecked": "2026-12-04"
@@ -6630,7 +6705,8 @@
         "Owner-occupied; must pass inspection and city rehab inspection"
        ],
        "sourceUrl": "https://www.evansvillegov.org/egov/documents/1533044255_77636.pdf",
-       "checked": "2026-11-30"
+       "checked": "2026-11-30",
+       "incomeAmiPct": 80
       }
      }
     ],
@@ -6746,7 +6822,8 @@
       "sourceUrl": "https://kshousingcorp.org/wp-content/uploads/2026/01/FTHB-Program-Summary-3.pdf",
       "checked": "2026-12-11",
       "lenderList": "ks-khrc",
-      "education": true
+      "education": true,
+      "incomeAmiPct": 80
      },
      "verified": "2026-12-11",
      "notes": "Interest-free soft second in two halves: first half forgiven over 5 yrs (<$15,000) or 10 yrs ($15,000–$40,000); second half forgiven after 10 yrs; repay unforgiven part if sold/refinanced. Total layered subsidy ≤40% of price (Jan. 2026 summary). First-time = no home owned in past 3 years.",
@@ -6792,7 +6869,8 @@
        "2026 funds first-come, first-served through Sept. 30, 2026"
       ],
       "sourceUrl": "https://www.fhlbtopeka.com/services-and-programs/community/turnkey/hsp",
-      "checked": "2026-11-30"
+      "checked": "2026-11-30",
+      "incomeAmiPct": 80
      },
      "firstTimeOnly": true,
      "verified": "2026-11-30",
@@ -6886,7 +6964,8 @@
         "Home in a HOMEownership 80 Assistance Area in Wichita"
        ],
        "sourceUrl": "https://www.wichita.gov/DocumentCenter/View/8988",
-       "checked": "2026-12-11"
+       "checked": "2026-12-11",
+       "incomeAmiPct": 80
       }
      }
     ],
@@ -7255,7 +7334,8 @@
        ],
        "sourceUrl": "https://www.lexingtonky.gov/news/mayor-proposes-mortgage-assistance-plan",
        "checked": "2026-12-04",
-       "lenderList": "ky-khc"
+       "lenderList": "ky-khc",
+       "incomeAmiPct": 80
       },
       "verified": "2026-12-11"
      }
@@ -7501,7 +7581,8 @@
        "date": "2026-12-13",
        "url": "https://www.lhc.la.gov/daily-rates",
        "note": "HomeStart Plus (serviced by Lakeview): Government 7.250%, Conventional 7.500%; page undated, updated daily"
-      }
+      },
+      "incomeAmiPct": 80
      },
      "minCredit": 640,
      "loanTypesChecked": "2026-12-04",
@@ -7552,7 +7633,8 @@
        "Not in LHC's Sept 2026 HomeStart guide; may be discontinued"
       ],
       "sourceUrl": "https://www.lhc.la.gov/hubfs/Document%20Libraries/Homeownership/MRB/SF%20Lenders%20MRB%20Training%20Manual%205-13-26.pdf",
-      "checked": "2026-11-30"
+      "checked": "2026-11-30",
+      "incomeAmiPct": 80
      }
     }
    ],
@@ -7653,7 +7735,8 @@
        ],
        "sourceUrl": "https://shreveportla.gov/DocumentCenter/View/8738/HAPPIProgramDescription?bidId=",
        "checked": "2026-12-04",
-       "lenderList": "la-shreveport"
+       "lenderList": "la-shreveport",
+       "incomeAmiPct": 80
       },
       "firstTimeOnly": true,
       "verified": "2026-12-04",
@@ -7718,7 +7801,8 @@
        "Primary residence; 1-4 units, condo or PUD",
        "0% deferred, due on sale, refinance or first-mortgage payoff"
       ],
-      "lenderList": "ma-masshousing"
+      "lenderList": "ma-masshousing",
+      "incomeAmiPct": 135
      },
      "minCredit": 640
     },
@@ -7765,7 +7849,8 @@
        "Primary residence; 1-4 units, condo or PUD",
        "2% fixed, repaid over 15 years ($25,000 = about $161/mo)"
       ],
-      "lenderList": "ma-masshousing"
+      "lenderList": "ma-masshousing",
+      "incomeAmiPct": 135
      },
      "minCredit": 640
     }
@@ -7814,7 +7899,8 @@
        "sourceUrl": "https://www.boston.gov/departments/housing/first-time-homebuyer-program",
        "checked": "2026-12-13",
        "lenderList": "ma-boston",
-       "firstMortgageText": "Any approved mortgage product from a participating lender within Fannie Mae conforming loan limits"
+       "firstMortgageText": "Any approved mortgage product from a participating lender within Fannie Mae conforming loan limits",
+       "incomeAmiPct": 135
       },
       "loanTypesUnconfirmed": true,
       "loanTypesChecked": "2026-12-13"
@@ -8783,7 +8869,8 @@
         "Apply at least 30 days before settlement; first come, first served"
        ],
        "incomeText": "Household income at or below 80% AMI (dollar chart linked from city page, not shown)",
-       "priceText": "No price limit stated"
+       "priceText": "No price limit stated",
+       "incomeAmiPct": 80
       },
       "loanTypesUnconfirmed": true,
       "loanTypesChecked": "2026-12-11"
@@ -10172,7 +10259,8 @@
         "Contract for deed purchases need City approval"
        ],
        "sourceUrl": "https://www.minneapolismn.gov/resident-services/property-housing/housing/owning/down-payment-assistance/rules/",
-       "checked": "2026-12-04"
+       "checked": "2026-12-04",
+       "incomeAmiPct": 80
       },
       "loanTypesUnconfirmed": true,
       "rate": 0,
@@ -10220,7 +10308,8 @@
         "Forgiven 1/15 per year over 15 years"
        ],
        "sourceUrl": "https://www.stpaul.gov/sites/default/files/planning-economic-development/2-dpaguidelines2026.pdf",
-       "checked": "2026-12-04"
+       "checked": "2026-12-04",
+       "incomeAmiPct": 80
       },
       "forgiveYears": 15,
       "rate": 0,
@@ -10265,7 +10354,8 @@
        ],
        "sourceUrl": "https://www.firsthomes.org/lenders/",
        "checked": "2026-12-04",
-       "lenderList": "mn-firsthomes"
+       "lenderList": "mn-firsthomes",
+       "incomeAmiPct": 80
       },
       "firstTimeOnly": true,
       "verified": "2026-12-04",
@@ -10536,7 +10626,8 @@
         "Forgivable 0% loan over up to 10 years"
        ],
        "sourceUrl": "https://www.developstlouis.org/homestl",
-       "checked": "2026-12-12"
+       "checked": "2026-12-12",
+       "incomeAmiPct": 80
       }
      }
     ],
@@ -10902,7 +10993,8 @@
        "date": "2026-12-13",
        "url": "https://www.mshomecorp.com/home/daily-rates-and-funds-copy/",
        "note": "MHC 'Today's Rates' for Home4All (undated page; Government rate applied to FHA/VA/USDA, Conventional to conv); 30-yr fixed"
-      }
+      },
+      "incomeAmiPct": 80
      }
     }
    ],
@@ -10944,7 +11036,8 @@
         "Apply during open funding periods"
        ],
        "sourceUrl": "https://jacksonms.gov/government/city-departments/planning-and-development/office-of-housing-and-community-development/home-investment/",
-       "checked": "2026-12-04"
+       "checked": "2026-12-04",
+       "incomeAmiPct": 80
       },
       "loanTypesChecked": "2026-12-13"
      }
@@ -10988,7 +11081,8 @@
         "No manufactured homes"
        ],
        "sourceUrl": "https://www.hattiesburgms.com/wp-content/uploads/dpa_brochure_2022.pdf",
-       "checked": "2026-12-04"
+       "checked": "2026-12-04",
+       "incomeAmiPct": 80
       },
       "loanTypesChecked": "2026-12-13"
      }
@@ -11159,7 +11253,8 @@
        "NeighborWorks-approved counties only"
       ],
       "sourceUrl": "https://www.homestretchmt.org/lenders",
-      "checked": "2026-12-13"
+      "checked": "2026-12-13",
+      "incomeAmiPct": 140
      }
     }
    ],
@@ -11257,7 +11352,8 @@
         "Funds subject to availability"
        ],
        "sourceUrl": "https://www.nwmt.org/down-payment-and-closing-cost-assistance/",
-       "checked": "2026-12-13"
+       "checked": "2026-12-13",
+       "incomeAmiPct": 80
       }
      }
     ],
@@ -11295,7 +11391,8 @@
        "education": true,
        "educationText": "HRDC Homebuyer Education class plus one-on-one counseling",
        "sourceUrl": "https://thehrdc.org/housing/down-payment-assistance",
-       "checked": "2026-12-13"
+       "checked": "2026-12-13",
+       "incomeAmiPct": 80
       }
      }
     ]
@@ -11621,7 +11718,8 @@
        "educationText": "8+ hrs City-approved homebuyer education plus HUD-certified counseling before closing (certificate valid 1 yr)",
        "contribText": "No minimum buyer investment; liquid assets capped at $20,000 (incl. gifts)",
        "firstMortgage": false,
-       "firstMortgageText": "Any fixed-rate FHA, VA, USDA or conventional loan from a lender with physical NC presence"
+       "firstMortgageText": "Any fixed-rate FHA, VA, USDA or conventional loan from a lender with physical NC presence",
+       "incomeAmiPct": 120
       },
       "verified": "2026-12-04",
       "rate": 0,
@@ -12047,7 +12145,8 @@
         "0% deferred loan, due on sale or move-out; forgiveness varies by area"
        ],
        "sourceUrl": "https://nwlincoln.org/our-work/homeownership/dpa.html",
-       "checked": "2026-11-30"
+       "checked": "2026-11-30",
+       "incomeAmiPct": 80
       },
       "loanTypesUnconfirmed": true
      }
@@ -12327,7 +12426,8 @@
         "Front-end ratio max 35%"
        ],
        "sourceUrl": "https://www.camdencounty.com/wp-content/uploads/2024/03/camden_co_fthb_policies_and_procedures_2024_v2.pdf",
-       "checked": "2026-11-30"
+       "checked": "2026-11-30",
+       "incomeAmiPct": 80
       }
      }
     ],
@@ -12550,7 +12650,8 @@
         "Home in Jersey City"
        ],
        "sourceUrl": "https://www.jerseycitynj.gov/news/mayor_fulop___community_development_expand_access",
-       "checked": "2026-11-30"
+       "checked": "2026-11-30",
+       "incomeAmiPct": 80
       }
      }
     ],
@@ -12601,7 +12702,8 @@
         "Forgiven after 5 years; else repay plus 4%"
        ],
        "sourceUrl": "https://www.middlesexcountynj.gov/government/departments/department-of-community-services/office-of-human-services/division-of-housing-community-development-and-social-services/procedures-guidelines",
-       "checked": "2026-11-30"
+       "checked": "2026-11-30",
+       "incomeAmiPct": 80
       }
      }
     ],
@@ -12649,7 +12751,8 @@
         "Not owned a home in past 3 years"
        ],
        "sourceUrl": "https://bergencountynj.gov/wp-content/uploads/2024/04/amer-dream-broch2024_ENG.pdf",
-       "checked": "2026-11-30"
+       "checked": "2026-11-30",
+       "incomeAmiPct": 80
       }
      }
     ],
@@ -12754,7 +12857,8 @@
         "1–4 unit homes, condos, manufactured homes",
         "U.S. citizen or legal resident"
        ],
-       "sourceUrl": "https://www.trentonnj.org/DocumentCenter/View/243/First-Time-Homebuyer-Progam-Information-Sheet-PDF"
+       "sourceUrl": "https://www.trentonnj.org/DocumentCenter/View/243/First-Time-Homebuyer-Progam-Information-Sheet-PDF",
+       "incomeAmiPct": 80
       }
      }
     ]
@@ -13063,7 +13167,8 @@
        "Min credit 620"
       ],
       "sourceUrl": "https://housingnm.org/uploads/documents/New_Homes_for_New_Mexico_Application_Form.pdf",
-      "lenderList": "nm-mfa"
+      "lenderList": "nm-mfa",
+      "incomeAmiPct": 120
      },
      "reviewed": "2026-12-11",
      "source": "https://www.abqjournal.com/business/will-new-mexicos-new-down-payment-subsidy-help-renters-afford-their-first-homes/3173951"
@@ -13137,7 +13242,8 @@
         "Apply through a city-funded nonprofit provider"
        ],
        "sourceUrl": "https://www.cabq.gov/health-housing-homelessness/documents/draft-py-2026-action-plan-web.pdf",
-       "checked": "2026-12-11"
+       "checked": "2026-12-11",
+       "incomeAmiPct": 80
       },
       "verified": "2026-12-11",
       "loanTypesChecked": "2026-12-13"
@@ -13180,7 +13286,8 @@
         "Apply through a city-funded nonprofit provider"
        ],
        "sourceUrl": "https://santafenm.gov/OAH_Community_Event_03242026.pdf",
-       "checked": "2026-12-11"
+       "checked": "2026-12-11",
+       "incomeAmiPct": 120
       },
       "verified": "2026-12-11",
       "loanTypesChecked": "2026-12-13"
@@ -13634,7 +13741,8 @@
       ],
       "sourceUrl": "https://www.homeispossiblenv.org/sites/default/files/2025-12/WorkerAdvantageComplianceInformation-revised.pdf",
       "checked": "2026-11-30",
-      "lenderList": "nv-nhd"
+      "lenderList": "nv-nhd",
+      "incomeAmiPct": 150
      }
     }
    ],
@@ -14098,7 +14206,8 @@
         "Must pass HQS inspection"
        ],
        "sourceUrl": "https://cityofrochester.gov/sites/default/files/migrated/WorkArea-DownloadAsset.aspx-id-21474853054.pdf",
-       "checked": "2026-12-12"
+       "checked": "2026-12-12",
+       "incomeAmiPct": 120
       }
      }
     ],
@@ -14138,7 +14247,8 @@
         "Owner-occupancy period; repay if you move or sell early"
        ],
        "sourceUrl": "https://homes.westchestercountyny.gov/homeownership/down-payment-and-closing-cost-assistance",
-       "checked": "2026-12-12"
+       "checked": "2026-12-12",
+       "incomeAmiPct": 80
       },
       "loanTypesUnconfirmed": true,
       "loanTypesChecked": "2026-12-04"
@@ -14649,7 +14759,8 @@
         "Single-family primary residence"
        ],
        "sourceUrl": "https://cuyahogacounty.gov/executive/news/press-releases-archive/2025-press-releases/2025/09/15/down-payment-assistance-is-available-for-cuyahoga-county-residents",
-       "checked": "2026-11-30"
+       "checked": "2026-11-30",
+       "incomeAmiPct": 80
       },
       "loanTypesUnconfirmed": true,
       "loanTypesChecked": "2026-12-04"
@@ -14691,7 +14802,8 @@
         "Contact City Community & Economic Development (rolling applications)"
        ],
        "sourceUrl": "https://www.cincinnati-oh.gov/sites/DORS/assets/File/2026-ADDI-Program-Guide.pdf",
-       "checked": "2026-12-11"
+       "checked": "2026-12-11",
+       "incomeAmiPct": 80
       },
       "loanTypesChecked": "2026-12-11"
      }
@@ -15140,7 +15252,8 @@
        "Terms vary by local program"
       ],
       "sourceUrl": "https://www.oregon.gov/ohcs/homeownership/homebuyers/pages/down-payment-assistance.aspx",
-      "checked": "2026-12-04"
+      "checked": "2026-12-04",
+      "incomeAmiPct": 100
      },
      "agency": "OHCS",
      "url": "https://www.oregon.gov/ohcs/homeownership/homebuyers/pages/down-payment-assistance.aspx",
@@ -15175,7 +15288,8 @@
        "Apply through the OHCS-funded organization serving your county"
       ],
       "sourceUrl": "https://www.oregon.gov/ohcs/homeownership/homebuyers/pages/down-payment-assistance.aspx",
-      "checked": "2026-12-04"
+      "checked": "2026-12-04",
+      "incomeAmiPct": 100
      },
      "agency": "OHCS",
      "url": "https://www.oregon.gov/ohcs/homeownership/homebuyers/pages/down-payment-assistance.aspx",
@@ -15234,7 +15348,8 @@
         "N/NE Preference Policy required in Interstate Corridor URA"
        ],
        "sourceUrl": "https://www.portland.gov/phb/down-payment-assistance-loan",
-       "checked": "2026-12-04"
+       "checked": "2026-12-04",
+       "incomeAmiPct": 100
       },
       "firstTimeOnly": true,
       "loanTypesUnconfirmed": true,
@@ -15282,7 +15397,8 @@
         "Offered when funding is available"
        ],
        "sourceUrl": "https://www.devnw.org/access-funds/downpayment-assistance/",
-       "checked": "2026-12-04"
+       "checked": "2026-12-04",
+       "incomeAmiPct": 100
       }
      }
     ]
@@ -15783,7 +15899,8 @@
        ],
        "sourceUrl": "https://www.bethlehem-pa.gov/community-economic-development/community-development/housing/",
        "checked": "2026-12-13",
-       "lenderList": "pa-bethlehem"
+       "lenderList": "pa-bethlehem",
+       "incomeAmiPct": 80
       },
       "firstTimeOnly": true,
       "loanTypesUnconfirmed": true,
@@ -15832,7 +15949,8 @@
         "Signed sales agreement before applying",
         "Repaid in full on resale"
        ],
-       "sourceUrl": "https://www.dauphincounty.gov/docs/default-source/community-economic-development/online-forms/first-time-home-buyers/Brochure_Updated-6.2022-BH-changes.pdf"
+       "sourceUrl": "https://www.dauphincounty.gov/docs/default-source/community-economic-development/online-forms/first-time-home-buyers/Brochure_Updated-6.2022-BH-changes.pdf",
+       "incomeAmiPct": 80
       },
       "reviewed": "2026-12-13",
       "source": "https://www.dauphincounty.gov/docs/default-source/community-economic-development/online-forms/first-time-home-buyers/Brochure_Updated-6.2022-BH-changes.pdf"
@@ -16116,7 +16234,8 @@
         "Primary residence in Providence"
        ],
        "sourceUrl": "https://www.providenceri.gov/wp-content/uploads/2026/08/FY2026-Housing-Report-c.pdf",
-       "checked": "2026-12-04"
+       "checked": "2026-12-04",
+       "incomeAmiPct": 80
       },
       "loanTypesUnconfirmed": true
      }
@@ -16553,7 +16672,8 @@
         "99-year affordability covenant; city has first right to buy on resale"
        ],
        "sourceUrl": "https://www.charleston-sc.gov/242/Homeownership-Initiative",
-       "checked": "2026-12-04"
+       "checked": "2026-12-04",
+       "incomeAmiPct": 120
       },
       "loanTypesUnconfirmed": true,
       "verified": "2026-12-04",
@@ -16957,7 +17077,8 @@
         "Eligibility session with AHR after mortgage approval"
        ],
        "sourceUrl": "https://ahrhousing.org/tennessee-downpayment-partnership/",
-       "checked": "2026-12-12"
+       "checked": "2026-12-12",
+       "incomeAmiPct": 80
       },
       "loanTypesUnconfirmed": true,
       "loanTypesChecked": "2026-12-12"
@@ -17088,7 +17209,8 @@
         "Home inspection required"
        ],
        "sourceUrl": "https://chattanooga.gov/sites/default/files/2026-06/Chattanooga-DPA-Program-Guidelines_revised-05082026_0.pdf",
-       "checked": "2026-12-04"
+       "checked": "2026-12-04",
+       "incomeAmiPct": 120
       }
      }
     ],
@@ -17408,7 +17530,8 @@
        "date": "2026-12-11",
        "url": "https://www.tsahc.org/lenders-realtors/daily-interest-rates/",
        "note": "3% DPA, 3-yr deferred forgivable 2nd (non-bond); conv = HFA Advantage/Preferred at or below 80% AMFI (above 80% 3% tier: 7.875). Gov 2% 6.875/4% 7.500/5% 7.750; bond 5% repayable 6.875"
-      }
+      },
+      "incomeAmiPct": 170
      }
     },
     {
@@ -17465,7 +17588,8 @@
        "date": "2026-12-11",
        "url": "https://www.tsahc.org/lenders-realtors/daily-interest-rates/",
        "note": "Same TSAHC rate sheet as Home Sweet Texas: 3% DPA, 3-yr deferred forgivable 2nd; conv = HFA Advantage/Preferred <=80% AMFI"
-      }
+      },
+      "incomeAmiPct": 170
      }
     }
    ],
@@ -17761,7 +17885,8 @@
        ],
        "sourceUrl": "https://www.austintexas.gov/housing/homebuyer-resources",
        "checked": "2026-12-12",
-       "lenderList": "tx-austin"
+       "lenderList": "tx-austin",
+       "incomeAmiPct": 80
       },
       "loanTypesUnconfirmed": true,
       "loanTypesChecked": "2026-12-04"
@@ -17856,7 +17981,8 @@
         "Up to $25,000; at least 12 families (HOME, $300,000)"
        ],
        "sourceUrl": "https://www.corpuschristitx.gov/media/jxodqckn/2025-2024-home-noi-rrof-come-dream-come-build-homebuyer-assistance-fnl-english-and-spanish-combined.pdf",
-       "checked": "2026-11-30"
+       "checked": "2026-11-30",
+       "incomeAmiPct": 80
       }
      }
     ],
@@ -17983,7 +18109,8 @@
         "Housing ratio ≤35%, total DTI ≤45%"
        ],
        "sourceUrl": "https://www.dallascounty.org/Assets/uploads/docs/hhs/home-loan/UPCAP-Program-Info-Letter-July-2023.pdf",
-       "checked": "2026-12-12"
+       "checked": "2026-12-12",
+       "incomeAmiPct": 80
       },
       "loanTypesChecked": "2026-12-04"
      }
@@ -18351,7 +18478,8 @@
         "Forgiven after 5 years of living there"
        ],
        "sourceUrl": "https://www.westjordan.utah.gov/wp-content/uploads/2025/03/New-DPA-Application-2024.pdf",
-       "checked": "2026-12-11"
+       "checked": "2026-12-11",
+       "incomeAmiPct": 80
       },
       "firstTimeOnly": true,
       "verified": "2026-12-11",
@@ -18397,7 +18525,8 @@
         "Primary residence; funds first come, first qualified"
        ],
        "sourceUrl": "https://cdcutah.org/i-want-to/seek-down-payment-assistance",
-       "checked": "2026-12-11"
+       "checked": "2026-12-11",
+       "incomeAmiPct": 80
       },
       "notes": "CDCU's site describes the aid as a deferred loan whose terms and rates vary by funding source; competitive, first come, first qualified; confirm availability and areas with an intake specialist. 2022 info sheet described a no-payment, no-interest loan forgiven after 5-10 years; current amounts and limits not posted, so treated conservatively as deferred.",
       "verified": "2026-12-11",
@@ -18605,7 +18734,8 @@
        "First-time buyer (no ownership in 3 years)"
       ],
       "sourceUrl": "https://www.dhcd.virginia.gov/sites/default/files/DocX/dpa/dpa-program-guidelines.pdf",
-      "checked": "2026-11-30"
+      "checked": "2026-11-30",
+      "incomeAmiPct": 80
      }
     }
    ],
@@ -18735,7 +18865,8 @@
         "Owner-occupied with yearly affidavit"
        ],
        "sourceUrl": "https://www.vbgov.com/government/departments/housing-neighborhood-preservation/home-buyers/Pages/workforce-housing-buyers.aspx",
-       "checked": "2026-11-30"
+       "checked": "2026-11-30",
+       "incomeAmiPct": 120
       }
      }
     ],
@@ -18782,7 +18913,8 @@
         "City funds ~25 households/yr ($500,000 CDBG, FY26)"
        ],
        "sourceUrl": "https://www.rva.gov/sites/default/files/2025-04/PY25FY26%20AAP%20for%20Public%20Comment%20-%204-8-25.pdf",
-       "checked": "2026-12-04"
+       "checked": "2026-12-04",
+       "incomeAmiPct": 80
       },
       "loanTypesChecked": "2026-12-11"
      }
@@ -20064,7 +20196,8 @@
        "contribAmt": 500,
        "contribText": "Buyer invests at least $500",
        "lenderRequired": true,
-       "lenderText": "First mortgage from a City/Consortium participating lender (none named)"
+       "lenderText": "First mortgage from a City/Consortium participating lender (none named)",
+       "incomeAmiPct": 80
       },
       "loanTypesUnconfirmed": true
      }
@@ -20114,7 +20247,8 @@
         "Owner-occupy; forgiven after 120 months",
         "Deed of trust secures the loan"
        ],
-       "sourceUrl": "https://www.cityofhuntington.com/assets/pdf/2024_DPA_Application.pdf"
+       "sourceUrl": "https://www.cityofhuntington.com/assets/pdf/2024_DPA_Application.pdf",
+       "incomeAmiPct": 80
       }
      }
     ]

@@ -217,13 +217,45 @@
     const dti = R && S && S.income > 0 ? (R.monthly + S.debts) / S.income * 100 : null;
     return { income: yr, price, units, dti };
   }
+  // Area median family income for the buyer's area (Census ACS, from geo.json): the ZIP's county when it is in the
+  // chosen assistance state, otherwise that state's median. null until geo.json has loaded (this starts the load).
+  function amiInfo(){
+    if (geoState === 'idle') loadGeo();
+    if (!GEO) return null;
+    const st = $('dpaState').value, c = zipSel && GEO.counties[zipSel];
+    if (c && c.m > 0 && (!st || c.s === st)) return { v: c.m, where: `${c.n}, ${c.s}`, county: true };
+    const sm = GEO.mfiState && GEO.mfiState[st];
+    return sm > 0 ? { v: sm, where: `${(DPA.states[st] || {}).name || st} (statewide — enter a ZIP for your county)`, county: false } : null;
+  }
+  // AMI-based limits are estimates (HUD uses metro medians trended forward), so a program is only ruled out when
+  // income is more than 10% over the estimated limit; within 10% either way it is flagged "close — confirm".
+  const AMI_MARGIN = 0.10;
   // Program limits vs the buyer's numbers. Price caps are checked on 1-unit homes only (2–4 unit caps are higher).
   function limitChecks(p){
     const d = p.details || {}, b = buyerNums();
+    const ami = d.incomeAmiPct > 0 && b.income != null ? amiInfo() : null;
+    const amiLim = ami ? Math.round(ami.v * d.incomeAmiPct / 100 / 100) * 100 : null;
+    const overAmi = amiLim != null && b.income > amiLim * (1 + AMI_MARGIN);
+    const nearAmi = amiLim != null && !overAmi && b.income > amiLim * (1 - AMI_MARGIN);
     return {
-      okIncome: !(d.incomeMax > 0 && b.income != null && b.income > d.incomeMax),
+      okIncome: !(d.incomeMax > 0 && b.income != null && b.income > d.incomeMax) && !overAmi,
+      overMax: d.incomeMax > 0 && b.income != null && b.income > d.incomeMax,
+      overAmi, nearAmi, ami, amiLim,
       okPrice: !(d.priceMax > 0 && b.price != null && b.units === 1 && b.price > d.priceMax),
       okDti: !(d.maxDti > 0 && b.dti != null && b.dti > d.maxDti + 0.05), b, d };
+  }
+  // Why a program doesn't fit the buyer's numbers (empty = it fits, or nothing entered yet to rule it out).
+  function fitReasons(p){
+    const f = progFit(p), L = limitChecks(p), d = L.d, out = [];
+    if (p.status === 'paused') out.push('paused — not taking applications');
+    if (p.status === 'upcoming') out.push('not open yet');
+    if (!f.okFirst) out.push('first-time buyers only');
+    if (!f.okCredit) out.push(`needs ${p.minCredit}+ credit`);
+    if (L.overMax) out.push(`income ${fmt0(L.b.income)} is over the ${fmt0(d.incomeMax)} limit`);
+    else if (L.overAmi) out.push(`income ${fmt0(L.b.income)} is well over ${d.incomeAmiPct}% of area median (about ${fmt0(L.amiLim)})`);
+    if (!L.okPrice) out.push(`price is over the ${fmt0(d.priceMax)} limit`);
+    if (!L.okDti) out.push(`DTI ${L.b.dti.toFixed(1)}% is over the ${d.maxDti}% max`);
+    return out;
   }
   function progFit(p){
     const credit = +$('credit').value, lts = p.loanTypes || ['fha','va','conv','usda'];
@@ -247,7 +279,15 @@
   function reqHtml(p){
     const d = p.details; if (!d) return '';
     const L = limitChecks(p), b = L.b, chips = [];
-    if (d.incomeMax > 0) chips.push(L.okIncome ? `<span class="chip">Income ≤ ${fmt0(d.incomeMax)}</span>` : `<span class="chip b">Income over ${fmt0(d.incomeMax)} limit</span>`);
+    if (d.incomeMax > 0) chips.push(!L.overMax ? `<span class="chip">Income ≤ ${fmt0(d.incomeMax)}</span>` : `<span class="chip b">Income over ${fmt0(d.incomeMax)} limit</span>`);
+    if (d.incomeAmiPct > 0){
+      const pct = d.incomeAmiPct, est = L.amiLim != null ? ` (≈${fmt0(L.amiLim)})` : '';
+      chips.push(b.income == null ? `<span class="chip">Income ≤ ${pct}% of area median</span>`
+        : L.amiLim == null ? `<span class="chip w">Income limit ${pct}% of area median — ${geoState === 'failed' ? 'ask the program' : 'checking…'}</span>`
+        : L.overAmi ? `<span class="chip b">Income over ${pct}% of area median${est}</span>`
+        : L.nearAmi ? `<span class="chip w">Income close to ${pct}% of area median${est} — confirm</span>`
+        : `<span class="chip">Income ≤ ${pct}% of area median${est}</span>`);
+    }
     if (d.priceMax > 0) chips.push(L.okPrice ? `<span class="chip">Price ≤ ${fmt0(d.priceMax)}${b.units>1?' (1 unit)':''}</span>` : `<span class="chip b">Price over ${fmt0(d.priceMax)} limit</span>`);
     if (d.maxDti > 0) chips.push(L.okDti ? `<span class="chip">DTI ≤ ${d.maxDti}%</span>` : `<span class="chip b">DTI over ${d.maxDti}% max</span>`);
     if (d.education === true) chips.push('<span class="chip">Homebuyer class required</span>');
@@ -259,7 +299,8 @@
     }
     const rows = [];
     const row = (k, v) => { if (v) rows.push(`<dt>${k}</dt><dd>${v}</dd>`); };
-    row('Income', escR(d.incomeText || (d.incomeMax > 0 ? 'Up to ' + fmt0(d.incomeMax) : '')));
+    row('Income', escR(d.incomeText || (d.incomeMax > 0 ? 'Up to ' + fmt0(d.incomeMax) : '')) + (L.amiLim != null
+      ? `<div class="hint">Estimate: area median family income for ${escR(L.ami.where)} is about ${fmt0(L.ami.v)}${GEO.mfiYear ? ` (Census ${GEO.mfiYear - 4}–${GEO.mfiYear})` : ''}, so ${d.incomeAmiPct}% is about ${fmt0(L.amiLim)}. Programs use HUD's figures by household size, which can differ — the program has the final number.</div>` : ''));
     row('Price', escR(d.priceText || (d.priceMax > 0 ? 'Up to ' + fmt0(d.priceMax) : '')));
     row('Max DTI', d.maxDti > 0 ? d.maxDti + '% of gross income' + (b.dti != null ? ` (yours: ${b.dti.toFixed(1)}%)` : '') : '');
     row('Homebuyer class', escR(d.educationText || (d.education === true ? 'Required' : d.education === false ? 'Not required' : '')));
@@ -279,6 +320,7 @@
   }
   let dpaBestId = null;
   let dpaShowOtherTypes = false;   // programs for other loan types stay hidden unless the user asks to see them
+  let dpaShowNoFit = false;        // programs the buyer's numbers rule out (income, price, DTI, credit, first-time, paused) likewise
   const forType = p => (p.loanTypes || ['fha','va','conv','usda']).includes(loanType);
   function progCard(p, where){
     const amt = progAmount(p), credit = +$('credit').value;
@@ -289,7 +331,7 @@
     if (p.group && GROUP_LBL[p.group]) chips.push(`<span class="chip w">${GROUP_LBL[p.group]}</span>`);
     if (p.firstTimeOnly) chips.push($('firstTime').checked ? '<span class="chip">First-time buyers</span>' : '<span class="chip b">First-time buyers only</span>');
     if (p.minCredit) chips.push(`<span class="chip ${credit < p.minCredit ? 'b':''}">${p.minCredit}+ credit</span>`);
-    if (p.incomeNote) chips.push(`<span class="chip">${p.incomeNote}</span>`);
+    if (p.incomeNote && !(p.details && (p.details.incomeAmiPct > 0 || p.details.incomeMax > 0))) chips.push(`<span class="chip">${p.incomeNote}</span>`);
     const lts = p.loanTypes || ['fha','va','conv','usda'];
     if (!lts.includes(loanType)) chips.push(`<span class="chip b">Not for ${LT_LBL[loanType]} loans</span>`);
     else if (p.loanTypesUnconfirmed) chips.push(`<span class="chip w">Loan types not published — ask if ${LT_LBL[loanType]} works</span>`);
@@ -299,7 +341,9 @@
     chips.push(p.verified ? `<span class="chip g">Checked with ${p.group==='lender'?'lender':'agency'} ${fmtDate(p.verified)}</span>` : p.reviewed ? `<span class="chip" title="${p.source||''}">Updated ${fmtDate(p.reviewed)} · confirm with agency</span>` : '<span class="chip w">Not yet verified — confirm with agency</span>');
     const usable = p.status!=='paused' && p.status!=='upcoming' && amt != null;
     const sel = dpaSel && dpaSel.id===p.id;
+    const why = forType(p) ? fitReasons(p) : [];
     return `<div class="prog ${sel?'sel':''} ${progFit(p).fits?'':'dim'}">
+      ${why.length ? `<div class="nofit"><b>${sel ? 'You likely don’t qualify' : 'Doesn’t fit your numbers'}:</b> ${why.join('; ')}.</div>` : ''}
       <div class="top"><div><div class="nm">${p.name}</div><div class="ag">${p.agency}</div></div>
         <div class="act"><a href="${p.url}" target="_blank" rel="noopener">Details</a>${usable ? `<button class="btn sm ${sel?'':'primary'}" data-use="${p.id}">${sel?'Using':'Use'}</button>` : ''}</div></div>
       <div class="amt">${p.amountText}${amt!=null && p.amount.pct!=null ? ` — <b>${fmt0(amt)}</b> on this home` : ''}</div>
@@ -324,7 +368,10 @@
       // only programs that take the chosen loan type; switching FHA / VA / Conventional swaps the list
       const isSel = p => dpaSel && dpaSel.id===p.id;
       const otherTypes = all.filter(p => !forType(p) && !isSel(p));
-      const shown = all.filter(p => forType(p) || isSel(p) || dpaShowOtherTypes);
+      const typeOk = all.filter(p => forType(p) || isSel(p) || dpaShowOtherTypes);
+      // the chosen program always stays in the main list (with its red flag) so it can't vanish from under the user
+      const shown = typeOk.filter(p => isSel(p) || !forType(p) || progFit(p).fits);
+      const noFit = typeOk.filter(p => !isSel(p) && forType(p) && !progFit(p).fits);
       const lt = LT_LBL[loanType];
       const open = [...local, ...st.programs].filter(p => forType(p) && p.status!=='paused' && p.status!=='upcoming');
       const fitting = [...local, ...st.programs, ...natOther].filter(p => progFit(p).fits);
@@ -333,18 +380,22 @@
       const nFit = [...local, ...st.programs].filter(p => progFit(p).fits).length;
       const where = area ? `${area}, ${st.name}` : st.name;
       const hasLocalOpts = Object.keys(st.local||{}).length && !area;
+      const noFitBtn = noFit.length ? `<button type="button" class="btn sm" id="dpaNoFit" style="margin:0 8px 10px 0">${dpaShowNoFit ? `Hide programs you don't qualify for` : `Show ${noFit.length} program${noFit.length>1?'s':''} you don't qualify for`}</button>` : '';
       const toggle = otherTypes.length ? `<button type="button" class="btn sm" id="dpaOtherTypes" style="margin:0 0 10px">${dpaShowOtherTypes ? `Hide programs for other loan types` : `Show ${otherTypes.length} program${otherTypes.length>1?'s':''} for other loan types`}</button>` : '';
       const pl = $('dpaAvail').querySelector('.proglist'), keepScroll = pl ? pl.scrollTop : 0;
       $('dpaAvail').innerHTML = `<div class="avail">${open.length ? `<b>${open.length} program${open.length>1?'s':''}</b> for ${lt} loans in ${where}.` : `No open state or local programs for ${lt} loans listed for ${where}.`}${open.length && nFit < open.length ? ` ${nFit ? nFit : 'None'} fit${nFit===1?'s':''} your credit score${$('firstTime').checked?'':', repeat-buyer status'} and the program's income, price and DTI limits.` : ''}${hasLocalOpts ? ' Pick your city or county for local programs.' : ''}<div class="hint" style="margin-top:2px">Showing programs that take ${lt} loans; switch the loan type at the top to see that type's programs. Sorted by the most assistance on this home for your credit score, first-time status and (where entered) income, price and DTI. Programs that don't fit are greyed out at the bottom. Open "Requirements &amp; lenders" on a program for its full rules.</div></div>
-        <div class="proglist">${sortByFit(shown).map(p => progCard(p, scope.get(p.id))).join('')}</div>
-        ${toggle}`;
+        <div class="proglist">${shown.length ? sortByFit(shown).map(p => progCard(p, scope.get(p.id))).join('') : `<div class="hint">None of the ${lt} programs here fit the numbers you entered — see why below.</div>`}${dpaShowNoFit && noFit.length ? `<div class="nofithead">Don't fit your numbers (${noFit.length})</div>` + sortByFit(noFit).map(p => progCard(p, scope.get(p.id))).join('') : ''}</div>
+        ${noFitBtn}${toggle}`;
+      if ($('dpaNoFit')) $('dpaNoFit').onclick = () => { dpaShowNoFit = !dpaShowNoFit; renderDpa(); };
       if ($('dpaOtherTypes')) $('dpaOtherTypes').onclick = () => { dpaShowOtherTypes = !dpaShowOtherTypes; renderDpa(); };
       const npl = $('dpaAvail').querySelector('.proglist'); if (npl) npl.scrollTop = keepScroll;
     }
     $('dpaAvail').querySelectorAll('[data-use]').forEach(b => b.onclick = () => useProgram(b.dataset.use));
     if (dpaSel){
       $('dpaUsing').classList.remove('hide');
-      $('dpaUsing').innerHTML = `<span>Using <b>${dpaSel.name}</b>${!forType(dpaSel) ? ` — not available with ${LT_LBL[loanType]} loans, so it isn't counted`:(preInfo()||{}).dpa > 0 ? ' — amount approved by your lender':progAmount(dpaSel) == null ? ' — amount not published; enter yours below':dpaSel._capped?' — capped at what you need (down payment + closing costs)':dpaSel.amount.pct!=null?' — updates with price':''}</span><a id="dpaClear">Remove</a>`;
+      const selWhy = forType(dpaSel) && !((preInfo()||{}).dpa > 0) ? fitReasons(dpaSel) : [];
+      $('dpaUsing').classList.toggle('bad', selWhy.length > 0);
+      $('dpaUsing').innerHTML = `<span>${selWhy.length ? `<span class="warni" aria-hidden="true">!</span> ` : ''}Using <b>${dpaSel.name}</b>${selWhy.length ? ` — you likely don’t qualify: ${selWhy.join('; ')}. It’s still counted below until you remove it or your lender approves it.` : !forType(dpaSel) ? ` — not available with ${LT_LBL[loanType]} loans, so it isn't counted`:(preInfo()||{}).dpa > 0 ? ' — amount approved by your lender':progAmount(dpaSel) == null ? ' — amount not published; enter yours below':dpaSel._capped?' — capped at what you need (down payment + closing costs)':dpaSel.amount.pct!=null?' — updates with price':''}</span><a id="dpaClear">Remove</a>`;
       $('dpaClear').onclick = () => { dpaSel = null; $('dpaAmt').value = '0'; syncVis(); calc(); };
     } else $('dpaUsing').classList.add('hide');
     populatePreProg();
@@ -1192,6 +1243,11 @@
       }
     }
 
+    // red flag in the results when the chosen assistance program's limits rule the buyer out
+    if (dpaSel && forType(dpaSel) && !((preInfo()||{}).dpa > 0)){
+      const why = fitReasons(dpaSel);
+      if (why.length) R.alerts.unshift(['bad', `${escR(dpaSel.name)}: you likely don’t qualify — ${why.join('; ')}. Its assistance is still included in these numbers; remove it under Down payment assistance or confirm with the program.`]);
+    }
     $('typePill').textContent = TYPES[loanType];
     $('outMonthly').innerHTML = fmt0(R.monthly) + ' <small>/mo</small>';
     $('outCash').textContent = fmt0(R.cash);
