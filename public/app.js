@@ -330,7 +330,13 @@
     if (p.status === 'paused') out.push('paused — not taking applications');
     if (p.status === 'upcoming') out.push('not open yet');
     if (!f.okFirst) out.push('first-time buyers only');
-    if (!f.okEmp) out.push(`only for ${escR(p.govEmp.who)} — tick Government employee in Home & loan if that's you`);
+    if (!f.okEmp){
+      const picked = [['empLocal','county or city'],['empState','state'],['empFed','federal']].filter(([id]) => $(id).checked).map(x => x[1]);
+      const lv = (p.govEmp.levels || []).map(l => EMP_LBL[l]).join(' or ');
+      out.push($('govEmp').checked && picked.length
+        ? `only for ${escR(p.govEmp.who)} (${lv} government) — you picked ${picked.join(' and ')}`
+        : `only for ${escR(p.govEmp.who)} — tick Government employee in Home & loan if that's you`);
+    }
     if (!f.okCredit) out.push(`needs ${p.minCredit}+ credit`);
     if (L.overMax) out.push(`income ${fmt0(L.b.income)} is over the ${fmt0(d.incomeMax)} limit`);
     else if (L.overAmi && L.AL.anywhere) out.push(`income ${fmt0(L.b.income)} is over the highest ${d.incomeAmiPct}%-of-area-median limit anywhere in ${L.ami.where} (${fmt0(L.amiLim)}${L.AL.by ? ` for ${L.AL.size} ${L.AL.size === 1 ? 'person' : 'people'}` : ''})`);
