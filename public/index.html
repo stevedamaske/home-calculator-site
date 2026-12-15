@@ -150,14 +150,17 @@
   .btn{border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:13px;padding:8px 12px;border-radius:8px;cursor:pointer}
   .btn:hover{border-color:var(--accent)}
   .btn.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
-  /* "Show N programs…" under the assistance list: tinted so it reads as more to see, not a footnote */
-  .btn.more{background:var(--accent-soft);color:var(--accent);border-color:var(--accent);font-weight:600}
+  /* assistance-program tabs above the list: Best fit / Possible good fit / Doesn't work for you.
+     Each keeps its color; the open tab is filled in. */
+  .btn.more{font-weight:600;border-width:1px}
+  .btn.more.acc{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
   .btn.more.good{background:var(--good-soft);color:var(--good);border-color:var(--good)}
   .btn.more.bad{background:var(--bad-soft);color:var(--bad);border-color:var(--bad)}
-  .btn.more::after{content:"\25BE";margin-left:6px}
-  .btn.more.open{background:var(--bg);color:var(--ink);border-color:var(--line);font-weight:400}
-  .btn.more.open::after{content:"\25B4"}
+  .btn.more.acc.on{background:var(--accent);color:var(--on-accent)}
+  .btn.more.good.on{background:var(--good);color:var(--card)}
+  .btn.more.bad.on{background:var(--bad);color:var(--card)}
   .btn.more:hover{filter:brightness(1.1)}
+  .btn.more:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   footer{max-width:1180px;margin:0 auto;padding:0 20px 12px;color:var(--muted);font-size:11px;line-height:1.4}
   footer p{margin:0 0 4px}
   /* one line until opened: the disclaimers stay out of the way and barely move the results column at the bottom of the page */
@@ -231,7 +234,6 @@
   .prog .payback.bad .helpi:hover,.prog .payback.bad .helpi[aria-expanded="true"]{background:var(--bad);color:var(--card)}
   .loanhead{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:14px 0 4px;padding-top:10px;border-top:1px solid var(--line)}
   .morebar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
-  .goodhead{font-size:12px;font-weight:600;color:var(--good);text-transform:uppercase;letter-spacing:.04em;margin:12px 0 6px}
   .nofithead{font-size:12px;font-weight:600;color:var(--bad);text-transform:uppercase;letter-spacing:.04em;margin:12px 0 6px}
   .proglist{max-height:420px;overflow:auto;margin-bottom:10px}
   .wrap > div{min-width:0}
