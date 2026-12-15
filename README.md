@@ -8,12 +8,12 @@ public/app.js       the calculator code (kept out of the page so the CSP can blo
 public/theme.js     light/dark switch
 public/rates.json   market rates + FHA/VA/conventional rules and loan limits
 public/dpa.json     down payment assistance programs, requirements, lender lists, posted program rates
-public/geo.json     ZIP → county map with county loan limits, property-tax and median-family-income estimates (built by a workflow)
+public/geo.json     ZIP → county map with county loan limits, property-tax estimates and HUD income limits (built by a workflow)
 public/help.json    text and links for the ⓘ explanations
 public/_headers     security headers (incl. Content-Security-Policy); JSON never cached
 scripts/geo/        builds geo.json (build_geo.py) — run only by the "ZIP and county data" workflow
 scripts/browser-check/check.mjs   smoke test in Chromium, Firefox and WebKit
-.github/workflows/  geo-data.yml (Jan 3 and Dec 18), browser-check.yml (every push to public/)
+.github/workflows/  geo-data.yml (Jan 3, May 5, Jun 5 and Dec 18), browser-check.yml (every push to public/)
 wrangler.jsonc      static-assets config and custom domain (no Worker code)
 deploy.sh           optional manual deploy from a computer
 ```
@@ -38,7 +38,11 @@ It never changes `index.html`, `app.js`, `geo.json` or any other file.
 - Each program has its amount and terms (`amount`, `type`, `forgiveYears`, `rate`, `termYears`), eligibility (`firstTimeOnly`, `minCredit`, `loanTypes`), `status` and provenance (`verified` = checked on the agency's own site that day).
 - `loanTypes` lists only the first-mortgage types the agency allows — the page hides a program when the chosen loan type isn't in it. `loanTypesUnconfirmed: true` marks programs whose agency doesn't say; the page shows "Loan types not published — ask if … works".
 - `details`: income/price limits, max DTI, homebuyer class, buyer contribution, required first mortgage, lender rules, other requirements and source. The page shows these as tags and a "Requirements & lenders" section, and treats a program as not fitting when the buyer's income, price or DTI is over a limit.
-- `details.incomeAmiPct`: for programs whose income limit is a percentage of area median income (e.g. `115` for "≤115% AMI"; the top tier when there are several), so the page can check it without a dollar figure. It's left out when some buyers can skip the limit (targeted tracts, professions, a no-limit version of the product). The page compares the buyer's income with that % of the area's median family income from `geo.json` (`m`: Census ACS, the county or its metro area, whichever is higher; `mfiState` when no ZIP is entered). Because that's an estimate of HUD's figure, a program is ruled out only when income is more than 10% over it, and shows an orange "close — confirm" tag within 10% either way.
+- `details.incomeAmiPct`: for programs whose income limit is a percentage of area median income (e.g. `115` for "≤115% AMI"; the top tier when there are several), so the page can check it without a dollar figure. It's left out when some buyers can skip the limit (targeted tracts, professions, a no-limit version of the product). `details.incomeAmiBySize: true` when the program's limits go by household size (most HUD HOME/CDBG-funded city and county programs).
+  - The page uses HUD's income limits for the home's county (`geo.json` `hudAreas`, from HUD's Section 8 income-limits file: median family income and the 80% limits for 1–8 people). 80% programs that go by household size use HUD's own table; other percentages use the higher of pct × median (size-adjusted when `incomeAmiBySize`) and HUD's 80% figure scaled to that percentage. With HUD figures a program is ruled out when income is over the limit and gets an orange "close — confirm" tag within 3% under it.
+  - Household size comes from the "Household size" field; until it's entered, by-size programs are checked against their 8-person limit and get an orange "enter household size" tag. No ZIP (or a ZIP in another state) = an orange "enter your ZIP to check" tag, never a hidden program.
+  - If a county has no HUD figure, the page falls back to the Census median-family-income estimate (`m`) and rules a program out only when income is more than 10% over it.
+- Orange "can't tell yet" tags (never hidden): `details.incomeLimitUnknown` (an income limit applies but no figure is published), `details.priceLimitUnknown` (same for price), `tractBased: true` (lender grants that depend on the home's census tract), `loanTypesUnconfirmed`. The weekly refresh replaces these with real numbers as agencies publish them.
 - Programs the buyer's numbers rule out (income, price or DTI over a limit, credit too low, first-time only, paused) move out of the main list into "Show N programs you don't qualify for", each with a red line saying why. A chosen program that stops fitting stays selected but gets a red flag in the "Using" bar and in the results alerts.
 - `details.lenderList` points to a top-level `lenderLists` entry (the agency's participating-lender list: `url`, `asOf`, `names` or `null` when the agency only offers a search); `details.agencyRates` holds the agency's posted rate for the program by loan type, with its date. Posted rates more than 21 days old aren't used.
 
