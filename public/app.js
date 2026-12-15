@@ -394,6 +394,7 @@
       .map(x => x.p);
   }
   let dpaBestId = null;
+  let dpaLastSelId = null;          // program chosen at the last render, so a new choice can jump to the top
   let dpaShowOtherTypes = false;   // programs for other loan types stay hidden unless the user asks to see them
   let dpaShowNoFit = false;        // programs the buyer's numbers rule out (income, price, DTI, credit, first-time, paused) likewise
   const forType = p => (p.loanTypes || ['fha','va','conv','usda']).includes(loanType);
@@ -418,7 +419,7 @@
     const usable = p.status!=='paused' && p.status!=='upcoming' && amt != null;
     const sel = dpaSel && dpaSel.id===p.id;
     const why = forType(p) ? fitReasons(p) : [];
-    return `<div class="prog ${sel?'sel':''} ${progFit(p).fits?'':'dim'}">
+    return `<div class="prog ${sel?'sel':''} ${progFit(p).fits?'':'dim'}" data-prog="${p.id}">
       ${why.length ? `<div class="nofit"><b>${sel ? 'You likely don’t qualify' : 'Doesn’t fit your numbers'}:</b> ${why.join('; ')}.</div>` : ''}
       <div class="top"><div><div class="nm">${p.name}</div><div class="ag">${p.agency}</div></div>
         <div class="act"><a href="${p.url}" target="_blank" rel="noopener">Details</a>${usable ? `<button class="btn sm ${sel?'':'primary'}" data-use="${p.id}">${sel?'Using':'Use'}</button>` : ''}</div></div>
@@ -449,7 +450,10 @@
       // the chosen program always stays in the main list (with its red flag) so it can't vanish from under the user
       const shown = typeOk.filter(p => isSel(p) || !forType(p) || progFit(p).fits);
       const noFit = typeOk.filter(p => !isSel(p) && forType(p) && !progFit(p).fits);
-      const help = shown.filter(p => !isLoanOnly(p)), loans = shown.filter(isLoanOnly);
+      // the chosen program leads the list; everything else follows in best-fit order (next best, then the rest)
+      const pinned = shown.filter(isSel), rest = shown.filter(p => !isSel(p));
+      const help = rest.filter(p => !isLoanOnly(p)), loans = rest.filter(isLoanOnly);
+      const nHelp = help.length + pinned.filter(p => !isLoanOnly(p)).length;
       const lt = LT_LBL[loanType];
       const open = [...local, ...st.programs].filter(p => forType(p) && p.status!=='paused' && p.status!=='upcoming');
       const fitting = [...local, ...st.programs, ...natOther].filter(p => progFit(p).fits && !isLoanOnly(p));
@@ -460,13 +464,23 @@
       const hasLocalOpts = Object.keys(st.local||{}).length && !area;
       const noFitBtn = noFit.length ? `<button type="button" class="btn sm" id="dpaNoFit" style="margin:0 8px 10px 0">${dpaShowNoFit ? `Hide programs you don't qualify for` : `Show ${noFit.length} program${noFit.length>1?'s':''} you don't qualify for`}</button>` : '';
       const toggle = otherTypes.length ? `<button type="button" class="btn sm" id="dpaOtherTypes" style="margin:0 0 10px">${dpaShowOtherTypes ? `Hide programs for other loan types` : `Show ${otherTypes.length} program${otherTypes.length>1?'s':''} for other loan types`}</button>` : '';
+      // The program list re-renders on every recalculation. A newly chosen program jumps to the top with the list scrolled
+      // to it; after that its card holds its spot as the numbers change. With none chosen, the list keeps its scroll position.
       const pl = $('dpaAvail').querySelector('.proglist'), keepScroll = pl ? pl.scrollTop : 0;
-      $('dpaAvail').innerHTML = `<div class="avail">${help.length ? `<b>${help.length} program${help.length>1?'s':''}</b> you may qualify for` : `<b>No assistance programs</b> fit your numbers`} in ${where} for ${lt} loans.${noFit.length ? ` ${noFit.length} more ${noFit.length>1?'don’t':'doesn’t'} fit what you entered — tap the button below to see why.` : ''}${hasLocalOpts ? ' Pick your city or county to add local programs.' : ''}<div class="hint" style="margin-top:2px">Best value for your numbers first. Green tags mean you meet that rule; orange means the program hasn't published the number, so ask; red means you don't meet it. Open "Requirements &amp; lenders" for the full rules. Changing the loan type at the top changes the list.</div></div>
-        <div class="proglist">${help.length ? sortByFit(help).map(p => progCard(p, scope.get(p.id))).join('') : `<div class="hint">No assistance programs here fit the numbers you entered${noFit.length ? ' — see why below' : ''}.</div>`}${loans.length ? `<div class="loanhead">Down payment loans — not based on income</div><div class="hint" style="margin:-2px 0 8px">These lend you the down payment as a second loan with its own monthly payment. Anyone can apply whatever their income, so they aren't help so much as extra borrowing. Check the programs above first.</div>` + sortByFit(loans).map(p => progCard(p, scope.get(p.id))).join('') : ''}${dpaShowNoFit && noFit.length ? `<div class="nofithead">Don't fit your numbers (${noFit.length})</div>` + sortByFit(noFit).map(p => progCard(p, scope.get(p.id))).join('') : ''}</div>
+      const selCard = l => dpaSel && l ? l.querySelector(`.prog[data-prog="${window.CSS && CSS.escape ? CSS.escape(dpaSel.id) : dpaSel.id}"]`) : null;
+      const oc = selCard(pl), anchor = oc ? oc.getBoundingClientRect().top - pl.getBoundingClientRect().top : null;
+      $('dpaAvail').innerHTML = `<div class="avail">${nHelp ? `<b>${nHelp} program${nHelp>1?'s':''}</b> you may qualify for` : `<b>No assistance programs</b> fit your numbers`} in ${where} for ${lt} loans.${noFit.length ? ` ${noFit.length} more ${noFit.length>1?'don’t':'doesn’t'} fit what you entered — tap the button below to see why.` : ''}${hasLocalOpts ? ' Pick your city or county to add local programs.' : ''}<div class="hint" style="margin-top:2px">${pinned.length ? 'The program you chose is first, then the best value for your numbers.' : 'Best value for your numbers first.'} Green tags mean you meet that rule; orange means the program hasn't published the number, so ask; red means you don't meet it. Open "Requirements &amp; lenders" for the full rules. Changing the loan type at the top changes the list.</div></div>
+        <div class="proglist">${pinned.map(p => progCard(p, scope.get(p.id))).join('')}${help.length || pinned.length ? sortByFit(help).map(p => progCard(p, scope.get(p.id))).join('') : `<div class="hint">No assistance programs here fit the numbers you entered${noFit.length ? ' — see why below' : ''}.</div>`}${loans.length ? `<div class="loanhead">Down payment loans — not based on income</div><div class="hint" style="margin:-2px 0 8px">These lend you the down payment as a second loan with its own monthly payment. Anyone can apply whatever their income, so they aren't help so much as extra borrowing. Check the programs above first.</div>` + sortByFit(loans).map(p => progCard(p, scope.get(p.id))).join('') : ''}${dpaShowNoFit && noFit.length ? `<div class="nofithead">Don't fit your numbers (${noFit.length})</div>` + sortByFit(noFit).map(p => progCard(p, scope.get(p.id))).join('') : ''}</div>
         ${noFitBtn}${toggle}`;
       if ($('dpaNoFit')) $('dpaNoFit').onclick = () => { dpaShowNoFit = !dpaShowNoFit; renderDpa(); };
       if ($('dpaOtherTypes')) $('dpaOtherTypes').onclick = () => { dpaShowOtherTypes = !dpaShowOtherTypes; renderDpa(); };
-      const npl = $('dpaAvail').querySelector('.proglist'); if (npl) npl.scrollTop = keepScroll;
+      const npl = $('dpaAvail').querySelector('.proglist'), nc = selCard(npl);
+      if (nc){
+        const off = nc.getBoundingClientRect().top - npl.getBoundingClientRect().top;   // fresh list, so scrollTop is 0 here
+        if (anchor != null && dpaSel.id === dpaLastSelId) npl.scrollTop = off - anchor;
+        else npl.scrollTop = 0;     // newly chosen (Use button or Program menu): it's now first, so show the top of the list
+      } else if (npl) npl.scrollTop = dpaLastSelId ? 0 : keepScroll;   // choice just cleared: back to the best fit at the top
+      dpaLastSelId = dpaSel ? dpaSel.id : null;
     }
     $('dpaAvail').querySelectorAll('[data-use]').forEach(b => b.onclick = () => useProgram(b.dataset.use));
     if (dpaSel){
