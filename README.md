@@ -10,9 +10,12 @@ public/rates.json   market rates + FHA/VA/conventional rules and loan limits
 public/dpa.json     down payment assistance programs, requirements, lender lists, posted program rates
 public/geo.json     ZIP → county map with county loan limits, property-tax estimates and HUD income limits (built by a workflow)
 public/help.json    text and links for the ⓘ explanations
+public/vendor/pdfjs-6.5.438/   pdf.js (Mozilla, Apache-2.0, legacy build + image-decoder wasm) for the quote reader — loaded only when someone adds a PDF
+public/vendor/tesseract-7.0.0/ Tesseract OCR (tesseract.js 7, Apache-2.0; English best_int model) — loaded only for screenshots, photos and scans
 public/_headers     security headers (incl. Content-Security-Policy); JSON never cached
 scripts/geo/        builds geo.json (build_geo.py) — run only by the "ZIP and county data" workflow
 scripts/browser-check/check.mjs   smoke test in Chromium, Firefox and WebKit
+scripts/quotes/     test.mjs + samples.json — checks the quote reader against sample Loan Estimates and lender texts
 .github/workflows/  geo-data.yml (Jan 3, May 5, Jun 5 and Dec 18), browser-check.yml (every push to public/)
 wrangler.jsonc      static-assets config and custom domain (no Worker code)
 deploy.sh           optional manual deploy from a computer
@@ -53,9 +56,23 @@ It never changes `index.html`, `app.js`, `geo.json` or any other file.
 ## Lender pre-approval
 An optional card under Down payment assistance. Picking an assistance program there selects it in the assistance list too, fills in the approved amount, turns Lender into a dropdown of that program's participating lenders, and fills Rate with the agency's posted rate. Anything the buyer types (their approved amount, rate, points, closing costs from the Loan Estimate) replaces the estimates; unchecking the box puts the market estimates back. A quoted rate is treated as already including its points.
 
+## Compare lender quotes
+An optional card under Lender pre-approval. Buyers add Loan Estimate PDFs, screenshots, photos or scans (button, drag-and-drop, or pasting an image), paste a lender's email or text, or type a quote in; up to 6 sit side by side with the best figure in each row in green, plus "Lender fees after credits" and "Interest + lender fees, first 5 years" (interest over 60 months + origination charges − lender credits). "Use this quote" copies rate, points, loan type, lender and section J closing costs into Lender pre-approval (minus a financed FHA upfront MIP / VA funding fee, which the calculator adds itself).
+
+**Privacy — nothing leaves the browser.** PDFs are opened with pdf.js served from `vendor/` (lazy-loaded with `import()`; `isEvalSupported:false`, no fonts). Pictures, and PDFs with no text layer (scans; up to 4 pages drawn at 2.5×), go through Tesseract, also from `vendor/`: about 4.5 MB on first use (engine ~1.5 MB compressed + 2.9 MB English model), then browser-cached; the worker is terminated after each batch to free its memory. Tesseract is set to `cacheMethod:'none'` (no IndexedDB copy) and `workerBlobURL:false` (worker loads from `vendor/`, so `worker-src 'self'` holds). WebAssembly needs `'wasm-unsafe-eval'` in `script-src`; that only allows compiling wasm and doesn't loosen where data can go. The parser keeps only numbers and the lender name. Quotes live in page memory only — never localStorage — so a reload clears them; the page warns before unloading and won't auto-reload for a new version while quotes are open. The file input has no `id` on purpose (inputs with ids are saved). The CSP's `connect-src 'self'`, `img-src 'self'` and `form-action 'none'` are what make "never uploaded" checkable; keep them. The ⓘ "How you can check" (help.json `quotesPrivacy`) tells buyers how to confirm it in their browser's Network tab.
+
+**What it reads.** PDFs of the CFPB Loan Estimate (and Closing Disclosure), screenshots/photos/scans of them or of a lender's message, and free text: "Rate 6.625% (APR 6.81%)", "0.5 points", "lender credit $1,000", "cash to close ~$18,900", and lists of rate options one per line (each becomes its own quote). Several screenshots added at once are read together first, so the 3 pages of one Loan Estimate become one quote. OCR'd money gets light clean-up (`S1,802` → `$1,802`, `$162.000` → `$162,000`), and the table warns when the loan amount, rate and monthly P&I don't agree (a likely misread digit). iPhone HEIC photos open only in Safari; elsewhere the buyer is asked for a screenshot or JPEG. Loan type comes from the form's checkbox when the PDF's checkbox is real text; otherwise the box is orange and the buyer picks.
+
+**Tests.** `node scripts/quotes/test.mjs` (no dependencies). To see what a real Loan Estimate reads as: `npm i pdfjs-dist && node scripts/quotes/test.mjs path/to/le.pdf` (`SHOW_TEXT=1` prints the extracted text). Add any misread sample (with personal details removed) to `samples.json`.
+
+**Upgrading pdf.js / Tesseract.** pdf.js: copy `node_modules/pdfjs-dist/legacy/build/pdf.min.mjs`, `pdf.worker.min.mjs` and `wasm/{jbig2,openjpeg,qcms_bg}.wasm` into a new `public/vendor/pdfjs-<version>/`, update `PDFJS_DIR`. Tesseract: copy `tesseract.js/dist/{tesseract.esm.min.js,worker.min.js}`, `tesseract.js-core/tesseract-core-{lstm,simd-lstm,relaxedsimd-lstm}.wasm.js` (into `core/`) and `@tesseract.js-data/eng/4.0.0_best_int/eng.traineddata.gz` (into `lang/`) into a new `public/vendor/tesseract-<version>/`, update `OCR_DIR` and the `_headers` lang rule. Delete the old folder and keep the licenses. The folder is cached as immutable, so never change files inside an existing one.
+
+Section J already includes points, so when both pre-approval Closing costs and Points are filled in, the calculator subtracts the points from J before adding them back on their own line (counted once).
+
 ## Caching
 - `index.html`: Cloudflare's default `Cache-Control: public, max-age=0, must-revalidate`, so a deploy shows up on the next visit.
 - `app.js` and `theme.js` are loaded with a content version (`app.js?v=<first 10 characters of its sha256>`) and must revalidate — **after editing `app.js` or `theme.js`, update its `?v=` in `index.html`**.
+- `vendor/*`: cached for a year as immutable (the folder name carries the pdf.js version).
 - `*.json`: `Cache-Control: no-cache` from `public/_headers`, and the page also fetches them with `cache: 'no-store'` — rates and programs are always the latest deployed copy.
 
 Check the live headers:

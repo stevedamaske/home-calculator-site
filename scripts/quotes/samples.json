@@ -1,0 +1,143 @@
+[
+ {
+  "name": "Loan Estimate, conventional (CFPB sample numbers, page 2 in two columns)",
+  "text": "FICUS BANK\n4321 Random Boulevard • Somecity, ST 12340\nLoan Estimate\nDATE ISSUED  2/15/2013  LOAN TERM  30 years\nAPPLICANTS  Michael Jones and Mary Stone  PURPOSE  Purchase\n123 Anywhere Street  PRODUCT  Fixed Rate\nPROPERTY  456 Somewhere Avenue  LOAN TYPE  n Conventional n FHA n VA\nSALE PRICE  $180,000  LOAN ID #  123456789\nRATE LOCK  NO x YES, until 4/16/2013 at 5:00 p.m. EDT\nLoan Terms  Can this amount increase after closing?\nLoan Amount  $162,000  NO\nInterest Rate  3.875%  NO\nMonthly Principal & Interest  $761.78  NO\nSee Projected Payments below for your\nEstimated Total Monthly Payment\nProjected Payments\nPayment Calculation  Years 1-7  Years 8-30\nPrincipal & Interest  $761.78  $761.78\nMortgage Insurance  + 82  + —\nEstimated Escrow  + 206  + 206\nAmount can increase over time\nEstimated Total  $1,050  $968\nMonthly Payment\nCosts at Closing\nEstimated Closing Costs  $8,054  Includes $5,672 in Loan Costs + $2,382 in Other Costs – $0\nin Lender Credits. See page 2 for details.\nEstimated Cash to Close  $16,054  Includes Closing Costs. See Calculating Cash to Close on page 2 for details.\n\f\nClosing Cost Details\nLoan Costs  Other Costs\nA. Origination Charges  $1,802  E. Taxes and Other Government Fees  $85\n0.25 % of Loan Amount (Points)  $405  Recording Fees and Other Taxes  $85\nApplication Fee  $300  F. Prepaids  $867\nUnderwriting Fee  $1,097  Homeowner's Insurance Premium (6 months)  $605\nB. Services You Cannot Shop For  $672  G. Initial Escrow Payment at Closing  $413\nAppraisal Fee  $405  H. Other  $1,017\nCredit Report Fee  $30  I. TOTAL OTHER COSTS (E + F + G + H)  $2,382\nC. Services You Can Shop For  $3,198  J. TOTAL CLOSING COSTS  $8,054\nPest Inspection Fee  $135  D + I  $8,054\nTitle – Settlement Agent Fee  $502  Lender Credits  $0\nD. TOTAL LOAN COSTS (A + B + C)  $5,672  Calculating Cash to Close\nTotal Closing Costs (J)  $8,054\nDown Payment/Funds from Borrower  $18,000\nDeposit  –$10,000\nEstimated Cash to Close  $16,054\n\f\nAdditional Information About This Loan\nLENDER  Ficus Bank  MORTGAGE BROKER\nNMLS/__ LICENSE ID  NMLS/__ LICENSE ID\nLOAN OFFICER  Joe Smith  LOAN OFFICER\nPHONE  123-456-7890  PHONE\nComparisons\nIn 5 Years  $56,582  Total you will have paid in principal, interest, mortgage insurance, and loan costs.\n$15,773  Principal you will have paid off.\nAnnual Percentage Rate (APR)  4.274%\nTotal Interest Percentage (TIP)  69.45%",
+  "expect": [
+   {
+    "kind": "le",
+    "lender": "Ficus Bank",
+    "amount": 162000,
+    "rate": 3.875,
+    "apr": 4.274,
+    "ptsPct": 0.25,
+    "ptsAmt": 405,
+    "A": 1802,
+    "credits": 0,
+    "J": 8054,
+    "ctc": 16054,
+    "pi": 761.78,
+    "total": 1050,
+    "term": 30,
+    "issued": "2/15/2013",
+    "lock": "4/16/2013"
+   }
+  ]
+ },
+ {
+  "name": "Loan Estimate, FHA with lender credit and upfront MIP",
+  "text": "RIVERBEND MORTGAGE LLC\n4321 Random Boulevard • Somecity, ST 12340\nLoan Estimate\nDATE ISSUED  12/02/2026  LOAN TERM  30 years\nAPPLICANTS  Michael Jones and Mary Stone  PURPOSE  Purchase\n123 Anywhere Street  PRODUCT  Fixed Rate\nPROPERTY  456 Somewhere Avenue  LOAN TYPE  n Conventional nx FHA n VA\nSALE PRICE  $289,900  LOAN ID #  123456789\nRATE LOCK  NO x YES, until 12/30/2026\nLoan Terms  Can this amount increase after closing?\nLoan Amount  $283,925  NO\nInterest Rate  6.25%  NO\nMonthly Principal & Interest  $1,748.18  NO\nSee Projected Payments below for your\nEstimated Total Monthly Payment\nProjected Payments\nPayment Calculation  Years 1-7  Years 8-30\nPrincipal & Interest  $1,748.18  $1,748.18\nMortgage Insurance  + 118  + —\nEstimated Escrow  + 206  + 206\nAmount can increase over time\nEstimated Total  $2,312  $968\nMonthly Payment\nCosts at Closing\nEstimated Closing Costs  $11,340  Includes $8,110 in Loan Costs + $4,730 in Other Costs – $1,500\nin Lender Credits. See page 2 for details.\nEstimated Cash to Close  $21,840  Includes Closing Costs. See Calculating Cash to Close on page 2 for details.\n\f\nClosing Cost Details\nLoan Costs  Other Costs\nA. Origination Charges  $1,195  E. Taxes and Other Government Fees  $85\n0 % of Loan Amount (Points)  Recording Fees and Other Taxes  $85\nApplication Fee  $300  F. Prepaids  $867\nUnderwriting Fee  $1,097  Homeowner's Insurance Premium (6 months)  $605\nB. Services You Cannot Shop For  $5,477  G. Initial Escrow Payment at Closing  $413\nAppraisal Fee  $405  H. Other  $1,017\nCredit Report Fee  $30  I. TOTAL OTHER COSTS (E + F + G + H)  $4,730\nUpfront Mortgage Insurance Premium  $4,895  J. TOTAL CLOSING COSTS  $11,340\nC. Services You Can Shop For  $3,198  D + I  $12,840\nPest Inspection Fee  $135  Lender Credits  –$1,500\nTitle – Settlement Agent Fee  $502  Calculating Cash to Close\nD. TOTAL LOAN COSTS (A + B + C)  $8,110  Total Closing Costs (J)  $11,340\nDown Payment/Funds from Borrower  $18,000\nDeposit  –$10,000\nEstimated Cash to Close  $21,840\n\f\nAdditional Information About This Loan\nLENDER  Riverbend Mortgage LLC  MORTGAGE BROKER\nNMLS/__ LICENSE ID  NMLS/__ LICENSE ID\nLOAN OFFICER  Joe Smith  LOAN OFFICER\nPHONE  123-456-7890  PHONE\nComparisons\nIn 5 Years  $118,402  Total you will have paid in principal, interest, mortgage insurance, and loan costs.\n$15,773  Principal you will have paid off.\nAnnual Percentage Rate (APR)  7.012%\nTotal Interest Percentage (TIP)  69.45%",
+  "expect": [
+   {
+    "kind": "le",
+    "lender": "Riverbend Mortgage LLC",
+    "type": "fha",
+    "amount": 283925,
+    "rate": 6.25,
+    "apr": 7.012,
+    "ptsPct": 0,
+    "A": 1195,
+    "credits": 1500,
+    "J": 11340,
+    "ctc": 21840,
+    "ufmip": 4895
+   }
+  ]
+ },
+ {
+  "name": "Lender email",
+  "text": "Hi Steve,\n\nThanks for the call. Here's your quote for 123 Main St:\n\nLoan program: 30 Year Fixed Conventional\nPurchase price: $350,000\nLoan amount: $332,500\nRate: 6.625% (APR 6.812%)\nDiscount points: 0.5 ($1,662.50)\nLender fees: $1,495\nEstimated closing costs: $9,850\nEstimated cash to close: $27,350\nPrincipal & interest: $2,129.04\nEst. total monthly payment (PITI + PMI): $2,688\n\nRate locked until 01/09/2027.\n\nThanks,\nDana Ruiz\nSunrise Home Lending | NMLS 123456",
+  "expect": [
+   {
+    "lender": "Sunrise Home Lending",
+    "type": "conv",
+    "amount": 332500,
+    "rate": 6.625,
+    "apr": 6.812,
+    "ptsPct": 0.5,
+    "ptsAmt": 1662.5,
+    "A": 1495,
+    "J": 9850,
+    "ctc": 27350,
+    "pi": 2129.04,
+    "total": 2688,
+    "lock": "01/09/2027"
+   }
+  ]
+ },
+ {
+  "name": "One-line text, no % on APR",
+  "text": "fha 30yr quote: 6.125% w/ no points, apr 6.98. lender credit $1,000. total closing costs about $8,400, cash to close ~$18,900. p&i $1,822",
+  "expect": [
+   {
+    "type": "fha",
+    "rate": 6.125,
+    "apr": 6.98,
+    "ptsPct": 0,
+    "credits": 1000,
+    "J": 8400,
+    "ctc": 18900,
+    "pi": 1822
+   }
+  ]
+ },
+ {
+  "name": "Several rate options, one per line",
+  "text": "Lender: Bayside Credit Union\nFHA 30 yr fixed, loan amount $289,500\nOptions:\n6.000% - 1.25 points ($3,619) - APR 6.91%\n6.250% - 0.25 points - APR 7.02%\n6.500% - $1,200 lender credit - APR 7.15%\nClosing costs before points/credits approx $9,100",
+  "expect": [
+   {
+    "lender": "Bayside Credit Union",
+    "type": "fha",
+    "amount": 289500,
+    "rate": 6,
+    "apr": 6.91,
+    "ptsPct": 1.25,
+    "ptsAmt": 3619
+   },
+   {
+    "rate": 6.25,
+    "apr": 7.02,
+    "ptsPct": 0.25
+   },
+   {
+    "rate": 6.5,
+    "apr": 7.15,
+    "ptsPct": 0,
+    "credits": 1200
+   }
+  ]
+ },
+ {
+  "name": "Text message",
+  "text": "Your rate is 6.75% with 0 pts. Lender fees $1,195. Cash needed at closing $16,240. Payment $2,310/mo w taxes & ins. -Mike @ Keystone Mortgage",
+  "expect": [
+   {
+    "lender": "Keystone Mortgage",
+    "rate": 6.75,
+    "ptsPct": 0,
+    "A": 1195,
+    "ctc": 16240,
+    "total": 2310
+   }
+  ]
+ },
+ {
+  "name": "Not a quote",
+  "text": "Thanks for reaching out! I'll send numbers tomorrow.",
+  "expect": []
+ },
+ {
+  "name": "Text recognition slips: S for $, period for comma",
+  "ocr": true,
+  "text": "Lender: Harbor Point Mortgage\nLoan Amount S162.000\nInterest Rate 6.875%\nA. Origination Charges S1,802\nLender Credits -$1.250\nJ. TOTAL CLOSING COSTS $8.054",
+  "expect": [
+   {
+    "lender": "Harbor Point Mortgage",
+    "amount": 162000,
+    "rate": 6.875,
+    "A": 1802,
+    "credits": 1250,
+    "J": 8054
+   }
+  ]
+ }
+]

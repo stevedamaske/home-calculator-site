@@ -319,7 +319,7 @@
     },
     "preCC": {
       "title": "Closing costs",
-      "text": "\"Total Closing Costs\" from section J on page 2 of your Loan Estimate. It replaces the itemized estimate. Section J already subtracts lender credits, so don't enter them again under Seller / lender credits. If it includes an FHA upfront MIP or VA funding fee you're rolling into the loan, take that out — the calculator adds those separately.",
+      "text": "\"Total Closing Costs\" from section J on page 2 of your Loan Estimate. It replaces the itemized estimate. Section J already includes your points and subtracts lender credits; the calculator counts the points only once, so don't enter credits again under Seller / lender credits. If it includes an FHA upfront MIP or VA funding fee you're rolling into the loan, take that out — the calculator adds those separately.",
       "link": {
         "label": "CFPB: Loan Estimate explained",
         "url": "https://www.consumerfinance.gov/owning-a-home/loan-estimate/"
@@ -367,6 +367,22 @@
       "link": {
         "label": "CFPB: compare loan types",
         "url": "https://www.consumerfinance.gov/owning-a-home/loan-options/"
+      }
+    },
+    "quotes": {
+      "title": "Compare lender quotes",
+      "text": "Line up the Loan Estimates or quotes you got from different lenders. Add a Loan Estimate PDF, a screenshot or photo of a quote, a scanned page, or paste the lender's email or text. Every lender has to use the same 3-page Loan Estimate form, so its numbers compare directly. After it's read, check each box against the original and fix anything that's wrong; orange boxes couldn't be read. Screenshots, photos and scans are read with text recognition, which can misread a digit, so check those numbers closely. Green marks the best figure in each row. “Interest + lender fees, first 5 years” is our estimate of what each loan costs you over 5 years: the interest you'd pay plus the lender's origination charges (points included), minus lender credits. It leaves out title, taxes, insurance and escrow, which don't depend on the lender. “Use this quote” copies its rate, points, loan type, lender and closing costs into Lender pre-approval so the rest of the calculator uses them. Compare quotes from the same day if you can, since rates change daily.",
+      "link": {
+        "label": "CFPB: understanding your Loan Estimate",
+        "url": "https://www.consumerfinance.gov/owning-a-home/loan-estimate/"
+      }
+    },
+    "quotesPrivacy": {
+      "title": "How you can check",
+      "text": "Your files are opened by code running in your own browser, served by this site itself: pdf.js, Mozilla's open-source PDF reader, and Tesseract, an open-source text-recognition engine for screenshots, photos and scans. The site is only static files. It has no upload form and no server code that could receive anything, and its Content-Security-Policy tells your browser to block any connection to another site. To see this yourself, open your browser's developer tools (F12, or right-click and choose Inspect), go to the Network tab, then add a Loan Estimate or screenshot. The first time, you'll see the readers load from this site; your file is never sent. Quotes stay only in this page's memory and aren't saved in your browser, so reloading clears them. Only the numbers are kept; names, addresses and loan numbers on the form aren't. If you press “Use this quote”, its rate, points, lender name and closing costs go into Lender pre-approval, which is saved in this browser like anything else you type and cleared after 48 hours.",
+      "link": {
+        "label": "Site source code (GitHub)",
+        "url": "https://github.com/stevedamaske/home-calculator-site"
       }
     }
   }
