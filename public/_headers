@@ -3,7 +3,7 @@
   Referrer-Policy: no-referrer
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
 
 # HTML: same caching as Cloudflare's default, plus no-transform so the edge
 # doesn't inject its inline bot-detection script (blocked by the CSP anyway).
@@ -22,3 +22,11 @@
 
 /*.svg
   Cache-Control: public, max-age=0, must-revalidate
+
+# pdf.js and Tesseract for the quote reader: each folder name carries the version, so a copy never changes
+/vendor/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Tesseract unzips the language model itself, so serve the .gz as plain bytes
+/vendor/tesseract-7.0.0/lang/*
+  Content-Type: application/octet-stream
