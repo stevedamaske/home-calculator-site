@@ -24,7 +24,7 @@ deploy.sh           optional manual deploy from a computer
 ## How it deploys
 Cloudflare Workers Builds is connected to this repo. Every push to `main` deploys automatically to itoowouldlikeahouse.com — nothing to run locally. `www.itoowouldlikeahouse.com` redirects to the bare domain (a proxied DNS record plus a Cloudflare Redirect Rule, set up in the Cloudflare dashboard, not in this repo).
 
-There is also a copy of the calculator as a private Claude artifact. It's a single-file version of the page (the script inlined) that loads the same four data files; page changes are made to both copies.
+There is also a copy of the calculator as a private Claude artifact. It's a single-file version of the page (the script inlined) that loads the same four data files; page changes are made to both copies. One exception: the artifact copy's "Compare lender quotes" card takes pasted and typed-in quotes only — it doesn't carry `vendor/` (pdf.js, Tesseract), so it points buyers to the site for PDFs and screenshots, and its inline script replaces `addFiles` with that message.
 
 ## Data refresh
 A scheduled Claude task runs once a week — Fridays at 5:15 PM ET, or Thursday in a holiday week (after Mortgage News Daily's ~4 PM daily index). It:
