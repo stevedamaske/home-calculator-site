@@ -14,7 +14,8 @@ let fails = 0;
 for (const c of JSON.parse(readFileSync(here('samples.json'), 'utf8'))){
   const got = QP.parse(c.text, { ocr: !!c.ocr }), bad = [];
   if (got.length !== c.expect.length) bad.push(`expected ${c.expect.length} quote(s), got ${got.length}`);
-  c.expect.forEach((e, i) => Object.entries(e).forEach(([k, v]) => { const g = got[i] && got[i][k]; if (g !== v) bad.push(`#${i + 1} ${k}: expected ${JSON.stringify(v)}, got ${JSON.stringify(g)}`); }));
+  c.expect.forEach((e, i) => Object.entries(e).forEach(([k, v]) => { const g = got[i] ? (got[i][k] === undefined ? null : got[i][k]) : undefined; if (g !== v) bad.push(`#${i + 1} ${k}: expected ${JSON.stringify(v)}, got ${JSON.stringify(g)}`); }));
+  if (c.preapproval){ const pa = QP.preapproval(c.text) || {}; Object.entries(c.preapproval).forEach(([k, v]) => { if (pa[k] !== v) bad.push(`pre-approval ${k}: expected ${JSON.stringify(v)}, got ${JSON.stringify(pa[k])}`); }); }
   console.log((bad.length ? 'FAIL ' : 'ok   ') + c.name + (bad.length ? '\n       ' + bad.join('\n       ') : ''));
   fails += bad.length ? 1 : 0;
 }

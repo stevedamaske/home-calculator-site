@@ -767,7 +767,7 @@
   $('resetItems').addEventListener('click', () => { ITEMS = freshItems(); calc(); });
 
   // ---------- help popovers (tap the ⓘ next to a label) ----------
-  const HELP_FALLBACK = {"updatedAt":"2026-11-20","items":{"dpaBest":{"title":"Best fit","text":"Programs whose rules you meet, based on what you entered: income, home price and debt-to-income within the limits we can check, your credit score at or above the minimum, the first-time-buyer rule, and the loan type picked at the top. They're sorted by how much they're worth on this home, so the best value comes first. Orange tags mark rules a program hasn't published, so ask. Meeting the rules here isn't approval: the program and a participating lender make the final call.","link":{"label":"HUD: find a free housing counselor","url":"https://www.hud.gov/helping-americans/buying-a-home"}},"dpaGood":{"title":"Possible good fit","text":"Programs whose rules you meet except one: they don't take the loan type picked at the top (FHA, conventional or VA). If another loan type could work for you, switch it at the top to see these in Best fit, along with that loan's payment and costs. A lender can tell you which loan types you qualify for.","link":{"label":"CFPB: compare loan types","url":"https://www.consumerfinance.gov/owning-a-home/loan-options/"}},"dpaNoFit":{"title":"Doesn't work for you","text":"These programs have a rule your numbers don't meet right now, based on what you entered: income, home price or debt-to-income over the program's limit, a credit score under its minimum, a first-time-buyer or government-employee rule, a loan type it doesn't take, or the program being paused. Each card says in red which rule. This isn't a final answer: agencies count income and household size in their own ways, and limits change, so if one is close, call the program or a HUD-approved housing counselor to check. Change your numbers above and a program moves to the tab that fits.","link":{"label":"HUD: find a free housing counselor","url":"https://www.hud.gov/helping-americans/buying-a-home"}},"payGrant":{"title":"Grant","text":"Money toward your down payment or closing costs that you never pay back, as long as you follow the program's rules (for example, living in the home as your main residence). Some programs or lenders report a grant as income, so ask whether it's taxable.","link":{"label":"HUD: buying a home & free housing counselors","url":"https://www.hud.gov/helping-americans/buying-a-home"}},"payForgivable":{"title":"Forgivable loan","text":"It's recorded as a second loan on the home, but it's forgiven over time if you keep living there and stay current on your mortgage. If you sell, refinance or move out before the forgiveness period ends, you may have to repay some or all of it, so it fits best if you plan to stay.","link":{"label":"HUD: buying a home & free housing counselors","url":"https://www.hud.gov/helping-americans/buying-a-home"}},"payDeferred":{"title":"Deferred loan","text":"A second loan with no monthly payment. You repay it in one lump sum when you sell, refinance or pay off your first mortgage, usually out of the sale money. Most charge no interest, so you owe back what you borrowed; if a program charges interest, the amount you owe grows every year. A few instead take a share of your home's increase in value — check the program's notes.","link":{"label":"HUD: buying a home & free housing counselors","url":"https://www.hud.gov/helping-americans/buying-a-home"}},"payRepay":{"title":"Repayable loan","text":"A second loan with its own monthly payment on top of your mortgage until it's paid off. Lenders count that payment in your debt-to-income ratio, which can lower how much house you qualify for. Red means its rate is at or above your mortgage rate, so it costs more than your mortgage itself; orange means a low or 0% rate. A HUD-approved housing counselor can compare your options for free.","link":{"label":"HUD: buying a home & free housing counselors","url":"https://www.hud.gov/helping-americans/buying-a-home"}},"hhSize":{"title":"Household size","text":"Everyone who will live in the home, children included. Most down payment assistance programs set their income limit by household size and count the income of every adult who will live there, not only the people on the loan. It starts at 1 person; change it if more people will live with you. It's used only to check those limits.","link":{"label":"HUD: income limits","url":"https://www.huduser.gov/portal/datasets/il.html"}},"price":{"title":"Purchase price","text":"The price you and the seller agree on. Down payment percentages, many closing costs and the property-tax estimate are based on it."},"appraisal":{"title":"Appraised value","text":"The lender's independent estimate of what the home is worth. Loans are based on the lower of price and appraised value, so if the appraisal comes in low you cover the gap in cash or renegotiate.","link":{"label":"CFPB home loan toolkit","url":"https://files.consumerfinance.gov/f/documents/cfpb_your-home-loan-toolkit_print_2026-08.pdf"}},"rate":{"title":"Interest rate","text":"Pre-filled with today's market average for each loan type. Your actual rate depends on your credit, down payment, points and lender — type the rate from your Loan Estimate to override it.","link":{"label":"Mortgage News Daily rates","url":"https://www.mortgagenewsdaily.com/mortgage-rates"}},"term":{"title":"Loan term","text":"How long you'll take to repay. A 15-year loan has a higher monthly payment but usually a lower rate and far less total interest than a 30-year loan."},"credit":{"title":"Credit score","text":"Sets the FHA minimum down payment (3.5% at 580+, 10% at 500–579), conventional eligibility (generally 620+) and estimated PMI pricing. Lenders may set higher minimums."},"fhaLimit":{"title":"County FHA loan limit","text":"The largest base loan FHA will insure in your county. Look it up and enter it to get a warning if your loan is over.","link":{"label":"HUD loan limit lookup","url":"https://entp.hud.gov/idapp/html/hicostlook.cfm"}},"confLimit":{"title":"Conforming loan limit","text":"Conventional loans above this are \"jumbo\" loans, which usually need more down and stronger credit. The {{confYear}} baseline is {{confLimit}}; high-cost counties are higher.","link":{"label":"FHFA loan limits","url":"https://www.fhfa.gov/CLL"}},"financeUf":{"title":"Roll the upfront fee into the loan","text":"FHA's upfront MIP ({{ufmip}} of the base loan) and the VA funding fee can be added to the loan instead of paid in cash. You'll bring less to closing but pay a bit more each month and in interest.","link":{"label":"CFPB: mortgage insurance","url":"https://www.consumerfinance.gov/ask-cfpb/what-is-mortgage-insurance-and-how-does-it-work-en-1953/"}},"vaUse":{"title":"VA loan use","text":"With under 5% down, the funding fee is {{vaFirst}} the first time you use a VA loan and {{vaSub}} after that. Putting 5% or 10% down lowers it for both.","link":{"label":"VA funding fee chart","url":"https://www.va.gov/housing-assistance/home-loans/funding-fee-and-closing-costs/"}},"vaExempt":{"title":"Funding fee exemption","text":"Veterans receiving VA compensation for a service-connected disability, Purple Heart recipients on active duty and eligible surviving spouses don't pay the funding fee. Your Certificate of Eligibility shows it.","link":{"label":"VA funding fee","url":"https://www.va.gov/housing-assistance/home-loans/funding-fee-and-closing-costs/"}},"income":{"title":"Gross income","text":"Income before taxes and deductions, for everyone on the loan. Enter it per year or per month with the /yr and /mo switch; DTI always uses the monthly figure.","link":{"label":"CFPB: debt-to-income","url":"https://www.consumerfinance.gov/ask-cfpb/what-is-a-debt-to-income-ratio-en-1791/"}},"debts":{"title":"Other monthly debts","text":"Minimum monthly payments on debts on your credit report — car and student loans, credit cards, personal loans, child support. Not utilities, phone or groceries.","link":{"label":"CFPB: debt-to-income","url":"https://www.consumerfinance.gov/ask-cfpb/what-is-a-debt-to-income-ratio-en-1791/"}},"points":{"title":"Discount points","text":"A fee paid at closing for a lower interest rate. One point is 1% of the loan. Points pay off only if you keep the loan past the break-even point the calculator shows.","link":{"label":"CFPB: points and rates","url":"https://www.consumerfinance.gov/archive/blog/7-factors-determine-your-mortgage-interest-rate/"}},"ptsPer":{"title":"Rate cut per point","text":"How much each point lowers your rate. About 0.25% is common, but it varies by lender and day — use the figure from your Loan Estimate.","link":{"label":"CFPB: Loan Estimate explained","url":"https://www.consumerfinance.gov/owning-a-home/loan-estimate/"}},"tbType":{"title":"Temporary buydown","text":"Lowers your rate for the first 1–3 years, then it steps up to the full rate. Usually paid upfront by the seller or builder. Lenders still qualify you at the full rate."},"downAmt":{"title":"Down payment","text":"Cash you put toward the price. Minimums: FHA 3.5% (580+ credit), VA 0%, conventional 3–5%. With 20% down, conventional loans have no PMI. Assistance can cover some or all of it."},"dpaState":{"title":"Down payment assistance","text":"State and local programs that help with the down payment or closing costs. Pick where you're buying to see them, and check each program's income, price and first-time-buyer rules."},"dpaType":{"title":"Assistance types","text":"Grant: never repaid. Forgivable: a loan that's forgiven if you stay a set number of years. Deferred: a 0% loan with no payments, repaid when you sell or refinance. Repayable: a second loan with a monthly payment."},"closing":{"title":"Closing costs","text":"Fees to get the loan and transfer the home: lender, appraisal, title, recording, prepaid interest, insurance and escrow. Buyers often pay 2–5% of the price. Your Loan Estimate lists them.","link":{"label":"CFPB: Loan Estimate explained","url":"https://www.consumerfinance.gov/owning-a-home/loan-estimate/"}},"credits":{"title":"Seller / lender credits","text":"Money the seller or lender puts toward your closing costs. Credits can't exceed your costs or be taken as cash, and seller help is capped: {{capText}}"},"payoff":{"title":"Seller's mortgage payoff","text":"What the seller still owes on their mortgage. Used only to estimate the seller's net proceeds."},"tax":{"title":"Property tax","text":"Set by your county and city. Use the current bill or the rate from the county tax office; taxes are often reassessed after a sale."},"ins":{"title":"Homeowners insurance","text":"Lenders require it. Get a quote for this home — premiums vary a lot by location, age and coverage."},"zip":{"title":"ZIP code (optional)","text":"Fills in county-based figures: the FHA and conforming loan limits, a property-tax estimate and your state's assistance programs. We match your ZIP to its county using the Census Bureau's 2020 ZIP Code Tabulation Areas, which closely approximate USPS ZIP codes. If a ZIP spans more than one county, pick yours from the list. The tax estimate is a county median from the Census American Community Survey (median taxes paid ÷ median home value). County-based figures may not match a specific property; confirm with your lender and county. Anything you type yourself overrides what the ZIP fills in.","link":{"label":"Census: ZIP Code Tabulation Areas","url":"https://www.census.gov/programs-surveys/geography/guidance/geo-areas/zctas.html"}},"dpaAmt":{"title":"Assistance amount","text":"{{dpaCalc}}"},"dpaArea":{"title":"City / county","text":"Local programs run by your city or county. Pick yours to add them to the list; leave it on \"Elsewhere in the state\" to see only statewide and nationwide programs. Entering a ZIP code above picks this for you."},"dpaProg":{"title":"Program","text":"Pick an assistance program to fill in its amount, type, forgiveness and repayment terms from the program's published rules. Anything a program doesn't publish stays as you entered it. Choose \"Enter my own\" to type your own figures."},"dpaRate":{"title":"2nd loan rate","text":"The interest rate on an assistance loan you repay monthly. It's filled in when the program publishes it; otherwise ask the program or your lender (it's often at or a bit above your first-mortgage rate)."},"dpaTerm":{"title":"2nd loan term","text":"How many years you repay the assistance loan over. It's filled in when the program publishes it."},"dpaForgive":{"title":"Forgiven after","text":"How many years you must keep the home as your main residence before the loan is forgiven. Sell, refinance or move out sooner and you usually repay all or part of it."},"preLender":{"title":"Lender","text":"The lender that pre-approved you. After you pick an assistance program, this lists that program's participating lenders from the agency's own list; pick yours, or choose \"Other lender\" and type the name. Some agencies only offer a lender search on their site — the link takes you there."},"preType":{"title":"Loan type","text":"The loan type on your pre-approval. Choosing it switches the calculator to that loan type; the other types in the comparison keep using market rates."},"preProg":{"title":"Assistance program","text":"The assistance program your lender has you approved or reserved for. The list matches the state and city you picked under Down payment assistance, and choosing one here selects it there too. Use \"Another program\" for assistance that isn't listed."},"preDpa":{"title":"Assistance approved","text":"The assistance amount on your approval. Until you type it, this shows the program's published amount for this price; once you type it, your figure is used even if the price changes."},"preAmt":{"title":"Approved up to","text":"The most your pre-approval allows. Check whether your letter gives a maximum purchase price or a maximum loan amount and pick the matching option; you'll get a warning if a home goes over it."},"preCC":{"title":"Closing costs","text":"\"Total Closing Costs\" from section J on page 2 of your Loan Estimate. It replaces the itemized estimate. Section J already includes your points and subtracts lender credits; the calculator counts the points only once, so don't enter credits again under Seller / lender credits. If it includes an FHA upfront MIP or VA funding fee you're rolling into the loan, take that out — the calculator adds those separately.","link":{"label":"CFPB: Loan Estimate explained","url":"https://www.consumerfinance.gov/owning-a-home/loan-estimate/"}},"preRate":{"title":"Rate","text":"After you pick an assistance program, this fills in the rate the agency currently posts for that program and loan type, when it publishes one. Your lender's quote can differ — type the rate from page 1 of your Loan Estimate or your rate lock to use it instead. It replaces the market average for that loan type.","link":{"label":"CFPB: Loan Estimate explained","url":"https://www.consumerfinance.gov/owning-a-home/loan-estimate/"}},"prePoints":{"title":"Points","text":"Discount points from your Loan Estimate (page 2, section A, shown as a % of the loan). Their cost is added to your cash to close; your quoted rate already includes them, so the calculator doesn't lower the rate again.","link":{"label":"CFPB: Loan Estimate explained","url":"https://www.consumerfinance.gov/owning-a-home/loan-estimate/"}},"preapproval":{"title":"Lender pre-approval","text":"Pre-qualified is a quick estimate; pre-approved means the lender checked your income, credit and assets. Copy the rate and points from page 1 of your Loan Estimate — the quoted rate already includes the points, so the calculator won't lower it again — and Total Closing Costs from section J on page 2. The approved amount warns you if a home goes over it. These numbers replace the market estimates; turn this off to go back. They're saved only in this browser.","link":{"label":"CFPB: Loan Estimate explained","url":"https://www.consumerfinance.gov/owning-a-home/loan-estimate/"}},"firstTime":{"title":"First-time buyer","text":"Most programs count you as a first-time buyer if you haven't owned the home you live in at any point in the last 3 years — including a home you bought earlier and still own. You can usually still qualify if you're a single parent or displaced homemaker who only owned a home with a former spouse, or if your only home was a mobile home not on a permanent foundation. Some programs use a different window (12 or 24 months, or never owned) and many waive the rule for veterans or homes in targeted areas — see each program's notes and requirements. Leave this unchecked to see only programs open to repeat buyers.","link":{"label":"HUD: first-time homebuyer definition","url":"https://answers.hud.gov/FHA/s/article/How-does-HUD-define-a-first-time-homebuyer"}},"govEmp":{"title":"Government employee","text":"Some cities, counties and states have down payment help only for their own employees, and some regular programs give public workers more (a bigger grant or a waived requirement). Tick this if you work for a government, then pick which one: county or city, state, or federal. Programs that are only for a kind of employee you aren't move to “Doesn't work for you”; ones that give you more show it on the card and add it to the amount. Each program sets its own rules — some count public schools, courts or quasi-government agencies, some need a minimum time on the job — so confirm with the program. Teachers, first responders and military programs are listed separately on each card.","link":{"label":"HUD: buying a home and local help","url":"https://www.hud.gov/helping-americans/buying-a-home"}},"hoa":{"title":"HOA dues","text":"Monthly homeowners association fees, if the property has one. Lenders count them in your housing payment."},"mip":{"title":"FHA annual MIP","text":"FHA's monthly mortgage insurance. For this loan: {{fhaMip}} a year, {{fhaMipDur}}.","link":{"label":"CFPB: mortgage insurance","url":"https://www.consumerfinance.gov/ask-cfpb/what-is-mortgage-insurance-and-how-does-it-work-en-1953/"}},"pmi":{"title":"PMI","text":"Private mortgage insurance on conventional loans with under 20% down. Priced by credit score and down payment; it ends automatically at 78% loan-to-value, and you can usually ask to remove it at 80%.","link":{"label":"CFPB: mortgage insurance","url":"https://www.consumerfinance.gov/ask-cfpb/what-is-mortgage-insurance-and-how-does-it-work-en-1953/"}},"ltv":{"title":"Loan-to-value (LTV)","text":"Your loan divided by the home's value. A lower LTV means less risk for the lender and often better pricing and less mortgage insurance.","link":{"label":"CFPB: mortgage key terms","url":"https://www.consumerfinance.gov/language/cfpb-in-english/mortgages-key-terms/"}},"dti":{"title":"Debt-to-income (DTI)","text":"Front-end: housing payment ÷ gross monthly income. Back-end: housing plus other debts ÷ gross monthly income. Lenders use it to judge what you can afford.","link":{"label":"CFPB: debt-to-income","url":"https://www.consumerfinance.gov/ask-cfpb/what-is-a-debt-to-income-ratio-en-1791/"}},"cash":{"title":"Cash to close","text":"What you bring to closing: down payment plus closing costs, minus credits and assistance. Earnest money you already paid counts toward it.","link":{"label":"CFPB home loan toolkit","url":"https://files.consumerfinance.gov/f/documents/cfpb_your-home-loan-toolkit_print_2026-08.pdf"}},"compare":{"title":"Compare loan types","text":"Runs the same home through FHA, VA and conventional rules side by side. Green marks the lowest in each row. VA loans require military service eligibility."},"party":{"title":"Buyer & seller costs","text":"Who pays which closing costs. Customs vary by state and everything is negotiable; buyer costs the seller pays count toward the seller-concession cap."},"clearAll":{"title":"Clear all","text":"Erases everything you’ve entered on this page — price, ZIP code, rates, income, down payment, assistance program, pre-approval details and closing-cost items — and puts every field back to its starting value. It also deletes the inputs saved in this browser, so they won’t come back when you reload. It can’t be undone."},"quotes":{"title":"Compare lender quotes","text":"Line up the Loan Estimates or quotes you got from different lenders. Add a Loan Estimate PDF, a screenshot or photo of a quote, a scanned page, or paste the lender's email or text. Every lender has to use the same 3-page Loan Estimate form, so its numbers compare directly. After it's read, check each box against the original and fix anything that's wrong; orange boxes couldn't be read. Screenshots, photos and scans are read with text recognition, which can misread a digit, so check those numbers closely. Green marks the best figure in each row. “Interest + lender fees, first 5 years” is our estimate of what each loan costs you over 5 years: the interest you'd pay plus the lender's origination charges (points included), minus lender credits. It leaves out title, taxes, insurance and escrow, which don't depend on the lender. “Use this quote” copies its rate, points, loan type, lender and closing costs into Lender pre-approval so the rest of the calculator uses them. Compare quotes from the same day if you can, since rates change daily.","link":{"label":"CFPB: understanding your Loan Estimate","url":"https://www.consumerfinance.gov/owning-a-home/loan-estimate/"}},"quotesPrivacy":{"title":"How you can check","text":"Your files are opened by code running in your own browser, served by this site itself: pdf.js, Mozilla's open-source PDF reader, and Tesseract, an open-source text-recognition engine for screenshots, photos and scans. The site is only static files. It has no upload form and no server code that could receive anything, and its Content-Security-Policy tells your browser to block any connection to another site. To see this yourself, open your browser's developer tools (F12, or right-click and choose Inspect), go to the Network tab, then add a Loan Estimate or screenshot. The first time, you'll see the readers load from this site; your file is never sent. Quotes stay only in this page's memory and aren't saved in your browser, so reloading clears them. Only the numbers are kept; names, addresses and loan numbers on the form aren't. If you press “Use this quote”, its rate, points, lender name and closing costs go into Lender pre-approval, which is saved in this browser like anything else you type and cleared after 48 hours.","link":{"label":"Site source code (GitHub)","url":"https://github.com/stevedamaske/home-calculator-site"}}}};
+  const HELP_FALLBACK = {"updatedAt":"2026-11-20","items":{"dpaBest":{"title":"Best fit","text":"Programs whose rules you meet, based on what you entered: income, home price and debt-to-income within the limits we can check, your credit score at or above the minimum, the first-time-buyer rule, and the loan type picked at the top. They're sorted by how much they're worth on this home, so the best value comes first. Orange tags mark rules a program hasn't published, so ask. Meeting the rules here isn't approval: the program and a participating lender make the final call.","link":{"label":"HUD: find a free housing counselor","url":"https://www.hud.gov/helping-americans/buying-a-home"}},"dpaGood":{"title":"Possible good fit","text":"Programs whose rules you meet except one: they don't take the loan type picked at the top (FHA, conventional or VA). If another loan type could work for you, switch it at the top to see these in Best fit, along with that loan's payment and costs. A lender can tell you which loan types you qualify for.","link":{"label":"CFPB: compare loan types","url":"https://www.consumerfinance.gov/owning-a-home/loan-options/"}},"dpaNoFit":{"title":"Doesn't work for you","text":"These programs have a rule your numbers don't meet right now, based on what you entered: income, home price or debt-to-income over the program's limit, a credit score under its minimum, a first-time-buyer or government-employee rule, a loan type it doesn't take, or the program being paused. Each card says in red which rule. This isn't a final answer: agencies count income and household size in their own ways, and limits change, so if one is close, call the program or a HUD-approved housing counselor to check. Change your numbers above and a program moves to the tab that fits.","link":{"label":"HUD: find a free housing counselor","url":"https://www.hud.gov/helping-americans/buying-a-home"}},"payGrant":{"title":"Grant","text":"Money toward your down payment or closing costs that you never pay back, as long as you follow the program's rules (for example, living in the home as your main residence). Some programs or lenders report a grant as income, so ask whether it's taxable.","link":{"label":"HUD: buying a home & free housing counselors","url":"https://www.hud.gov/helping-americans/buying-a-home"}},"payForgivable":{"title":"Forgivable loan","text":"It's recorded as a second loan on the home, but it's forgiven over time if you keep living there and stay current on your mortgage. If you sell, refinance or move out before the forgiveness period ends, you may have to repay some or all of it, so it fits best if you plan to stay.","link":{"label":"HUD: buying a home & free housing counselors","url":"https://www.hud.gov/helping-americans/buying-a-home"}},"payDeferred":{"title":"Deferred loan","text":"A second loan with no monthly payment. You repay it in one lump sum when you sell, refinance or pay off your first mortgage, usually out of the sale money. Most charge no interest, so you owe back what you borrowed; if a program charges interest, the amount you owe grows every year. A few instead take a share of your home's increase in value — check the program's notes.","link":{"label":"HUD: buying a home & free housing counselors","url":"https://www.hud.gov/helping-americans/buying-a-home"}},"payRepay":{"title":"Repayable loan","text":"A second loan with its own monthly payment on top of your mortgage until it's paid off. Lenders count that payment in your debt-to-income ratio, which can lower how much house you qualify for. Red means its rate is at or above your mortgage rate, so it costs more than your mortgage itself; orange means a low or 0% rate. A HUD-approved housing counselor can compare your options for free.","link":{"label":"HUD: buying a home & free housing counselors","url":"https://www.hud.gov/helping-americans/buying-a-home"}},"hhSize":{"title":"Household size","text":"Everyone who will live in the home, children included. Most down payment assistance programs set their income limit by household size and count the income of every adult who will live there, not only the people on the loan. It starts at 1 person; change it if more people will live with you. It's used only to check those limits.","link":{"label":"HUD: income limits","url":"https://www.huduser.gov/portal/datasets/il.html"}},"price":{"title":"Purchase price","text":"The price you and the seller agree on. Down payment percentages, many closing costs and the property-tax estimate are based on it."},"appraisal":{"title":"Appraised value","text":"The lender's independent estimate of what the home is worth. Loans are based on the lower of price and appraised value, so if the appraisal comes in low you cover the gap in cash or renegotiate.","link":{"label":"CFPB home loan toolkit","url":"https://files.consumerfinance.gov/f/documents/cfpb_your-home-loan-toolkit_print_2026-08.pdf"}},"rate":{"title":"Interest rate","text":"Pre-filled with today's market average for each loan type. Your actual rate depends on your credit, down payment, points and lender — type the rate from your Loan Estimate to override it.","link":{"label":"Mortgage News Daily rates","url":"https://www.mortgagenewsdaily.com/mortgage-rates"}},"term":{"title":"Loan term","text":"How long you'll take to repay. A 15-year loan has a higher monthly payment but usually a lower rate and far less total interest than a 30-year loan."},"credit":{"title":"Credit score","text":"Sets the FHA minimum down payment (3.5% at 580+, 10% at 500–579), conventional eligibility (generally 620+) and estimated PMI pricing. Lenders may set higher minimums."},"fhaLimit":{"title":"County FHA loan limit","text":"The largest base loan FHA will insure in your county. Look it up and enter it to get a warning if your loan is over.","link":{"label":"HUD loan limit lookup","url":"https://entp.hud.gov/idapp/html/hicostlook.cfm"}},"confLimit":{"title":"Conforming loan limit","text":"Conventional loans above this are \"jumbo\" loans, which usually need more down and stronger credit. The {{confYear}} baseline is {{confLimit}}; high-cost counties are higher.","link":{"label":"FHFA loan limits","url":"https://www.fhfa.gov/CLL"}},"financeUf":{"title":"Roll the upfront fee into the loan","text":"FHA's upfront MIP ({{ufmip}} of the base loan) and the VA funding fee can be added to the loan instead of paid in cash. You'll bring less to closing but pay a bit more each month and in interest.","link":{"label":"CFPB: mortgage insurance","url":"https://www.consumerfinance.gov/ask-cfpb/what-is-mortgage-insurance-and-how-does-it-work-en-1953/"}},"vaUse":{"title":"VA loan use","text":"With under 5% down, the funding fee is {{vaFirst}} the first time you use a VA loan and {{vaSub}} after that. Putting 5% or 10% down lowers it for both.","link":{"label":"VA funding fee chart","url":"https://www.va.gov/housing-assistance/home-loans/funding-fee-and-closing-costs/"}},"vaExempt":{"title":"Funding fee exemption","text":"Veterans receiving VA compensation for a service-connected disability, Purple Heart recipients on active duty and eligible surviving spouses don't pay the funding fee. Your Certificate of Eligibility shows it.","link":{"label":"VA funding fee","url":"https://www.va.gov/housing-assistance/home-loans/funding-fee-and-closing-costs/"}},"income":{"title":"Gross income","text":"Income before taxes and deductions, for everyone on the loan. Enter it per year or per month with the /yr and /mo switch; DTI always uses the monthly figure.","link":{"label":"CFPB: debt-to-income","url":"https://www.consumerfinance.gov/ask-cfpb/what-is-a-debt-to-income-ratio-en-1791/"}},"debts":{"title":"Other monthly debts","text":"Minimum monthly payments on debts on your credit report — car and student loans, credit cards, personal loans, child support. Not utilities, phone or groceries.","link":{"label":"CFPB: debt-to-income","url":"https://www.consumerfinance.gov/ask-cfpb/what-is-a-debt-to-income-ratio-en-1791/"}},"points":{"title":"Discount points","text":"A fee paid at closing for a lower interest rate. One point is 1% of the loan. Points pay off only if you keep the loan past the break-even point the calculator shows.","link":{"label":"CFPB: points and rates","url":"https://www.consumerfinance.gov/archive/blog/7-factors-determine-your-mortgage-interest-rate/"}},"ptsPer":{"title":"Rate cut per point","text":"How much each point lowers your rate. About 0.25% is common, but it varies by lender and day — use the figure from your Loan Estimate.","link":{"label":"CFPB: Loan Estimate explained","url":"https://www.consumerfinance.gov/owning-a-home/loan-estimate/"}},"tbType":{"title":"Temporary buydown","text":"Lowers your rate for the first 1–3 years, then it steps up to the full rate. Usually paid upfront by the seller or builder. Lenders still qualify you at the full rate."},"downAmt":{"title":"Down payment","text":"Cash you put toward the price. Minimums: FHA 3.5% (580+ credit), VA 0%, conventional 3–5%. With 20% down, conventional loans have no PMI. Assistance can cover some or all of it."},"dpaState":{"title":"Down payment assistance","text":"State and local programs that help with the down payment or closing costs. Pick where you're buying to see them, and check each program's income, price and first-time-buyer rules."},"dpaType":{"title":"Assistance types","text":"Grant: never repaid. Forgivable: a loan that's forgiven if you stay a set number of years. Deferred: a 0% loan with no payments, repaid when you sell or refinance. Repayable: a second loan with a monthly payment."},"closing":{"title":"Closing costs","text":"Fees to get the loan and transfer the home: lender, appraisal, title, recording, prepaid interest, insurance and escrow. Buyers often pay 2–5% of the price. Your Loan Estimate lists them.","link":{"label":"CFPB: Loan Estimate explained","url":"https://www.consumerfinance.gov/owning-a-home/loan-estimate/"}},"credits":{"title":"Seller / lender credits","text":"Money the seller or lender puts toward your closing costs. Credits can't exceed your costs or be taken as cash, and seller help is capped: {{capText}}"},"payoff":{"title":"Seller's mortgage payoff","text":"What the seller still owes on their mortgage. Used only to estimate the seller's net proceeds."},"tax":{"title":"Property tax","text":"Set by your county and city. Use the current bill or the rate from the county tax office; taxes are often reassessed after a sale."},"ins":{"title":"Homeowners insurance","text":"Lenders require it. Get a quote for this home — premiums vary a lot by location, age and coverage."},"zip":{"title":"ZIP code (optional)","text":"Fills in county-based figures: the FHA and conforming loan limits, a property-tax estimate and your state's assistance programs. We match your ZIP to its county using the Census Bureau's 2020 ZIP Code Tabulation Areas, which closely approximate USPS ZIP codes. If a ZIP spans more than one county, pick yours from the list. The tax estimate is a county median from the Census American Community Survey (median taxes paid ÷ median home value). County-based figures may not match a specific property; confirm with your lender and county. Anything you type yourself overrides what the ZIP fills in.","link":{"label":"Census: ZIP Code Tabulation Areas","url":"https://www.census.gov/programs-surveys/geography/guidance/geo-areas/zctas.html"}},"dpaAmt":{"title":"Assistance amount","text":"{{dpaCalc}}"},"dpaArea":{"title":"City / county","text":"Local programs run by your city or county. Pick yours to add them to the list; leave it on \"Elsewhere in the state\" to see only statewide and nationwide programs. Entering a ZIP code above picks this for you."},"dpaProg":{"title":"Program","text":"Pick an assistance program to fill in its amount, type, forgiveness and repayment terms from the program's published rules. Anything a program doesn't publish stays as you entered it. Choose \"Enter my own\" to type your own figures."},"dpaRate":{"title":"2nd loan rate","text":"The interest rate on an assistance loan you repay monthly. It's filled in when the program publishes it; otherwise ask the program or your lender (it's often at or a bit above your first-mortgage rate)."},"dpaTerm":{"title":"2nd loan term","text":"How many years you repay the assistance loan over. It's filled in when the program publishes it."},"dpaForgive":{"title":"Forgiven after","text":"How many years you must keep the home as your main residence before the loan is forgiven. Sell, refinance or move out sooner and you usually repay all or part of it."},"preLender":{"title":"Lender","text":"The lender that pre-approved you. After you pick an assistance program, this lists that program's participating lenders from the agency's own list; pick yours, or choose \"Other lender\" and type the name. Some agencies only offer a lender search on their site — the link takes you there."},"preType":{"title":"Loan type","text":"The loan type on your pre-approval. Choosing it switches the calculator to that loan type; the other types in the comparison keep using market rates."},"preProg":{"title":"Assistance program","text":"The assistance program your lender has you approved or reserved for. The list matches the state and city you picked under Down payment assistance, and choosing one here selects it there too. Use \"Another program\" for assistance that isn't listed."},"preDpa":{"title":"Assistance approved","text":"The assistance amount on your approval. Until you type it, this shows the program's published amount for this price; once you type it, your figure is used even if the price changes."},"preAmt":{"title":"Approved up to","text":"The most your pre-approval allows. Check whether your letter gives a maximum purchase price or a maximum loan amount and pick the matching option; you'll get a warning if a home goes over it."},"preCC":{"title":"Closing costs","text":"\"Total Closing Costs\" from section J on page 2 of your Loan Estimate. It replaces the itemized estimate. Section J already includes your points and subtracts lender credits; the calculator counts the points only once, so don't enter credits again under Seller / lender credits. If it includes an FHA upfront MIP or VA funding fee you're rolling into the loan, take that out — the calculator adds those separately.","link":{"label":"CFPB: Loan Estimate explained","url":"https://www.consumerfinance.gov/owning-a-home/loan-estimate/"}},"preRate":{"title":"Rate","text":"After you pick an assistance program, this fills in the rate the agency currently posts for that program and loan type, when it publishes one. Your lender's quote can differ — type the rate from page 1 of your Loan Estimate or your rate lock to use it instead. It replaces the market average for that loan type.","link":{"label":"CFPB: Loan Estimate explained","url":"https://www.consumerfinance.gov/owning-a-home/loan-estimate/"}},"prePoints":{"title":"Points","text":"Discount points from your Loan Estimate (page 2, section A, shown as a % of the loan). Their cost is added to your cash to close; your quoted rate already includes them, so the calculator doesn't lower the rate again.","link":{"label":"CFPB: Loan Estimate explained","url":"https://www.consumerfinance.gov/owning-a-home/loan-estimate/"}},"preapproval":{"title":"Lender pre-approval","text":"Pre-qualified is a quick estimate; pre-approved means the lender checked your income, credit and assets. Copy the rate and points from page 1 of your Loan Estimate — the quoted rate already includes the points, so the calculator won't lower it again — and Total Closing Costs from section J on page 2. The approved amount warns you if a home goes over it. These numbers replace the market estimates; turn this off to go back. They're saved only in this browser.","link":{"label":"CFPB: Loan Estimate explained","url":"https://www.consumerfinance.gov/owning-a-home/loan-estimate/"}},"firstTime":{"title":"First-time buyer","text":"Most programs count you as a first-time buyer if you haven't owned the home you live in at any point in the last 3 years — including a home you bought earlier and still own. You can usually still qualify if you're a single parent or displaced homemaker who only owned a home with a former spouse, or if your only home was a mobile home not on a permanent foundation. Some programs use a different window (12 or 24 months, or never owned) and many waive the rule for veterans or homes in targeted areas — see each program's notes and requirements. Leave this unchecked to see only programs open to repeat buyers.","link":{"label":"HUD: first-time homebuyer definition","url":"https://answers.hud.gov/FHA/s/article/How-does-HUD-define-a-first-time-homebuyer"}},"govEmp":{"title":"Government employee","text":"Some cities, counties and states have down payment help only for their own employees, and some regular programs give public workers more (a bigger grant or a waived requirement). Tick this if you work for a government, then pick which one: county or city, state, or federal. Programs that are only for a kind of employee you aren't move to “Doesn't work for you”; ones that give you more show it on the card and add it to the amount. Each program sets its own rules — some count public schools, courts or quasi-government agencies, some need a minimum time on the job — so confirm with the program. Teachers, first responders and military programs are listed separately on each card.","link":{"label":"HUD: buying a home and local help","url":"https://www.hud.gov/helping-americans/buying-a-home"}},"hoa":{"title":"HOA dues","text":"Monthly homeowners association fees, if the property has one. Lenders count them in your housing payment."},"mip":{"title":"FHA annual MIP","text":"FHA's monthly mortgage insurance. For this loan: {{fhaMip}} a year, {{fhaMipDur}}.","link":{"label":"CFPB: mortgage insurance","url":"https://www.consumerfinance.gov/ask-cfpb/what-is-mortgage-insurance-and-how-does-it-work-en-1953/"}},"pmi":{"title":"PMI","text":"Private mortgage insurance on conventional loans with under 20% down. Priced by credit score and down payment; it ends automatically at 78% loan-to-value, and you can usually ask to remove it at 80%.","link":{"label":"CFPB: mortgage insurance","url":"https://www.consumerfinance.gov/ask-cfpb/what-is-mortgage-insurance-and-how-does-it-work-en-1953/"}},"ltv":{"title":"Loan-to-value (LTV)","text":"Your loan divided by the home's value. A lower LTV means less risk for the lender and often better pricing and less mortgage insurance.","link":{"label":"CFPB: mortgage key terms","url":"https://www.consumerfinance.gov/language/cfpb-in-english/mortgages-key-terms/"}},"dti":{"title":"Debt-to-income (DTI)","text":"Front-end: housing payment ÷ gross monthly income. Back-end: housing plus other debts ÷ gross monthly income. Lenders use it to judge what you can afford.","link":{"label":"CFPB: debt-to-income","url":"https://www.consumerfinance.gov/ask-cfpb/what-is-a-debt-to-income-ratio-en-1791/"}},"cash":{"title":"Cash to close","text":"What you bring to closing: down payment plus closing costs, minus credits and assistance. Earnest money you already paid counts toward it.","link":{"label":"CFPB home loan toolkit","url":"https://files.consumerfinance.gov/f/documents/cfpb_your-home-loan-toolkit_print_2026-08.pdf"}},"compare":{"title":"Compare loan types","text":"Runs the same home through FHA, VA and conventional rules side by side. Green marks the lowest in each row. VA loans require military service eligibility."},"party":{"title":"Buyer & seller costs","text":"Who pays which closing costs. Customs vary by state and everything is negotiable; buyer costs the seller pays count toward the seller-concession cap."},"clearAll":{"title":"Clear all","text":"Erases everything you’ve entered on this page — price, ZIP code, rates, income, down payment, assistance program, pre-approval details and closing-cost items — and puts every field back to its starting value. It also deletes the inputs saved in this browser, so they won’t come back when you reload. It can’t be undone."},"quotes":{"title":"Compare lender quotes","text":"Line up the quotes you got from different lenders, however they sent them: a Loan Estimate, a scenario sheet with options side by side, a rate sheet, a fee worksheet, an email or a quick text like “6.5 no pts, fees 1,495”. Add a PDF, a screenshot or photo, or paste the text. Several options in one message become separate quotes. A pre-approval letter fills in “Approved up to” under Lender pre-approval instead, since it has no rate. After it's read, check each box against the original and fix anything that's wrong; orange boxes couldn't be read, and small notes show what was added up or what a payment includes. Points below zero are a lender credit. Screenshots, photos and scans are read with text recognition, which can misread a digit, so check those numbers closely. Green marks the best figure in each row. “Interest + lender fees, first 5 years” is our estimate of what each loan costs you over 5 years: the interest you'd pay plus the lender's fees and points, minus credits. It leaves out title, taxes, insurance and escrow, which don't depend on the lender. “Use this quote” copies its rate, points, loan type, lender and closing costs into Lender pre-approval so the rest of the calculator uses them. Compare quotes from the same day if you can, since rates change daily.","link":{"label":"CFPB: understanding your Loan Estimate","url":"https://www.consumerfinance.gov/owning-a-home/loan-estimate/"}},"quotesPrivacy":{"title":"How you can check","text":"Your files are opened by code running in your own browser, served by this site itself: pdf.js, Mozilla's open-source PDF reader, and Tesseract, an open-source text-recognition engine for screenshots, photos and scans. The site is only static files. It has no upload form and no server code that could receive anything, and its Content-Security-Policy tells your browser to block any connection to another site. To see this yourself, open your browser's developer tools (F12, or right-click and choose Inspect), go to the Network tab, then add a Loan Estimate or screenshot. The first time, you'll see the readers load from this site; your file is never sent. Quotes stay only in this page's memory and aren't saved in your browser, so reloading clears them. Only the numbers are kept; names, addresses and loan numbers on the form aren't. If you press “Use this quote”, its rate, points, lender name and closing costs go into Lender pre-approval, which is saved in this browser like anything else you type and cleared after 48 hours.","link":{"label":"Site source code (GitHub)","url":"https://github.com/stevedamaske/home-calculator-site"}}}};
   let HELP = HELP_FALLBACK, LAST = null, helpOpen = null;
   const HELP_BY_INPUT = { price:'price', appraisal:'appraisal', rateFha:'rate', rateVa:'rate', rateConv:'rate', term:'term', credit:'credit',
     units:'units', zip:'zip', zipCounty:'zip', fhaLimit:'fhaLimit', confLimit:'confLimit', financeUf:'financeUf', vaUse:'vaUse', vaExempt:'vaExempt', firstTime:'firstTime', preOn:'preapproval', dpaArea:'dpaArea', dpaProg:'dpaProg', dpaRate:'dpaRate', dpaTerm:'dpaTerm', dpaForgive:'dpaForgive', preLender:'preLender', preType:'preType', preProg:'preProg', preDpa:'preDpa', preAmt:'preAmt', preAmtKind:'preAmt', preCC:'preCC', preRate:'preRate', prePoints:'prePoints',  income:'income', hhSize:'hhSize', debts:'debts',
@@ -1551,7 +1551,7 @@
     const money = s => { if (s == null) return null; const v = parseFloat(String(s).replace(/[^0-9.]/g, '')); return isFinite(v) ? v : null; };
     const first = (t, list) => { for (const r of list){ const m = t.match(r); if (m) return m; } return null; };
     const firstMoney = (t, list) => { const m = first(t, list); return m ? money(m[1]) : null; };
-    const GAP = '[^\\n$]{0,30}?';
+    const GAP = '[^\\n$!?]{0,30}?';
     // Every percentage in the text, sorted into interest-rate and APR candidates by the words around it.
     function percents(t){
       const out = { rate: [], apr: [] };
@@ -1561,7 +1561,7 @@
         const labeled = /\b(?:interest\s+|note\s+)?rate\b[\s:=\-]*(?:is\s+|of\s+|at\s+)?$/i.test(before.slice(-20));
         if (/\bAPR\b|annual\s+percentage/i.test(before.slice(-18))) out.apr.push(v);
         else if (labeled) out.rate.push(v);
-        else if (/^\s*\(?\s*APR\b/i.test(after)) out.apr.push(v);
+        else if (/^\s*\(?\s*APR\b/i.test(after) && !/^\s*\(?\s*APR\b[\s:=]*(?:of\s+|is\s+)?\d/i.test(t.slice(m.index + m[0].length, m.index + m[0].length + 24))) out.apr.push(v);   // "6.81% APR", not "5.875% APR 6.02%"
         else if (/point|pts|ltv|loan[- ]to[- ]value|down|tip\b|total\s+interest|escrow|tax|insurance|dti|income|origination|fee|\bmip\b|\bpmi\b/i.test(before.slice(-22))
           || /^\s*(?:of\b|ltv|down\b|dti|tip\b|pts?\b|points?\b)/i.test(after)) continue;
         else if (!/\./.test(m[1])) continue;   // a bare "5%" is rarely a mortgage rate unless labeled
@@ -1594,11 +1594,15 @@
       m = t.match(/^[ \t]*(?:lender|company|mortgage\s+company|from)[ \t]*[:\-][ \t]*([^\n$]{2,60})$/im);
       if (m) return m[1].trim().replace(/[.,;]+$/, '');
       const KW = /\b(bank|mortgage|lending|home\s+loans|financial|credit\s+union|funding|capital|savings|loans)\b/i;
-      m = t.match(/@[ \t]*([A-Z][\w&.' -]{2,50}?)(?:[ \t]*(?:[|,(\n]|NMLS|$))/m);
+      m = t.match(/@[ \t]*([A-Z][\w&.' ]{2,50}?)(?:[ \t]*(?:[|,(\n]|NMLS|$))/m);
       if (!isForm && m && KW.test(m[1])) return m[1].trim();
       if (!isForm){   // a signature line such as "Sunrise Home Lending | NMLS 123456"
-        const sig = t.split('\n').map(s => s.trim()).filter(s => s && s.length <= 70 && !/\$|%/.test(s) && KW.test(s) && !/:/.test(s)).pop();
-        if (sig) return sig.split(/\s*(?:\||•|·|,|\bNMLS\b)\s*/)[0].replace(/^[-–—\s]+/, '').trim();
+        const sig = t.split('\n').map(s => s.trim()).filter(s => s && s.length <= 120 && !/\$|%/.test(s) && KW.test(s) && !/:/.test(s)).pop();
+        if (sig){
+          const parts = sig.split(/\s*(?:\||•|·|,|—|–|\s-\s|\bNMLS\b|#)\s*/).map(x => x.replace(/^[-–—\s]+/, '').replace(/^(?:prepared\s+by|from|with)\s+/i, '').trim()).filter(Boolean);
+          const hit = parts.find(x => KW.test(x) && !/\b(?:loan\s+officer|officer|worksheet|scenarios?|estimate|program|fixed|options?)\b/i.test(x)) || parts.find(x => KW.test(x));
+          if (hit) return hit.replace(/^(?:fee\s+worksheet|loan\s+scenarios?)\s*[-:]?\s*/i, '').trim();
+        }
       }
       if (isForm){   // the form's top-left block is the lender's name and address
         const top = t.split('\n').map(s => s.trim()).filter(Boolean).slice(0, 4);
@@ -1610,34 +1614,58 @@
     // One quote's numbers from a block of text (a whole Loan Estimate, or one line of a lender's options list).
     function fields(t, isForm){
       const q = {};
-      q.amount = firstMoney(t, [rx('Loan\\s+Amount[ \\t:]*{$}'), rx('\\b(?:loan\\s+amt|base\\s+loan(?:\\s+amount)?|total\\s+loan(?:\\s+amount)?|loan\\s+amount)' + GAP + '{$}')]);
+      q.amount = firstMoney(t, [rx('Loan\\s+Amount[ \\t:]*{$}'), rx('{$}[ \\t]*(?:base[ \\t]+)?loan(?:[ \\t]+amount)?\\b'), rx('\\bloan(?:[ \\t]+(?:amount|amt))?[ \\t:]*(?:of|is|=)?[ \\t]*{$}'),
+        rx('\\b(?:loan\\s+amt|base\\s+loan(?:\\s+amount)?|total\\s+loan(?:\\s+amount)?|loan\\s+amount)[^\\n$]{0,14}?{$}')]);
       let m = t.match(/Interest\s+Rate[ \t:]*(\d{1,2}(?:\.\d{1,4})?)\s*%/i);
       const P = percents(t);
       q.rate = m ? parseFloat(m[1]) : (P.rate[0] != null ? P.rate[0] : null);
+      if (q.rate == null && !isForm){ const b = bareRates(t); if (b.length) q.rate = b[0]; }
       m = t.match(/Annual\s+Percentage\s+Rate\s*\(?APR\)?[ \t:]*(\d{1,2}\.\d{1,4})\s*%/i);
       q.apr = m ? parseFloat(m[1]) : (P.apr[0] != null ? P.apr[0] : null);
       if (q.apr == null){ m = t.match(/\bAPR\b[ \t:=]*(?:of[ \t]+|is[ \t]+)?(\d{1,2}\.\d{1,4})/i); if (m) q.apr = parseFloat(m[1]); }
       // points: the form shows "0.25 % of Loan Amount (Points)  $405"; quotes say "0.5 points", "1 pt", "$2,100 in points"
       m = t.match(rx('(\\d{1,2}(?:\\.\\d{1,3})?)?\\s*%\\s*of\\s+Loan\\s+Amount\\s*\\(Points\\)(?:[^\\n$]{0,12}{$})?'));
       if (m){ q.ptsPct = m[1] != null ? parseFloat(m[1]) : (m[2] ? null : 0); q.ptsAmt = m[2] ? money(m[2]) : (m[1] != null && parseFloat(m[1]) === 0 ? 0 : null); }
-      else if (/\b(?:no|zero|0)\s+(?:discount\s+)?points\b/i.test(t)) { q.ptsPct = 0; q.ptsAmt = 0; }
+      else if (/\b(?:no|zero|0)\s+(?:discount\s+)?(?:points?|pts?)\b|\b(?:discount\s+)?points?\b[ \t]*[:=\-]?[ \t]*(?:none|zero|n\/a|0(?:\.0+)?(?![\d.]))/i.test(t)) { q.ptsPct = 0; q.ptsAmt = 0; }
       else {
-        m = t.match(/(?:^|[^\d.$])(\d{1,2}(?:\.\d{1,3})?)\s*(?:%\s*)?(?:discount\s+)?(?:points?|pts?)\b/i) || t.match(/\b(?:discount\s+)?points?\b[ \t]*[:=\-]?[ \t]*(\d{1,2}(?:\.\d{1,3})?)(?![\d,]|\s*%?\s*(?:years|yrs|\/))/i);
-        if (m) q.ptsPct = parseFloat(m[1]);
-        const d = t.match(rx('{$}\\s*(?:in|for)?\\s*(?:discount\\s+)?points\\b')) || t.match(rx('\\bpoints?\\b[ \\t:=-]*(?:\\d{1,2}(?:\\.\\d{1,3})?[ \\t]*)?\\(?[ \\t]*{$}'));
+        // a credit written in points: ".25 credit", "0.5 pt lender credit", "-0.375 points"
+        const cr = !isForm && t.match(/(?:^|[^\d.,$])(\d(?:\.\d{1,3})?)\s*(?:%\s*)?(?:pts?|points?)?\s*(?:lender\s+)?(?:credit|rebate)\b/i);
+        m = t.match(/(?:^|[^\d.$])(-?\(?\d{1,2}(?:\.\d{1,3})?\)?)\s*(?:%\s*)?(?:discount\s+)?(?:points?|pts?)\b(?!\s*(?:lender\s+)?credit)/i)
+          || t.match(/\b(?:discount\s+)?points?\b[ \t]*[:=\-]?[ \t]*\(?[ \t]*(-?\d{1,2}(?:\.\d{1,3})?)[ \t]*%?[ \t]*\)?(?![\d,]|\s*(?:years|yrs|\/))/i);
+        if (cr) q.ptsPct = -parseFloat(cr[1]);
+        else if (m){ const v = parseFloat(m[1].replace(/[()]/g, '')); q.ptsPct = /^\(|^-/.test(m[1]) ? -Math.abs(v) : v; }
+        const d = t.match(rx('{$}[ \\t]*(?:in|for)?[ \\t]*(?:discount[ \\t]+)?points\\b')) || t.match(rx('\\bpoints?\\b[^\\n$]{0,18}?{$}'));
         if (d) q.ptsAmt = money(d[1]);
       }
-      q.A = firstMoney(t, [rx('A\\.\\s*Origination\\s+Charges[^\\n$]{0,12}{$}'),
-        rx('\\b(?:origination(?:\\s+(?:fees?|charges?))?|lender(?:\'s|s)?\\s+(?:fees?|charges)|underwriting\\s+(?:&|and)\\s+processing)' + GAP + '{$}')]);
+      const ws = isForm ? null : worksheet(t);
+      q.A = ws && ws.lenderN >= 2 && !/total\s+(?:lender|origination)\s+(?:fees|charges)|lender\s+fees?\s*(?:total|:)/i.test(t) ? ws.lenderSum
+        : firstMoney(t, [rx('A\\.\\s*Origination\\s+Charges[^\\n$]{0,12}{$}'),
+          rx('\\b(?:origination(?:\\s+(?:fees?|charges?))?|lender(?:\'s|s)?\\s+(?:fees?|charges)|underwriting\\s+(?:&|and)\\s+processing)' + GAP + '{$}')]);
+      if (ws && q.A === ws.lenderSum && ws.lenderN >= 2) q.aSum = true;
+      if (!isForm && /\b(?:no|zero|\$0)\s+(?:lender|origination)\s+(?:fees?|charges)\b/i.test(t)) q.A = 0;
+      if (q.A == null && !isForm){   // "1500 fees", "fees 1,495"
+        m = t.match(/(?:^|[^\d.,$])(\d{1,3}(?:,\d{3})+|\d{3,5})\s*(?:in\s+)?(?:lender\s+)?fees\b/i) || t.match(/\b(?:lender\s+)?fees?\b[ \t:]*(?:are|of|is|=)?[ \t]*\$?[ \t]*(\d{1,3}(?:,\d{3})+|\d{3,5})(?![\d.%])/i);
+        if (m) q.A = money(m[1]);
+      }
       m = t.match(rx('Lender\\s+Credits?[ \\t:]*(-)?\\s*{$}')) || t.match(rx('-\\s*{$}\\s*in\\s+Lender\\s+Credits')) || t.match(rx('lender\\s+credits?' + GAP + '-?\\s*{$}')) || t.match(rx('{$}\\s*(?:in\\s+)?lender\\s+credits?'));
       q.credits = m ? money(m[m.length - 1]) : null;
+      if (q.credits != null && q.ptsPct < 0 && q.credits < 10) q.credits = null;   // that "credit" was the points
       q.J = firstMoney(t, [rx('J\\.\\s*TOTAL\\s+CLOSING\\s+COSTS[^\\n$]{0,12}{$}'), rx('Estimated\\s+Closing\\s+Costs[^\\n$]{0,12}{$}'), rx('Total\\s+Closing\\s+Costs\\s*\\(J\\)[^\\n$]{0,6}{$}'),
         rx('\\b(?:(?:total|estimated|est\\.?|approx(?:imate|\\.)?|about)\\s+)*closing\\s+costs?(?!\\s+details)' + GAP + '{$}')]);
+      if (q.J == null && ws && ws.allN >= 4){ q.J = ws.allSum; q.jSum = true; }
       q.ctc = firstMoney(t, [rx('Estimated\\s+Cash\\s+to\\s+Close[^\\n$]{0,12}{$}'), rx('Cash\\s+to\\s+Close' + GAP + '{$}'),
-        rx('cash\\s+(?:needed|due|required)(?:\\s+(?:at|to|for)\\s+clos(?:e|ing))?' + GAP + '{$}'), rx('funds\\s+(?:needed\\s+)?to\\s+close' + GAP + '{$}')]);
+        rx('cash\\s+(?:needed|due|required)(?:\\s+(?:at|to|for)\\s+clos(?:e|ing))?' + GAP + '{$}'), rx('funds\\s+(?:needed\\s+)?to\\s+close' + GAP + '{$}'),
+        rx('(?:need|bring|have)\\s+(?:about|around|roughly|~)?\\s*{$}\\s*(?:at|to)\\s+clos(?:e|ing)')]);
       q.pi = firstMoney(t, [rx('Monthly\\s+Principal\\s*&\\s*Interest[^\\n$]{0,12}{$}'), rx('\\b(?:P\\s*&\\s*I|P\\s+and\\s+I|principal\\s*(?:&|and)\\s*interest)' + GAP + '{$}')]);
-      q.total = firstMoney(t, [rx('Estimated\\s+Total(?:\\s+Monthly\\s+Payment)?[^\\n$]{0,12}{$}'),
-        rx('\\b(?:total\\s+(?:monthly\\s+)?payment|total\\s+housing\\s+payment|PITIA?|monthly\\s+payment)' + GAP + '{$}'), rx('\\bpayment' + GAP + '{$}')]);
+      m = first(t, [rx('Estimated\\s+Total(?:\\s+Monthly\\s+Payment)?[^\\n$]{0,12}{$}'),
+        rx('\\b(?:total\\s+(?:monthly\\s+)?payment|total\\s+housing\\s+payment|PITIA?|monthly\\s+payment)' + '[^\\n$]{0,80}?' + '{$}'), rx('\\bpayment' + GAP + '{$}')]);
+      q.total = m ? money(m[1]) : null;
+      if (m && !isForm){   // what a bundled payment says it includes ("about $2,290 with taxes, insurance and MIP")
+        const a = t.lastIndexOf('\n', m.index) + 1, e = t.indexOf('\n', m.index + m[0].length), line = t.slice(a, e < 0 ? t.length : e);
+        const inc = [[/tax/i, 'taxes'], [/insurance|\bins\b|\bHOI\b/i, 'insurance'], [/\bPMI\b/i, 'PMI'], [/\bMIP\b/i, 'MIP'], [/\bHOA\b/i, 'HOA'], [/escrow/i, 'escrow']].filter(([re]) => re.test(line.replace(/\bmortgage\s+insurance/i, m2 => /fha/i.test(t) ? 'MIP' : 'PMI'))).map(x => x[1]);
+        if (/\bPITI/i.test(line)) ['taxes', 'insurance'].forEach(w => { if (!inc.includes(w)) inc.unshift(w); });
+        if (inc.length) q.totalIncl = inc.join(', ');
+      }
       q.ufmip = firstMoney(t, [rx('(?:upfront\\s+(?:FHA\\s+)?(?:mortgage\\s+insurance(?:\\s+premium)?|MIP)|\\bUFMIP\\b|(?:VA\\s+)?funding\\s+fee)' + GAP + '{$}')]);
       m = t.match(/LOAN\s+TERM[ \t:]*(\d{1,2})\s*(?:years?|yrs?)/i) || t.match(/\b(10|15|20|25|30|40)[- ]?(?:year|yr)s?\b/i);
       q.term = m ? parseInt(m[1], 10) : null;
@@ -1647,6 +1675,122 @@
       m = t.match(/PRODUCT[ \t:]+([^\n]{3,60}?)(?:[ \t]{2,}|$)/im);
       q.arm = !!((m && /adjustable|\bARM\b|\d\/\d/i.test(m[1])) || (!isForm && /\b(?:ARM|adjustable)\b|\b\d{1,2}\/[16]\b/i.test(t)));
       return q;
+    }
+    // ---- informal quotes ----
+    // Rates written without a % ("6.5 no pts", "can do 6.625"), told apart from prices (99.25), fees and years.
+    function bareRates(t){
+      const out = [];
+      for (const m of t.matchAll(/(^|[\s@(:~])(\d{1,2}\.\d{1,3})(?![\d%]|\s*%|\s*(?:points?|pts?|credit|years?|yrs?|\/|apr\b))/gi)){
+        const v = parseFloat(m[2]), before = t.slice(Math.max(0, m.index - 8), m.index + m[1].length);
+        if (v < 2.5 || v > 12 || /\$|\bapr\b|point|pts|credit|price|fee|down|ltv/i.test(before)) continue;
+        out.push(v);
+      }
+      return out;
+    }
+    const rateCands = t => { const r = percents(t).rate; return r.length ? r : bareRates(t); };
+    // a fee worksheet: one fee per line. Lender fees are added up separately; prepaids and escrow count toward the total only.
+    function worksheet(t){
+      const L = /origination|processing|underwriting|application|admin(?:istration)?|doc(?:ument)?\s*prep|lender\s+fee|commitment|broker\s+(?:fee|comp)|rate\s+lock\s+fee/i;
+      const SKIP = /total|cash\s+to|down\s+payment|earnest|^\s*deposit|(?:lender|seller)\s+credit|payment|price|loan\s+amount|value|balance|\bP\s*&\s*I\b/i;
+      let lenderSum = 0, lenderN = 0, allSum = 0, allN = 0;
+      t.split('\n').forEach(l => {
+        const m = l.match(rx('^[ \\t]*([A-Za-z][^$\\n]{2,60}?)[ \\t:.\\-]*{$}[ \\t]*$')); if (!m) return;
+        const label = m[1], v = money(m[2]); if (v == null || SKIP.test(label)) return;
+        allSum += v; allN++;
+        if (L.test(label) && !/discount|point/i.test(label)){ lenderSum += v; lenderN++; }
+      });
+      return { lenderSum: Math.round(lenderSum * 100) / 100, lenderN, allSum: Math.round(allSum * 100) / 100, allN };
+    }
+    // Tables: one label per row with a value per option (scenario sheets), or one option per row under a header (rate sheets).
+    const TOK = /\(\s*-?\$?\s?\d[\d,]*(?:\.\d+)?\s*%?\s*\)|-?\$?\s?\d[\d,]*(?:\.\d+)?\s*%?/g;
+    const toks = s => [...s.matchAll(TOK)].map(m => ({ i: m.index, v: parseFloat(m[0].replace(/[^\d.]/g, '')) * (/^\s*[(-]/.test(m[0]) ? -1 : 1), pct: /%/.test(m[0]), usd: /\$/.test(m[0]) })).filter(x => isFinite(x.v));
+    const FIELDS = [['apr', /\bAPR\b|annual\s+percentage/i], ['pi', /p\s*&\s*i\b|principal/i], ['total', /payment|\bpiti/i], ['pts', /point|\bpts?\b|discount|buy\s*-?\s*down\s+cost/i],
+      ['price', /^(?!.*(?:purchase|sales?|home|list)\s+price).*\b(?:price|pricing)\b/i], ['credits', /credit|rebate/i], ['A', /origination|lender(?:'s)?\s+(?:fees?|charges)|underwriting|processing/i],
+      ['J', /closing\s+costs?|total\s+(?:fees|costs)/i], ['ctc', /cash\s+(?:to|at|needed|due)|funds\s+to\s+close/i], ['amount', /loan\s+(?:amount|amt)|base\s+loan/i], ['rate', /\brate\b|interest/i], ['term', /\bterm\b/i]];
+    const fieldOf = label => { const f = FIELDS.find(([, re]) => re.test(label)); return f ? f[0] : null; };
+    function put(q, f, tk){
+      const v = tk.v, a = Math.abs(v);
+      if (f === 'rate' || f === 'apr'){ if (a >= 1.5 && a <= 16) q[f] = a; }
+      else if (f === 'pts'){ if (tk.usd || a >= 10) q.ptsAmt = v; else q.ptsPct = v; }
+      else if (f === 'price'){ if (a > 90 && a < 110) q.ptsPct = Math.round((100 - a) * 1000) / 1000; }
+      else if (f === 'credits'){ if (tk.usd || a >= 10) q.credits = a; else if (a) q.ptsPct = -a; }
+      else if (f === 'term'){ if (a >= 5 && a <= 40) q.term = a; }
+      else q[f] = a;
+    }
+    const cellsOf = l => l.split(/\t|\s{2,}|\s*\|\s*/).map(x => x.trim()).filter(Boolean);
+    function headInfo(h){
+      const o = { option: h.slice(0, 60) }, m = h.match(/\b(10|15|20|25|30|40)\s*-?\s*(?:yr|year)/i);
+      if (m) o.term = +m[1];
+      const ty = TYPES.filter(([, re]) => re.test(h)).map(([k]) => k); if (ty.length === 1) o.type = ty[0];
+      if (/\bARM\b|adjustable|\d\/[16]\b/i.test(h)) o.arm = true;
+      return o;
+    }
+    function columnTable(t){
+      const lines = t.split('\n'), rows = [];
+      lines.forEach((l, i) => { const ts = toks(l); if (!ts.length) return; const label = l.slice(0, ts[0].i).replace(/[|:\t]+/g, ' ').trim(); if (label.replace(/[^a-z&]/gi, '').length >= 2 && !/[a-z]{2}/i.test(l.slice(ts[0].i).replace(/\bpts?\b/gi, ''))) rows.push({ i, label, ts, f: fieldOf(label) }); });   // only numbers after the label: a table row
+      const rr = rows.find(r => r.f === 'rate' && r.ts.length >= 2 && r.ts.every(x => x.v >= 1.5 && x.v <= 16));
+      if (!rr) return null;
+      const N = rr.ts.length, body = rows.filter(r => r.f && r.ts.length === N);
+      if (body.length < 2) return null;
+      const qs = Array.from({ length: N }, () => ({}));
+      body.forEach(r => r.ts.forEach((tk, k) => put(qs[k], r.f, tk)));
+      const top = Math.min(...body.map(r => r.i));
+      for (let i = top - 1; i >= Math.max(0, top - 3); i--){
+        let c = cellsOf(lines[i]); if (c.length === N + 1) c = c.slice(1);
+        if (c.length === N){ c.forEach((h, k) => Object.assign(qs[k], headInfo(h))); break; }
+      }
+      qs.forEach((q, k) => { if (!q.option) q.option = 'Option ' + 'ABCDEF'[k]; });
+      return qs;
+    }
+    function rowsTable(t){
+      const lines = t.split('\n');
+      for (let i = 0; i < lines.length - 2; i++){
+        if (/\d/.test(lines[i])) continue;
+        let heads = cellsOf(lines[i]); if (heads.length < 2) heads = lines[i].trim().split(/\s+/);
+        const fs = heads.map(fieldOf);
+        if (heads.length < 2 || fs.some(f => !f) || !fs.includes('rate')) continue;
+        const qs = [];
+        for (let j = i + 1; j < lines.length; j++){
+          const ts = toks(lines[j]);
+          if (ts.length !== fs.length || /[a-z]{3}/i.test(lines[j])) break;
+          const q = {}; ts.forEach((tk, k) => put(q, fs[k], tk));
+          if (fs.includes('pts') || fs.includes('price') || fs.includes('credits')){ if (q.ptsPct == null && q.ptsAmt == null) q.ptsPct = 0; }
+          if (q.rate != null) qs.push(q);
+        }
+        if (qs.length >= 2) return qs;
+      }
+      return null;
+    }
+    // Options written as blocks ("Option 1 … Option 2 …"), or as paragraphs that each hold one rate.
+    function blocks(t){
+      const heads = [...t.matchAll(/^[ \t]*(?:option|scenario|choice|program|quote|offer)[ \t]*#?[ \t]*(?:[A-Z]|\d{1,2})\b[^\n]*$/gim)];
+      if (heads.length >= 2){
+        const b = heads.map((h, k) => ({ option: h[0].trim().slice(0, 60), text: t.slice(h.index, k + 1 < heads.length ? heads[k + 1].index : t.length) }));
+        if (b.filter(x => rateCands(x.text).length).length >= 2) return b;
+      }
+      const segs = t.split(/\n[ \t]*\n/).filter(x => rateCands(x).length === 1 && /point|pts|credit|fee|cost|apr|payment|p\s*&\s*i/i.test(x));
+      return segs.length >= 2 ? segs.map(x => ({ option: x.trim().split('\n')[0].slice(0, 60), text: x })) : null;
+    }
+    // "6.625 with a .25 credit or 6.375 with 1 pt": several options in one sentence
+    function inlineOptions(t){
+      const out = [];
+      t.split('\n').forEach(l => {
+        if (rateCands(l).length < 2) return;
+        const parts = l.split(/\s+or\s+|;\s*|\s+\/\s+|\.\s+(?=[A-Z])/i).filter(x => rateCands(x).length === 1);
+        if (parts.length >= 2) parts.forEach(x => out.push(x.trim()));
+      });
+      return out.length >= 2 ? out : null;
+    }
+    // A pre-approval letter: the most you can borrow or pay, not a rate quote.
+    function preapproval(raw){
+      const t = String(raw || '').replace(/\r/g, '');
+      if (!/pre-?\s?approv|pre-?\s?qualif|conditional(?:ly)?\s+approv|approval\s+letter/i.test(t)) return null;
+      let m = t.match(rx('(?:purchase|sales?)\\s+price[^\\n$]{0,30}?{$}')), kind = 'price';
+      if (!m){ m = t.match(rx('(?:loan|mortgage)(?:\\s+amount)?[^\\n$]{0,30}?{$}')); kind = 'loan'; }
+      if (!m){ m = t.match(rx('up\\s+to\\s*{$}')); kind = 'price'; }
+      if (!m) return null;
+      const e = t.match(/(?:expires?|expiration(?:\s+date)?|valid\s+(?:through|until|for)|good\s+(?:through|until|for))(?:\s+on)?[\s:]*([A-Z][a-z]+\.?\s+\d{1,2},?\s+\d{4}|\d{1,2}\/\d{1,2}\/\d{2,4}|\d{2,3}\s+days)/i);
+      return { max: money(m[1]), kind, type: loanType(t, false), lender: lenderName(t, false), expires: e ? e[1] : '' };
     }
     // A lender's message often lists several rate options, one per line ("6.25% / 1 pt / $1,200 fees").
     function optionLines(t){
@@ -1660,19 +1804,41 @@
     }
     function parse(raw, how){
       if (how && how.ocr) raw = ocrFix(String(raw || ''));
-      const t = String(raw || '').replace(/\r/g, '').replace(/[\u00a0\u2007\u202f]/g, ' ').replace(/[\u2010-\u2015\u2212]/g, '-').replace(/[ \t]+\n/g, '\n');
+      const t = String(raw || '').replace(/\r/g, '').replace(/[\u00a0\u2007\u202f]/g, ' ').replace(/[\u2010-\u2015\u2212]/g, '-').replace(/[ \t]+\n/g, '\n')
+        .replace(/(^|[^\d.,$])\.(\d{1,3})\b(?!,)/g, '$10.$2')   // ".25 credit" → "0.25 credit"
+        .replace(/(^|[^\w.])\$?(\d{1,3}(?:\.\d{1,2})?)\s?[kK]\b/g, (x, a, n) => a + '$' + Math.round(parseFloat(n) * 1000).toLocaleString('en-US'));   // "8.5k" → "$8,500"
       const isLE = /Loan\s+Estimate/i.test(t) && /Origination\s+Charges|Closing\s+Cost\s+Details|Loan\s+Terms/i.test(t);
       const isCD = !isLE && /Closing\s+Disclosure/i.test(t) && /Origination\s+Charges|Loan\s+Terms/i.test(t);
       const isForm = isLE || isCD;
       const base = { kind: isLE ? 'le' : isCD ? 'cd' : 'text', lender: lenderName(t, isForm), type: loanType(t, isForm) };
-      const opts = isForm ? [] : optionLines(t);
-      const list = opts.length >= 2
-        ? opts.map(l => { const whole = fields(t, false), one = fields(l, false);
-            const noPts = one.ptsPct == null && one.ptsAmt == null;
-            return Object.assign({}, whole, { rate: one.rate, apr: one.apr, ptsPct: noPts ? 0 : one.ptsPct, ptsAmt: noPts ? 0 : one.ptsAmt, A: one.A, credits: one.credits,
-              J: one.J != null ? one.J : null, ctc: one.ctc, pi: one.pi, total: one.total, option: l.trim().slice(0, 80) }); })
-        : [fields(t, isForm)];
-      return list.map(q => Object.assign({}, base, q)).filter(q => q.rate != null || q.J != null || q.A != null || q.amount != null);
+      let list;
+      if (isForm) list = [fields(t, true)];
+      else {
+        const whole = fields(t, false);
+        // values said once for every option (loan amount, term, "fees 1,495 either way") fill what an option leaves out
+        const SHARED = ['amount', 'term', 'A', 'aSum', 'type', 'arm', 'lock'];
+        const withShared = q => { const o = Object.assign({}, q); SHARED.forEach(k => { if (o[k] == null && whole[k] != null) o[k] = whole[k]; }); return o; };
+        const OPT = ['rate', 'apr', 'ptsPct', 'ptsAmt', 'A', 'aSum', 'credits', 'J', 'jSum', 'ctc', 'pi', 'total', 'totalIncl', 'term', 'type', 'arm'];
+        const pick = (one, extra) => { const o = Object.assign({}, extra); OPT.forEach(k => { if (one[k] != null && one[k] !== false) o[k] = one[k]; }); if (o.ptsPct == null && o.ptsAmt == null){ o.ptsPct = 0; o.ptsAmt = 0; } return withShared(o); };
+        const table = columnTable(t) || rowsTable(t);
+        const blk = !table && blocks(t);
+        const inl = !table && !blk && inlineOptions(t);
+        const lines = !table && !blk && !inl ? t.split('\n').filter(l => rateCands(l).length === 1 && /point|pts|credit|fee|cost|apr/i.test(l)) : [];
+        if (table) list = table.map(q => withShared(Object.assign({ ptsPct: q.ptsPct == null && q.ptsAmt == null ? null : undefined }, q)));
+        else if (blk) list = blk.map(b => pick(fields(b.text, false), { option: b.option }));
+        else if (inl) list = inl.map(x => pick(fields(x, false), { option: x.slice(0, 80) }));
+        else if (lines.length >= 2) list = lines.map(l => pick(fields(l, false), { option: l.trim().slice(0, 80) }));
+        else list = [whole];
+        // an unlabeled "payment" that matches rate × loan amount is principal & interest, not the full payment
+        list.forEach(q => {
+          if (q.pi == null && q.total > 0 && !q.totalIncl && q.amount > 0 && q.rate > 0){
+            const n = (q.term || 30) * 12, r = q.rate / 1200, p = q.amount * r / (1 - Math.pow(1 + r, -n));
+            if (Math.abs(q.total - p) / p < 0.02){ q.pi = q.total; q.total = null; }
+          }
+        });
+      }
+      return list.map(q => Object.assign({}, base, q, { lender: q.lender || base.lender, type: q.type || base.type }))
+        .filter(q => q.rate != null || q.J != null || q.A != null || q.pi != null || q.ctc != null);
     }
     // pdf.js text items → lines: items at the same height are one line, in left-to-right order; a wide gap
     // (another column of the form) becomes two spaces so labels and values in different columns stay apart.
@@ -1700,7 +1866,7 @@
         return out.replace(/[ \t]+$/, '');
       }).join('\n');
     }
-    return { parse, linesFromItems, ocrFix };
+    return { parse, preapproval, linesFromItems, ocrFix };
   })();
   // ===== end quote parser =====
 
@@ -1788,7 +1954,9 @@
     const d = {};
     d.ptsPct = q.ptsPct != null ? q.ptsPct : (q.ptsAmt != null && q.amount > 0 ? qr3(q.ptsAmt / q.amount * 100) : null);
     d.ptsAmt = q.ptsAmt != null ? q.ptsAmt : (q.ptsPct != null && q.amount > 0 ? q.amount * q.ptsPct / 100 : null);
-    const fees = q.A != null ? q.A + (q.kind === 'text' ? d.ptsAmt || 0 : 0) : d.ptsAmt;   // on the form, A already includes the points
+    // on the form, A already includes the points; a typed quote's "lender fees" usually doesn't. Negative points are a credit.
+    const pa = d.ptsAmt || 0;
+    const fees = q.A == null && d.ptsAmt == null ? null : (q.A != null ? q.A + (q.kind === 'text' && pa > 0 ? pa : 0) : Math.max(0, pa)) + Math.min(0, pa);
     d.lenderCost = fees != null || q.credits != null ? (fees || 0) - (q.credits || 0) : null;
     if (q.amount > 0 && q.rate > 0){
       const n = (q.term || 30) * 12, r = q.rate / 100 / 12, pay = pmt(q.amount, q.rate / 100, n), k = Math.min(60, n);
@@ -1806,7 +1974,7 @@
     ['Interest rate', 'rate', 'pct', 'low', 1],
     ['APR', 'apr', 'pct', 'low', 1],
     ['Points', 'ptsPct', 'pts', 'low', 1],
-    ['Origination charges (A)', 'A', 'money', 'low', 1],
+    ['Lender fees / origination (A)', 'A', 'money', 'low', 1],
     ['Lender credits', 'credits', 'money', 'high'],
     ['Total closing costs (J)', 'J', 'money', 'low', 1],
     ['Cash to close', 'ctc', 'money', 'low'],
@@ -1824,7 +1992,7 @@
     if (kind === 'type') return `<select class="qin${q.type ? '' : ' miss'}" data-q="${q.id}" data-k="type" aria-label="${label}"><option value="">Pick…</option>${['fha', 'conv', 'va'].map(t => `<option value="${t}"${q.type === t ? ' selected' : ''}>${TYPES[t]}</option>`).join('')}</select>`;
     if (kind === 'text') return `<input class="qin qtxt" data-q="${q.id}" data-k="${k}" value="${escR(v || '')}" placeholder="lender name" aria-label="${label}" spellcheck="false">`;
     const pre = kind === 'money' ? '<i>$</i>' : '', suf = kind === 'pct' ? '<i>%</i>' : kind === 'pts' ? '<i>pts</i>' : '';
-    return `<span class="qf${miss}">${pre}<input class="qin" data-q="${q.id}" data-k="${k}" inputmode="decimal" value="${qFmt(k, v)}" placeholder="—" aria-label="${label}">${suf}</span>` + (kind === 'pts' ? `<span class="qsub" data-q="${q.id}" data-sub="pts"></span>` : '');
+    return `<span class="qf${miss}">${pre}<input class="qin" data-q="${q.id}" data-k="${k}" inputmode="decimal" value="${qFmt(k, v)}" placeholder="—" aria-label="${label}">${suf}</span>` + (kind === 'pts' || k === 'A' || k === 'J' || k === 'total' ? `<span class="qsub" data-q="${q.id}" data-sub="${kind === 'pts' ? 'pts' : k}"></span>` : '');
   }
   function renderQuotes(){
     const wrap = $('qWrap'), tbl = $('qTbl');
@@ -1857,7 +2025,12 @@
     });
     QUOTES.forEach(q => {
       const s = tbl.querySelector(`.qsub[data-q="${q.id}"]`); const d = D[q.id];
-      if (s) s.textContent = q.ptsPct == null && d.ptsPct != null ? qr3(d.ptsPct) + ' pts' : d.ptsAmt > 0 ? fmt0(d.ptsAmt) : '';
+      if (s) s.textContent = d.ptsAmt < 0 ? 'credit ' + fmt0(-d.ptsAmt) + (q.ptsPct == null && d.ptsPct != null ? ' (' + qr3(d.ptsPct) + ' pts)' : '')
+        : q.ptsPct == null && d.ptsPct != null ? qr3(d.ptsPct) + ' pts' : d.ptsAmt > 0 ? fmt0(d.ptsAmt) : '';
+      const sub = (k, txt) => { const e = tbl.querySelector(`.qsub[data-q="${q.id}"][data-sub="${k}"]`); if (e) e.textContent = txt; };
+      sub('A', q.aSum ? 'added up from the fee list' : q.kind === 'text' && q.A != null && d.ptsAmt > 0 ? '+ ' + fmt0(d.ptsAmt) + ' points' : '');
+      sub('J', q.jSum ? 'added up from the fee list — check it' : '');
+      sub('total', q.totalIncl ? 'incl. ' + q.totalIncl : '');
       const th = tbl.querySelector(`th[data-q="${q.id}"]`); if (th) th.classList.toggle('on', q.id === qUsing);
       tbl.querySelectorAll(`td[data-q="${q.id}"]`).forEach(c => c.classList.toggle('on', q.id === qUsing));
     });
@@ -1876,7 +2049,7 @@
       if (Math.abs(q.pi - exp) / exp > 0.02) notes.push(`Quote ${i + 1}: the loan amount, rate and monthly principal & interest don’t add up (that rate and amount would be about ${fmt0(exp)} a month). One of them was probably misread or mistyped — check them.`);
     });
     if (QUOTES.some(q => q.ocr)) notes.push('Numbers read from pictures or scans can be off by a digit (an 8 read as a 3, a missing comma). Check each one against the original.');
-    notes.push('“Interest + lender fees, first 5 years” is the interest you’d pay over 5 years plus the lender’s origination charges (points included), minus lender credits. Title, taxes, insurance and escrow are left out because they don’t depend on which lender you pick.');
+    notes.push('“Interest + lender fees, first 5 years” is the interest you’d pay over 5 years plus the lender’s fees and points, minus lender credits. Title, taxes, insurance and escrow are left out because they don’t depend on which lender you pick.');
     $('qNote').innerHTML = notes.map(n => `<p>${escR(n)}</p>`).join('');
   }
   function qStatus(kind, msg){
@@ -1884,6 +2057,26 @@
     if (!msg){ el.innerHTML = ''; return; }
     el.insertAdjacentHTML('beforeend', `<div class="alert ${kind}">${escR(msg)}</div>`);
     while (el.children.length > 4) el.removeChild(el.firstChild);
+  }
+  // A pre-approval letter fills "Approved up to" in Lender pre-approval; it isn't a rate quote.
+  function useLetter(pa, name, alsoQuote){
+    const set = (id, v, ev) => { const el = $(id); el.value = v; el.dispatchEvent(new Event(ev || 'input', { bubbles: true })); };
+    if (!$('preOn').checked){ $('preOn').checked = true; $('preOn').dispatchEvent(new Event('change', { bubbles: true })); }
+    if (pa.type) set('preType', pa.type, 'change');
+    if (pa.lender && !$('preLender').value.trim()) set('preLender', pa.lender);
+    set('preAmtKind', pa.kind, 'change');
+    set('preAmt', Math.round(pa.max).toLocaleString('en-US'));
+    qStatus('good', `Read a pre-approval${pa.lender ? ' from ' + pa.lender : ''}${name ? ' (' + name + ')' : ''}: up to ${fmt0(pa.max)} ${pa.kind === 'loan' ? 'loan amount' : 'purchase price'}${pa.expires ? ', good until ' + pa.expires : ''}. It’s filled in under Lender pre-approval as “Approved up to”, so you’ll be warned if a home goes over it.${alsoQuote ? '' : ' A pre-approval isn’t a rate quote, so nothing was added to the comparison.'}`);
+    $('preAmt').closest('.card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function takeText(text, name, ocr){
+    const pa = QP.preapproval(text);
+    let list = QP.parse(text, { ocr });
+    if (pa && !list.some(q => q.rate != null)) list = [];
+    if (list[0] && list[0].kind !== 'text') list = list.slice(0, 1);   // a Loan Estimate is one quote
+    if (pa) useLetter(pa, name, list.length > 0);
+    if (list.length){ list.forEach(q => { q.ocr = !!ocr; }); addQuotes(list, name, ocr); }
+    return !!(pa || list.length);
   }
   function addQuotes(list, label, ocr){
     let added = 0;
@@ -1935,10 +2128,8 @@
           shots.push({ name, text: await ocrCanvas(c) }); c.width = c.height = 0;
           continue;
         }
-        const list = QP.parse(text, { ocr });
         if (!text.replace(/\s+/g, '').length) qStatus('warn', `Couldn’t find any text in ${name}. Use “Type one in” and copy the numbers from it.`);
-        else if (!list.length) qStatus('warn', `Couldn’t find a rate or costs in ${name}. Is it a Loan Estimate or a quote? You can add it with “Type one in”.`);
-        else { list.forEach(q => { q.ocr = ocr; }); addQuotes(isPdf ? list.slice(0, 1) : list, name, ocr); }
+        else if (!takeText(text, name, ocr)) qStatus('warn', `Couldn’t find a rate or costs in ${name}. Is it a Loan Estimate or a quote? You can add it with “Type one in”.`);
       } catch(e){
         try { console.warn('Quote reader:', e); } catch(_){}
         const n = e && e.name, msg = String(e && (e.message || e));
@@ -1954,10 +2145,8 @@
       const add = (list, label) => { list.forEach(q => { q.ocr = true; }); addQuotes(list, label, true); };
       if (joint.length === 1 && joint[0].kind !== 'text') add(joint, shots.length + ' pictures');
       else shots.forEach(x => {
-        const list = QP.parse(x.text, { ocr: true });
         if (!x.text.replace(/\s+/g, '').length) qStatus('warn', `Couldn’t find any text in ${x.name}. Use “Type one in” and copy the numbers from it.`);
-        else if (!list.length) qStatus('warn', `Couldn’t find a rate or costs in ${x.name}. If it’s one page of a Loan Estimate, add all its pages together. Or use “Type one in”.`);
-        else add(list, x.name);
+        else if (!takeText(x.text, x.name, true)) qStatus('warn', `Couldn’t find a rate or costs in ${x.name}. If it’s one page of a Loan Estimate, add all its pages together. Or use “Type one in”.`);
       });
     }
     qBusy(''); ocrLog = null;
@@ -1970,7 +2159,7 @@
     set('preLender', q.lender || '');
     if (q.rate > 0) set('preRate', String(qr3(q.rate)));
     const d = qDerive(q);
-    set('prePoints', d.ptsPct != null ? String(qr3(d.ptsPct)) : '');
+    set('prePoints', d.ptsPct != null ? String(qr3(Math.max(0, d.ptsPct))) : '');   // a credit isn't points you pay
     // Section J already counts the points (once, in the calculator) and lender credits. An FHA upfront MIP or VA funding
     // fee rolled into the loan is added by the calculator itself, so it comes out of J here.
     const uf = (q.type === 'fha' || q.type === 'va') && q.ufmip > 0 ? q.ufmip : 0;
@@ -1990,9 +2179,8 @@
   $('qPasteCancel').addEventListener('click', () => { $('qPasteTxt').value = ''; $('qPasteWrap').classList.add('hide'); });
   $('qPasteGo').addEventListener('click', () => {
     const t = $('qPasteTxt').value; if (!t.trim()) return;
-    const list = QP.parse(t);
-    if (!list.length){ qStatus('warn', 'Couldn’t find a rate or costs in that text. You can add it with “Type one in”.'); return; }
-    if (addQuotes(list)){ $('qPasteTxt').value = ''; $('qPasteWrap').classList.add('hide'); }
+    if (!takeText(t, '', false)){ qStatus('warn', 'Couldn’t find a rate or costs in that text. You can add it with “Type one in”.'); return; }
+    $('qPasteTxt').value = ''; $('qPasteWrap').classList.add('hide');
   });
   $('qBlankBtn').addEventListener('click', () => {
     if (addQuotes([{ kind: 'manual', lender: '', type: '' }], '')){
@@ -2003,7 +2191,13 @@
     const el = e.target, q = QUOTES.find(x => String(x.id) === el.dataset.q); if (!q) return;
     const k = el.dataset.k;
     if (k === 'lender' || k === 'type') q[k] = el.value;
-    else { const v = parseFloat(el.value.replace(/[^0-9.]/g, '')); q[k] = el.value.trim() === '' || !isFinite(v) ? null : v; if (k === 'ptsPct') q.ptsAmt = null; }
+    else {
+      let v = parseFloat(el.value.replace(/[^0-9.]/g, ''));
+      if (k === 'ptsPct' && /^\s*[-(]/.test(el.value)) v = -v;   // "-0.375" or "(0.375)" = a credit
+      q[k] = el.value.trim() === '' || !isFinite(v) ? null : v;
+      if (k === 'ptsPct') q.ptsAmt = null;
+      if (k === 'A') q.aSum = false; if (k === 'J') q.jSum = false; if (k === 'total') q.totalIncl = '';
+    }
     const box = el.closest('.qf'); if (box) box.classList.toggle('miss', false);
     if (k === 'type') el.classList.toggle('miss', !el.value);
     qRefresh();

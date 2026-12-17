@@ -139,5 +139,251 @@
     "J": 8054
    }
   ]
+ },
+ {
+  "name": "Scenario table: options in columns (pasted from an email, tab-separated)",
+  "text": "Loan Scenarios for 412 Birch Ln — prepared by Alicia Moreno, Lakeshore Mortgage Group\nPurchase price $375,000 | Down payment 5% | Loan amount $356,250 | Conventional 30-yr fixed\n\n\tOption A\tOption B\tOption C\nRate\t6.250%\t6.500%\t6.875%\nAPR\t6.512%\t6.648%\t6.921%\nDiscount points\t1.000\t0.250\t(0.375)\nLender fees\t$1,295\t$1,295\t$1,295\nEst. closing costs\t$12,480\t$9,808\t$7,582\nP&I\t$2,193.49\t$2,251.74\t$2,340.31\nEst. cash to close\t$31,230\t$28,558\t$26,332\n",
+  "expect": [
+   {
+    "lender": "Lakeshore Mortgage Group",
+    "type": "conv",
+    "amount": 356250,
+    "term": 30,
+    "option": "Option A",
+    "rate": 6.25,
+    "apr": 6.512,
+    "ptsPct": 1,
+    "A": 1295,
+    "J": 12480,
+    "pi": 2193.49,
+    "ctc": 31230
+   },
+   {
+    "option": "Option B",
+    "rate": 6.5,
+    "ptsPct": 0.25,
+    "J": 9808
+   },
+   {
+    "option": "Option C",
+    "rate": 6.875,
+    "apr": 6.921,
+    "ptsPct": -0.375,
+    "J": 7582,
+    "ctc": 26332
+   }
+  ]
+ },
+ {
+  "name": "Scenario table read from a screenshot (columns separated by wide gaps)",
+  "ocr": true,
+  "text": "FHA 30 Year Fixed - Loan amount $279,754\n           Par        Buy down\nRate       6.500%     6.125%\nPoints     0          1.25\nAPR        7.18%      6.97%\nP&I        $1,800     $1,729\n- Dev @ Bluewater Mortgage",
+  "expect": [
+   {
+    "lender": "Bluewater Mortgage",
+    "type": "fha",
+    "option": "Par",
+    "rate": 6.5,
+    "ptsPct": 0,
+    "apr": 7.18,
+    "pi": 1800
+   },
+   {
+    "option": "Buy down",
+    "rate": 6.125,
+    "ptsPct": 1.25,
+    "pi": 1729
+   }
+  ]
+ },
+ {
+  "name": "Verbose email with Option 1 / Option 2 blocks",
+  "text": "Hi Jordan,\n\nGreat talking with you today! As promised, here are a couple of options for the FHA loan on the Maple Ave property. These are based on a purchase price of $289,900 with 3.5% down, so a base loan amount of $279,754 (plus the upfront MIP).\n\nOption 1 – Lowest rate\nRate: 5.990% (APR 6.85%)\nPoints: 1.5 ($4,196)\nMonthly P&I: $1,705\nEstimated cash to close: $19,850\n\nOption 2 – No points\nRate: 6.375% (APR 7.02%)\nPoints: none\nLender credit: $600\nMonthly P&I: $1,776\nEstimated cash to close: $15,060\n\nYour total monthly payment including taxes, insurance and MIP would be about $2,290 with Option 2.\n\nRates are as of this morning and not locked. Let me know which way you're leaning!\n\nThanks,\nPriya Shah\nSenior Loan Officer | Crestview Home Loans | NMLS #445566",
+  "expect": [
+   {
+    "lender": "Crestview Home Loans",
+    "type": "fha",
+    "amount": 279754,
+    "rate": 5.99,
+    "apr": 6.85,
+    "ptsPct": 1.5,
+    "ptsAmt": 4196,
+    "pi": 1705,
+    "ctc": 19850
+   },
+   {
+    "rate": 6.375,
+    "apr": 7.02,
+    "ptsPct": 0,
+    "credits": 600,
+    "pi": 1776,
+    "ctc": 15060,
+    "total": 2290,
+    "totalIncl": "taxes, insurance, MIP"
+   }
+  ]
+ },
+ {
+  "name": "Bare-bones text: no % sign, no $ sign",
+  "text": "6.5 no pts 1500 fees fha",
+  "expect": [
+   {
+    "type": "fha",
+    "rate": 6.5,
+    "ptsPct": 0,
+    "A": 1500
+   }
+  ]
+ },
+ {
+  "name": "Two options in one sentence, credit written as points",
+  "text": "Can do 6.625 with a .25 credit or 6.375 with 1 pt. Fees 1,495 either way.",
+  "expect": [
+   {
+    "rate": 6.625,
+    "ptsPct": -0.25,
+    "A": 1495
+   },
+   {
+    "rate": 6.375,
+    "ptsPct": 1,
+    "A": 1495
+   }
+  ]
+ },
+ {
+  "name": "Rate sheet: one row per rate, price instead of points",
+  "ocr": true,
+  "text": "30 YR FIXED FHA - Pinecrest Lending\nRate    Price    APR\n6.125   99.250   6.98\n6.250   100.125  7.04\n6.500   101.000  7.19",
+  "expect": [
+   {
+    "lender": "Pinecrest Lending",
+    "type": "fha",
+    "term": 30,
+    "rate": 6.125,
+    "ptsPct": 0.75,
+    "apr": 6.98
+   },
+   {
+    "rate": 6.25,
+    "ptsPct": -0.125
+   },
+   {
+    "rate": 6.5,
+    "ptsPct": -1,
+    "apr": 7.19
+   }
+  ]
+ },
+ {
+  "name": "Fee worksheet: lender fees added up, total given",
+  "text": "Fee Worksheet - Summit Ridge Mortgage\nLoan Program: Conventional 30 Year Fixed   Rate: 6.750%   Loan Amount: $240,000\nOrigination Fee $995\nProcessing Fee $595\nUnderwriting Fee $850\nDiscount Points (0.500%) $1,200\nAppraisal Fee $625\nCredit Report $65\nFlood Certification $8\nTitle - Lender's Policy $1,040\nTitle - Settlement Fee $650\nRecording Fees $125\nPrepaid Interest (15 days) $666\nHomeowner's Insurance (12 mo) $1,560\nEscrow Deposit $1,410\nTotal Estimated Closing Costs $9,789",
+  "expect": [
+   {
+    "lender": "Summit Ridge Mortgage",
+    "type": "conv",
+    "amount": 240000,
+    "rate": 6.75,
+    "A": 2440,
+    "aSum": true,
+    "ptsPct": 0.5,
+    "ptsAmt": 1200,
+    "J": 9789
+   }
+  ]
+ },
+ {
+  "name": "Fee worksheet with no total line",
+  "text": "Summit Ridge Mortgage - fees\nRate 6.750%, loan amount $240,000\nOrigination Fee $995\nProcessing Fee $595\nUnderwriting Fee $850\nDiscount Points (0.500%) $1,200\nAppraisal Fee $625\nCredit Report $65\nFlood Certification $8\nTitle - Lender's Policy $1,040\nTitle - Settlement Fee $650\nRecording Fees $125\nPrepaid Interest (15 days) $666\nHomeowner's Insurance (12 mo) $1,560\nEscrow Deposit $1,410",
+  "expect": [
+   {
+    "A": 2440,
+    "J": 9789,
+    "jSum": true
+   }
+  ]
+ },
+ {
+  "name": "Payment with taxes and insurance bundled in",
+  "text": "Rate 6.875%, loan $250,000. Payment would be about $2,105/mo with taxes and insurance.",
+  "expect": [
+   {
+    "rate": 6.875,
+    "amount": 250000,
+    "total": 2105,
+    "totalIncl": "taxes, insurance",
+    "pi": null
+   }
+  ]
+ },
+ {
+  "name": "Unlabeled payment that is just principal & interest",
+  "text": "6.875% on $250,000 loan amount, 30 yr fixed. Payment $1,642.",
+  "expect": [
+   {
+    "rate": 6.875,
+    "amount": 250000,
+    "pi": 1642,
+    "total": null
+   }
+  ]
+ },
+ {
+  "name": "Verbose email, one quote among other percentages (down payment, tax rate)",
+  "text": "Hello Sam and Taylor,\n\nThank you for choosing Granite State Mortgage! Below is a summary of the conventional loan we discussed for the townhouse at 19 Ridge Rd.\n\nPurchase price: $415,000\nDown payment: 10% ($41,500)\nLoan amount: $373,500\nProperty taxes are estimated at 1.9% of value annually, and homeowners insurance around $1,450/yr.\n\nYour rate today would be 6.49% fixed for 30 years with 0.375 points ($1,400.63). APR 6.61%.\nLender fees total $1,890 (origination $1,100, processing $495, underwriting $295).\nEstimated closing costs: $11,240, and you'd need about $52,100 at closing after your $5,000 earnest money deposit.\nMonthly principal & interest: $2,358.31; with taxes, insurance and PMI the estimated total is $3,149.\n\nBest,\nRenee Caldwell\nGranite State Mortgage | NMLS 112233",
+  "expect": [
+   {
+    "lender": "Granite State Mortgage",
+    "type": "conv",
+    "amount": 373500,
+    "rate": 6.49,
+    "apr": 6.61,
+    "ptsPct": 0.375,
+    "ptsAmt": 1400.63,
+    "A": 1890,
+    "J": 11240,
+    "ctc": 52100,
+    "pi": 2358.31,
+    "total": 3149,
+    "totalIncl": "taxes, insurance, PMI"
+   }
+  ]
+ },
+ {
+  "name": "Shorthand thousands (8.5k, 22k)",
+  "text": "rate 6.75 0 points, closing costs about 8.5k, cash to close 22k",
+  "expect": [
+   {
+    "rate": 6.75,
+    "ptsPct": 0,
+    "J": 8500,
+    "ctc": 22000
+   }
+  ]
+ },
+ {
+  "name": "APR named after the rate, and \"no lender fees\"",
+  "text": "Quote: 30yr fixed VA at 5.875% APR 6.02%. VA funding fee 2.15% financed. No lender fees! Cash to close $4,200.",
+  "expect": [
+   {
+    "type": "va",
+    "rate": 5.875,
+    "apr": 6.02,
+    "A": 0,
+    "ctc": 4200
+   }
+  ]
+ },
+ {
+  "name": "Pre-approval letter: no quote, fills Approved up to",
+  "preapproval": {
+   "max": 310000,
+   "kind": "price",
+   "type": "fha",
+   "lender": "Harborline Lending",
+   "expires": "February 8, 2027"
+  },
+  "text": "PRE-APPROVAL LETTER\nDecember 10, 2026\nDear Jordan Lee,\nCongratulations! Based on the information you provided, you have been pre-approved for an FHA home loan with a maximum purchase price of $310,000 and a loan amount up to $299,150.\nThis pre-approval is subject to satisfactory appraisal and title, and expires on February 8, 2027.\nSincerely,\nMarcus Webb, Loan Officer\nHarborline Lending, NMLS 778899",
+  "expect": []
  }
 ]
