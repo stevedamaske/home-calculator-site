@@ -16,6 +16,16 @@ Some programs have a `byLoan` field: rules that differ by first-mortgage type (`
 - Not usable that day: CalHFA's rate page showed N/A for every first mortgage (add rates when it posts them). Kentucky's rate page redirects to a lender login and two indexed copies disagree. CHFA (Colorado) shows rates only to lenders. Montana's page moved to commerce.mt.gov/Housing/Homeownership/Current-Rates-Income-and-Purchase-Price-Limits and hasn't been read there yet. Hawaii hasn't been searched.
 - `national` includes `fannie-homeready-2500` (Fannie Mae's HomeReady credit, conventional only). Fannie's lender letter LL-2024-01 gives its end date; re-check it with the lender grants.
 
+## Keeping it current (every weekly run)
+
+Steve, Dec 20, 2026: the calculator is meant to be dynamic and plausible given the relevant data, and the Friday run is there to make it as close to real time as possible.
+
+- Refresh every `agencyRates` entry from the agency's live page, with its `repeat`, `convOver80` and `tip` values. If a page has no date, use the check date only when you read the live page that day.
+- Then look for posted rates in states that have none: up to 8 states a run, largest first, skipping ones checked in the last 4 weeks. Record what you found (page, or why it can't be used) in the run summary.
+- If a rate can't be confirmed as current, leave it out. The page then shows its labeled estimate, which is better than an old number.
+- If an agency's posted assistance size changes, update the program's `amount` and `amountText` to match.
+- In the summary, list the states still without posted rates, and any program whose posted rate is more than 14 days old.
+
 ## When refreshing `public/rates.json`
 
 - Never drop `program.conv.llpa`. It's Fannie Mae's Loan-Level Price Adjustment Matrix (purchase loans, terms over 15 years). When Fannie publishes a newer matrix, copy its numbers exactly and update `asOf`; if it can't be read, leave it alone.
