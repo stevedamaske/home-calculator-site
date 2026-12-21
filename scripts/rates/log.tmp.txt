@@ -1,22 +1,83 @@
-Traceback (most recent call last):
-  File "/home/runner/work/home-calculator-site/home-calculator-site/scripts/rates/build_state_rates.py", line 25, in <module>
-    with urllib.request.urlopen(req, timeout=1800) as r:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 215, in urlopen
-    return opener.open(url, data, timeout)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 521, in open
-    response = meth(req, response)
-               ^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 630, in http_response
-    response = self.parent.error(
-               ^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 559, in error
-    return self._call_chain(*args)
-           ^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 492, in _call_chain
-    result = func(*args)
-             ^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 639, in http_error_default
-    raise HTTPError(req.full_url, code, msg, hdrs, fp)
-urllib.error.HTTPError: HTTP Error 403: Forbidden
+== https://ffiec.cfpb.gov/v2/data-browser-api/view/aggregations?states=WY&years=2025&actions_taken=1&loan_purposes=1
+HTTP/2 206 
+content-type: application/json
+content-encoding: gzip
+content-security-policy: default-src 'self' blob:; script-src 'self' 'unsafe-inline' blob: data: https://tagmanager.google.com https://www.googletagmanager.com https://www.google-analytics.com https://*.cfpb.gov https://www.consumerfinance.gov; img-src 'self' blob: data: https://www.google-analytics.com https://raw.githubusercontent.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; object-src 'none'; frame-src 'self' https://www.youtube.com/ https://ffiec.cfpb.gov/; connect-src 'self' https://*.cfpb.gov https://www.consumerfinance.gov https://raw.githubusercontent.com https://ffiec-api.cfpb.gov https://ffiec.cfpb.gov https://*.mapbox.com https://www.google-analytics.com https://s3.amazonaws.com
+referrer-policy: strict-origin
+permissions-policy: autoplay=(), encrypted-media=(), fullscreen=(), geolocation=(), microphone=(), midi=()
+strict-transport-security: max-age=31536000; includeSubDomains; preload
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+x-xss-protection: 1; mode=block
+content-range: bytes 0-144/145
+content-length: 145
+vary: Accept-Encoding
+expires: Mon, 21 Dec 2026 01:56:32 GMT
+cache-control: max-age=0, no-cache, no-store
+pragma: no-cache
+date: Mon, 21 Dec 2026 01:56:32 GMT
+alt-svc: h3=":443"; ma=93600
+
+== https://files.ffiec.cfpb.gov/static-data/snapshot/2025/2025_public_lar_csv.zip
+HTTP/2 206 
+content-length: 601
+accept-ranges: bytes
+content-range: bytes 0-600/737139477
+last-modified: Tue, 23 Jun 2026 13:29:33 GMT
+etag: "20e9146b50ad4fe5dc33152a506090bd-88"
+content-type: application/zip
+expires: Mon, 21 Dec 2026 01:56:33 GMT
+cache-control: max-age=0, no-cache, no-store
+pragma: no-cache
+date: Mon, 21 Dec 2026 01:56:33 GMT
+server-timing: cdn-cache; desc=MISS
+server-timing: edge; dur=59
+server-timing: origin; dur=121
+alt-svc: h3=":443"; ma=93600
+akamai-grn: 0.b8c1c917.1797818192.373bcdea
+server-timing: ak_p; desc="1797818192937_399098296_926666218_18085_9180_2_29_15";dur=1
+$2025_public_lar_csv.csvux
+G	vA
+xDfeUEFFVUf%
+/><=
+
+== https://s3.amazonaws.com/cfpb-hmda-public/prod/snapshot-data/2025/2025_public_lar_csv.zip
+HTTP/1.1 403 Forbidden
+x-amz-request-id: GS6NXF8QE2PXKQBX
+x-amz-id-2: kGg6YANtg9q5jCEDL6kNrzpIPcm1/C1lLxbIsXMgKptx3vqJGGbx2Qt9+pwMil9aJbZ28I4ff5s=
+Date: Mon, 21 Dec 2026 01:56:33 GMT
+Content-Type: application/xml
+Server: AmazonS3
+Transfer-Encoding: chunked
+<?xml version="1.0" encoding="UTF-8"?>
+<Error><Code>AccessDenied</Code><Message>Access Denied</Message><RequestId>GS6NXF8QE2PXKQBX</RequestId><HostId>kGg6YANtg9q5jCEDL6kNrzpIPcm1/C1lLxbIsXMgKptx3vqJGGbx2Qt9+pwMil9aJbZ28I4ff5s=</HostId></Error>
+
+== https://singlefamily.fanniemae.com/media/9391/display
+HTTP/2 206 
+date: Mon, 21 Dec 2026 01:56:33 GMT
+content-type: application/pdf
+content-length: 601
+server: cloudflare
+cache-control: public, max-age=60
+content-disposition: inline; filename="LLPA Matrix_12.10.26 FINAL.pdf"
+x-drupal-dynamic-cache: UNCACHEABLE (no cacheability)
+content-language: en
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+expires: Mon, 21 Dec 2026 01:57:33 GMT
+x-generator: Drupal 11 (https://www.drupal.org)
+last-modified: Thu, 10 Dec 2026 20:09:04 GMT
+x-request-id: v-a5a89666-f4db-11f1-b0ba-df9a286a8c4e
+x-ah-environment: prod
+x-cache: MISS
+via: varnish
+content-range: bytes 0-600/487652
+cf-cache-status: REVALIDATED
+set-cookie: __cf_bm=YUj7_irDZIbYkkIRobMh0Lw0VL9A7ZBSFx.UZHIxJbU-1797818193.4524417-1.0.1.1-IyMyz74VQG9NxwoAKvNHK1WxDWF_Urvimb9AE0FcuowCpqKa064l62sMGXKyFQiDTTBbHoQ5QO.Cm5wMphubaC87sE4trxUzbeXtrT9o6mngrxJrzYIzedldPUSEOKHd; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=singlefamily.fanniemae.com; Expires=Mon, 21 Dec 2026 02:26:33 GMT
+set-cookie: _cfuvid=LFUS7MVO9Pckb3rZScrzk.LYBQGncXAXu.bm7tHIisU-1797818193.4524417-1.0.1.1-pBatjkCLpqq5OUSBgklA93wKLxdp06EOKq2cU9FbWKo; HttpOnly; SameSite=None; Secure; Path=/; Domain=singlefamily.fanniemae.com
+strict-transport-security: max-age=15552000; includeSubDomains; preload
+cf-ray: a6d3455d1b6645d2-LAX
+%PDF-1.7
+1 0 obj
+<</StructParents 5/Resources <</XObject <</Image41 42 0 R/Image43 8 0 R>>/ExtGState <<>>/ProcSet[/PDF/Text/ImageB/ImageC/ImageI]/Font
+
