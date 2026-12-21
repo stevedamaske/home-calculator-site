@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-20T22:45:00-05:00",
+ "updatedAt": "2026-12-21T17:55:00-05:00",
  "deepState": null,
  "note": "Programs marked “Checked with agency” (400 of 415) were confirmed on the agency’s or lender’s own site on that date; the rest come from current state guides and are re-checked against each agency on a rolling weekly basis. Lender grants apply only in the lender’s eligible areas. Always confirm amounts and eligibility with the program. Local lists cover each state’s largest cities and counties and can miss smaller programs; a few city websites (for example Portland, Maine) block automated checks, so also ask your city or county housing office.",
  "national": [
@@ -776,9 +776,9 @@
        "va": 6.375,
        "usda": 6.375,
        "conv": 6.375,
-       "date": "2026-12-17",
+       "date": "2026-12-18",
        "url": "https://www.ahfc.us/buy/resources/current-rates",
-       "note": "AHFC First Home Limited 30-yr rate valid 12/17/2026 (same for all insurance types); rate page doesn't mention CCA. First Home (non-limited) 6.875; 97% LTV adds +0.25"
+       "note": "AHFC First Home Limited 30-yr rate valid 12/18/2026 (same for all insurance types); rate page doesn't mention CCA. First Home (non-limited) 6.875; 97% LTV adds +0.25"
       },
       "incomeLimitUnknown": true,
       "limitsChecked": "2026-12-18"
@@ -1099,7 +1099,8 @@
        "conv": 7.75,
        "date": "2026-12-18",
        "url": "https://www.ahfa.com/programs/homeownership/interest-rates",
-       "note": "Step Up (DPA built in); conv = 'CONV - Freddie Mac' (HFA Advantage). Page undated, no term shown"
+       "note": "Step Up (DPA built in); conv = 'CONV - Freddie Mac' (HFA Advantage). Page undated, no term shown",
+       "checked": "2026-12-21"
       }
      }
     },
@@ -1156,7 +1157,8 @@
        "conv": 7.0,
        "date": "2026-12-18",
        "url": "https://www.ahfa.com/programs/homeownership/interest-rates",
-       "note": "First Step as posted (FHA/VA/USDA 6.500%, CONV - Freddie Mac 7.000%); page undated, no separate with-DPA tier"
+       "note": "First Step as posted (FHA/VA/USDA 6.500%, CONV - Freddie Mac 7.000%); page undated, no separate with-DPA tier",
+       "checked": "2026-12-21"
       }
      }
     },
@@ -3401,10 +3403,10 @@
       "checked": "2026-11-30",
       "lenderList": "dc-dchfa",
       "agencyRates": {
-       "conv": 7.875,
-       "date": "2026-12-17",
+       "conv": 8.0,
+       "date": "2026-12-21",
        "url": "https://dchfa.org/lenders/dc-open-doors/",
-       "note": "Conventional with 3% DPA, <=80% AMI (>80% AMI with DPA 8.125); FHA with 3.5% DPA shown N/A (FHA no-DPA 7.500)",
+       "note": "Conventional with 3% DPA, <=80% AMI (>80% AMI with DPA 8.125); FHA with 3.5% DPA shown N/A (FHA no-DPA 7.250)",
        "convOver80": 8.125
       }
      },
@@ -16122,13 +16124,13 @@
       "checked": "2026-12-11",
       "lenderList": "ok-ohfa",
       "agencyRates": {
-       "fha": 6.375,
-       "va": 6.375,
-       "usda": 6.375,
+       "fha": 6.5,
+       "va": 6.5,
+       "usda": 6.5,
        "conv": 6.625,
-       "date": "2026-12-17",
+       "date": "2026-12-18",
        "url": "https://www.ohfa.org/interest-rates/",
-       "note": "GOLD with 3.5% DPA (page doesn't state term); 'Government' rate = FHA/VA/USDA (not broken out); conv = GOLD Freddie HFA Advantage. DREAM w/ 3.5% DPA: govt 8.25, Freddie 8.375. GOLD 4Schools/Shield/State Employees: 6.25 govt / 6.5 Freddie"
+       "note": "GOLD with 3.5% DPA (page doesn't state term); 'Government' rate = FHA/VA/USDA (not broken out); conv = GOLD Freddie HFA Advantage. DREAM w/ 3.5% DPA: govt 8.25, Freddie 8.375. GOLD 4Schools/Shield/State Employees: 6.375 govt / 6.5 Freddie"
       }
      },
      "firstTimeOnly": false,
@@ -18941,14 +18943,14 @@
       "sourceUrl": "https://www.tsahc.org/program/home-sweet-texas-homes/",
       "lenderList": "tx-tsahc",
       "agencyRates": {
-       "fha": 7.125,
-       "va": 7.125,
-       "usda": 7.125,
-       "conv": 7.625,
-       "date": "2026-12-17",
+       "fha": 7.375,
+       "va": 7.375,
+       "usda": 7.375,
+       "conv": 7.875,
+       "date": "2026-12-18",
        "url": "https://www.tsahc.org/lenders-realtors/daily-interest-rates/",
-       "note": "3% DPA, 3-yr deferred forgivable 2nd (non-bond); conv = HFA Advantage/Preferred at or below 80% AMFI (above 80%: 7.875). Gov forgivable 2% 7.000/4% 7.500; bond 5% repayable (gov) 6.875; no-DPA gov 6.750",
-       "convOver80": 7.875
+       "note": "3% DPA, 3-yr deferred forgivable 2nd (non-bond); conv = HFA Advantage/Preferred at or below 80% AMFI (above 80%: 8.000). Gov forgivable 2% 7.000/4% 7.625; bond 5% repayable (gov) 6.750; no-DPA gov 6.750",
+       "convOver80": 8.0
       },
       "incomeAmiPct": 170,
       "incomeAmiBySize": false,
@@ -19007,14 +19009,14 @@
       "sourceUrl": "https://kb.tsahc.org/39170/kb/article/102819/21-eligible-borrowers",
       "lenderList": "tx-tsahc",
       "agencyRates": {
-       "fha": 7.125,
-       "va": 7.125,
-       "usda": 7.125,
-       "conv": 7.625,
-       "date": "2026-12-17",
+       "fha": 7.375,
+       "va": 7.375,
+       "usda": 7.375,
+       "conv": 7.875,
+       "date": "2026-12-18",
        "url": "https://www.tsahc.org/lenders-realtors/daily-interest-rates/",
-       "note": "Same TSAHC rate sheet as Home Sweet Texas: 3% DPA, 3-yr deferred forgivable 2nd; conv = HFA Advantage/Preferred <=80% AMFI (above 80%: 7.875)",
-       "convOver80": 7.875
+       "note": "Same TSAHC rate sheet as Home Sweet Texas: 3% DPA, 3-yr deferred forgivable 2nd; conv = HFA Advantage/Preferred <=80% AMFI (above 80%: 8.000)",
+       "convOver80": 8.0
       },
       "incomeAmiPct": 170,
       "incomeAmiBySize": false,
