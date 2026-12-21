@@ -1,6 +1,6 @@
 {
   "asOf": "2026-12-17",
-  "updatedAt": "2026-12-20T21:06:36-05:00",
+  "updatedAt": "2026-12-20T21:20:27-05:00",
   "rates": {
     "conv30": 7.33,
     "conv15": 6.88,
@@ -262,6 +262,10 @@
     {
       "date": "2026-12-20",
       "text": "Rates now start from the agency’s posted rate, or an estimate for your credit, down payment and state."
+    },
+    {
+      "date": "2026-12-20",
+      "text": "Added posted agency rates for Florida, South Dakota, Kansas and Tucson."
     }
   ]
 }

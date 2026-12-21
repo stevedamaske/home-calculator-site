@@ -149,7 +149,7 @@
     if (rateCustom[t]){ el.innerHTML = ''; return; }
     const sg = v => (v > 0 ? '+' : '−') + Math.abs(v).toFixed(2);
     let h;
-    if (s.posted) h = `<b>${nm}:</b> ${escR(dpaSel.agency)}’s posted rate for the program you picked (${fmtDate(s.posted.date)}). Bigger assistance options can carry a higher rate.`;
+    if (s.posted) h = `<b>${nm}:</b> ${escR(dpaSel.agency)}’s posted rate for the program you picked (${fmtDate(s.posted.date)}). ${s.posted.tip && (s.posted.tip[t] || s.posted.tip.all) ? escR(s.posted.tip[t] || s.posted.tip.all) : 'Bigger assistance options can carry a higher rate.'}`;
     else {
       const parts = [`national index ${s.market}%`];
       if (s.fee && s.feeRate > 0.004) parts.push(`${sg(s.feeRate)} for your credit and down payment`);
@@ -447,7 +447,7 @@
   // "Loan types" line on each card: every type the program takes, with the agency's posted rate for each when it's recent.
   function loanLine(p){
     const lts = p.loanTypes || ['fha','va','conv','usda']; if (p.loanTypesUnconfirmed) return '';
-    const ar = freshRates(p), all = ['fha','conv','va','usda'].filter(t => lts.includes(t));
+    const ar = buyerRates(p), all = ['fha','conv','va','usda'].filter(t => lts.includes(t));
     const nm = t => t === loanType ? `<b>${LT_LBL[t]}</b>` : LT_LBL[t];
     let h = `Loan types: ${all.map(nm).join(' · ')}`;
     if (ar){
@@ -680,11 +680,15 @@
   function progLenderList(){ const id = dpaSel && dpaSel.details && dpaSel.details.lenderList; return id && DPA.lenderLists ? Object.assign({ id }, DPA.lenderLists[id] || {}) : null; }
   // posted rates change often: only use ones dated within the last 21 days
   function freshRates(p){ const r = p && p.details && p.details.agencyRates; if (!r) return null; const age = (Date.now() - new Date((r.date || '1970-01-01') + 'T12:00:00')) / 864e5; return age <= 21 ? r : null; }
-  function postedRate(type){
-    const r = freshRates(dpaSel); if (!r || !(r[type] > 0)) return null;
-    // some agencies post a higher conventional rate for income over 80% of area median
-    return type === 'conv' && r.convOver80 > 0 && amiShare() > 80 ? Object.assign({}, r, { conv: r.convOver80 }) : r;
+  // The agency's rates for this buyer: some post higher ones for repeat buyers, or for conventional with income over
+  // 80% of area median.
+  function buyerRates(p){
+    const r = freshRates(p); if (!r) return null;
+    const q = Object.assign({}, r, r.repeat && !$('firstTime').checked ? r.repeat : null);
+    if (r.convOver80 > 0 && amiShare() > 80) q.conv = r.convOver80;
+    return q;
   }
+  function postedRate(type){ const r = buyerRates(dpaSel); return r && r[type] > 0 ? r : null; }
   function preAutofill(){
     const on = $('preOn').checked, type = $('preType').value, r = on ? postedRate(type) : null, box = $('preRate');
     if (r && (preRateAuto || !box.value.trim())){ box.value = String(r[type]); preRateAuto = true; }

@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-20T21:06:36-05:00",
+ "updatedAt": "2026-12-20T21:20:27-05:00",
  "deepState": null,
  "note": "Programs marked “Checked with agency” (400 of 415) were confirmed on the agency’s or lender’s own site on that date; the rest come from current state guides and are re-checked against each agency on a rolling weekly basis. Lender grants apply only in the lender’s eligible areas. Always confirm amounts and eligibility with the program. Local lists cover each state’s largest cities and counties and can miss smaller programs; a few city websites (for example Portland, Maine) block automated checks, so also ask your city or county housing office.",
  "national": [
@@ -1922,7 +1922,23 @@
        "sourceUrl": "https://pimaida.org/programs-and-impact/pima-tucson-homebuyers-solution/",
        "checked": "2026-12-13",
        "lenderList": "az-pimaida",
-       "incomeLimitUnknown": true
+       "incomeLimitUnknown": true,
+       "agencyRates": {
+        "fha": 8.125,
+        "va": 8.125,
+        "usda": 8.125,
+        "conv": 8.5,
+        "date": "2026-12-03",
+        "url": "https://www.ehousingplus.com/homeownership/pima-tucson-homebuyer-solution-pths/program-highlights/",
+        "note": "PTHS with 3% DPA, 30-yr; conv = Fannie/Freddie <=80% AMI (over 80%, Fannie with 2% DPA: 8.375). Table undated; date is the page’s last change. Pima 2026A bond: gov 6.850 with 4% DPA, limited funds",
+        "convOver80": 8.375,
+        "tip": {
+         "fha": "A 6.85% bond rate with 4% assistance is also posted while funds last.",
+         "va": "A 6.85% bond rate with 4% assistance is also posted while funds last.",
+         "usda": "A 6.85% bond rate with 4% assistance is also posted while funds last.",
+         "conv": "Rate shown is with 3% assistance, or 2% if your income is over 80% of area median."
+        }
+       }
       }
      },
      {
@@ -2001,7 +2017,7 @@
       "of": "price"
      },
      "forgiveYears": null,
-     "rate": null,
+     "rate": 1,
      "termYears": null,
      "firstTimeOnly": true,
      "minCredit": 640,
@@ -2013,7 +2029,7 @@
      ],
      "incomeNote": "CalHFA income limits by county",
      "status": "active",
-     "notes": "Deferred-payment junior loan; must be paired with a CalHFA first mortgage. 640 min credit per CalHFA government-loan matrix (01/2026; 700 for DTI up to 50%); CalHFA conventional needs 660, or 680 when income is over 80% of area median. Rate varies and is not published.",
+     "notes": "Deferred-payment junior loan; must be paired with a CalHFA first mortgage. 640 min credit per CalHFA government-loan matrix (01/2026; 700 for DTI up to 50%); CalHFA conventional needs 660, or 680 when income is over 80% of area median. CalHFA’s rate page lists MyHome at 1.000%. It showed no first-mortgage rates (N/A) when checked Dec 16, 2026.",
      "verified": "2026-12-12",
      "details": {
       "incomeMax": 325000,
@@ -4041,7 +4057,23 @@
       "lenderList": "fl-fhfc",
       "incomeLimitUnknown": true,
       "priceLimitUnknown": true,
-      "limitsChecked": "2026-12-14"
+      "limitsChecked": "2026-12-14",
+      "agencyRates": {
+       "fha": 8.25,
+       "va": 8.25,
+       "usda": 8.25,
+       "conv": 8.125,
+       "date": "2026-12-18",
+       "url": "https://www.ehousingplus.com/homeownership/florida-housing-finance-corporation/program-highlights/",
+       "note": "Standard TBA offering with FL Assist or FL HLP; conv = Freddie HFA Advantage <=80% AMI (over 80%: 8.375). Standard Bond: gov 8.000, Freddie 8.000, Fannie 8.250",
+       "convOver80": 8.375,
+       "tip": {
+        "fha": "Florida Housing also posts 8.00% with bond money, if you qualify and it’s available.",
+        "va": "Florida Housing also posts 8.00% with bond money, if you qualify and it’s available.",
+        "usda": "Florida Housing also posts 8.00% with bond money, if you qualify and it’s available.",
+        "conv": "Florida Housing also posts 8.00% to 8.25% with bond money, if you qualify and it’s available."
+       }
+      }
      }
     },
     {
@@ -4092,7 +4124,23 @@
       "lenderList": "fl-fhfc",
       "incomeLimitUnknown": true,
       "priceLimitUnknown": true,
-      "limitsChecked": "2026-12-14"
+      "limitsChecked": "2026-12-14",
+      "agencyRates": {
+       "fha": 8.25,
+       "va": 8.25,
+       "usda": 8.25,
+       "conv": 8.125,
+       "date": "2026-12-18",
+       "url": "https://www.ehousingplus.com/homeownership/florida-housing-finance-corporation/program-highlights/",
+       "note": "Standard TBA offering with FL Assist or FL HLP; conv = Freddie HFA Advantage <=80% AMI (over 80%: 8.375). Standard Bond: gov 8.000, Freddie 8.000, Fannie 8.250",
+       "convOver80": 8.375,
+       "tip": {
+        "fha": "Florida Housing also posts 8.00% with bond money, if you qualify and it’s available.",
+        "va": "Florida Housing also posts 8.00% with bond money, if you qualify and it’s available.",
+        "usda": "Florida Housing also posts 8.00% with bond money, if you qualify and it’s available.",
+        "conv": "Florida Housing also posts 8.00% to 8.25% with bond money, if you qualify and it’s available."
+       }
+      }
      }
     },
     {
@@ -4139,7 +4187,17 @@
       "lenderList": "fl-fhfc",
       "incomeLimitUnknown": true,
       "priceLimitUnknown": true,
-      "limitsChecked": "2026-12-14"
+      "limitsChecked": "2026-12-14",
+      "agencyRates": {
+       "conv": 8.0,
+       "date": "2026-12-18",
+       "url": "https://www.ehousingplus.com/homeownership/florida-housing-finance-corporation/program-highlights/",
+       "note": "PLUS TBA with 3% DPA; conv = Freddie HFA Advantage <=80% AMI (over 80%: 8.125). 4% DPA: 8.375 / 8.500; 5% DPA not offered that day",
+       "convOver80": 8.125,
+       "tip": {
+        "conv": "This is the 3% option. The 4% option was 8.38%, or 8.50% with income over 80% of area median, and 5% wasn’t offered."
+       }
+      }
      }
     },
     {
@@ -4190,7 +4248,23 @@
       "lenderList": "fl-fhfc",
       "incomeLimitUnknown": true,
       "priceLimitUnknown": true,
-      "limitsChecked": "2026-12-14"
+      "limitsChecked": "2026-12-14",
+      "agencyRates": {
+       "fha": 7.125,
+       "va": 7.125,
+       "usda": 7.125,
+       "conv": 7.375,
+       "date": "2026-12-18",
+       "url": "https://www.ehousingplus.com/homeownership/florida-housing-finance-corporation/program-highlights/",
+       "note": "2026 Hometown Heroes TBA with 5% DPA (max $35,000); conv = Freddie HFA Advantage <=80% AMI (over 80%: 7.500). Hometown Heroes Bond (over $10M DPA left): gov 7.000, Freddie 7.250, Fannie 7.500",
+       "convOver80": 7.5,
+       "tip": {
+        "fha": "Florida Housing also posts 7.00% with bond money while it lasts.",
+        "va": "Florida Housing also posts 7.00% with bond money while it lasts.",
+        "usda": "Florida Housing also posts 7.00% with bond money while it lasts.",
+        "conv": "Florida Housing also posts 7.25% to 7.50% with bond money while it lasts."
+       }
+      }
      }
     }
    ],
@@ -7475,10 +7549,10 @@
      "agency": "Sedgwick County & Shawnee County (administered by eHousingPlus)",
      "url": "https://www.ehousingplus.com/wp-content/uploads/Kansas-DPA-Guide-06-10-26b.pdf",
      "type": "forgivable",
-     "amountText": "Up to 5% of the first-mortgage amount",
+     "amountText": "Up to 5% of the first-mortgage amount (posted now: 4% FHA/VA/USDA, 3% conventional)",
      "amount": {
       "max": null,
-      "pct": 5,
+      "pct": 4,
       "of": "loan"
      },
      "forgiveYears": 30,
@@ -7512,7 +7586,22 @@
        "Optional EDGE option allows a 2% discount point"
       ],
       "sourceUrl": "https://www.ehousingplus.com/wp-content/uploads/Kansas-DPA-Guide-06-10-26b.pdf",
-      "checked": "2026-12-11"
+      "checked": "2026-12-11",
+      "agencyRates": {
+       "fha": 7.75,
+       "va": 7.75,
+       "usda": 7.75,
+       "conv": 7.875,
+       "date": "2026-12-20",
+       "url": "https://www.ehousingplus.com/homeownership/kansas-dpa/program-highlights/",
+       "note": "KansasDPA TBA: gov with 4% DPA, conv <=80% AMI with 3% DPA; page undated. With EDGE (2 points): gov 7.000, conv 7.250 (over 80% AMI 7.375). Over 80% AMI with DPA and no points: not posted",
+       "tip": {
+        "fha": "Paying 2 points brings it to 7.00%.",
+        "va": "Paying 2 points brings it to 7.00%.",
+        "usda": "Paying 2 points brings it to 7.00%.",
+        "conv": "Paying 2 points brings it to 7.25%. With income over 80% of area median, only a rate with 2 points is posted (7.375%)."
+       }
+      }
      },
      "verified": "2026-12-11",
      "byLoan": {
@@ -7524,6 +7613,13 @@
       },
       "usda": {
        "minCredit": null
+      },
+      "conv": {
+       "amount": {
+        "max": null,
+        "pct": 3,
+        "of": "loan"
+       }
       }
      }
     }
@@ -17978,7 +18074,25 @@
       "sourceUrl": "https://www.sdhousing.org/homebuyer-do-i-qualify",
       "checked": "2026-12-18",
       "lenderList": "sd-sdhda",
-      "limitsChecked": "2026-12-18"
+      "limitsChecked": "2026-12-18",
+      "agencyRates": {
+       "fha": 6.75,
+       "va": 6.75,
+       "usda": 6.75,
+       "conv": 7.125,
+       "date": "2026-12-15",
+       "url": "https://www.sdhousing.org/ready-to-buy/interest-rates",
+       "note": "Fixed Rate Plus 5% option, 30-yr, effective 12/15/2026; first-time buyers (repeat = repeat buyers: gov 7.750, conv 8.125). 3% option: 6.625/7.000 first-time, 7.625/8.000 repeat",
+       "repeat": {
+        "fha": 7.75,
+        "va": 7.75,
+        "usda": 7.75,
+        "conv": 8.125
+       },
+       "tip": {
+        "all": "This is the 5% option. The 3% option is 0.125% lower."
+       }
+      }
      }
     },
     {
@@ -18028,7 +18142,19 @@
       "sourceUrl": "https://www.sdhousing.org/ready-to-buy/available-programs/give-me-five",
       "checked": "2026-12-18",
       "lenderList": "sd-sdhda",
-      "firstMortgage": true
+      "firstMortgage": true,
+      "agencyRates": {
+       "fha": 6.375,
+       "va": 6.375,
+       "usda": 6.375,
+       "conv": 6.75,
+       "date": "2026-12-15",
+       "url": "https://www.sdhousing.org/ready-to-buy/interest-rates",
+       "note": "Give Me Five 5%, first-time buyers, 30-yr, effective 12/15/2026",
+       "tip": {
+        "all": "Only first-time buyers can get this one."
+       }
+      }
      }
     }
    ],
