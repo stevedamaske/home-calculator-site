@@ -42,7 +42,7 @@ It never changes `index.html`, `app.js`, `geo.json` or any other file.
 ## How each rate is worked out
 `startRate()` in `app.js` picks the rate for each loan type, and the line under the rate boxes says which was used:
 1. **The buyer's own quote**, if they typed one or entered it in Lender pre-approval.
-2. **The agency's posted rate** (`details.agencyRates`, 21 days old or newer), when they've picked a program and a 30-year term. `convOver80` is used for conventional when income is over 80% of area median.
+2. **The agency's posted rate** (`details.agencyRates`, 21 days old or newer), when they've picked a program and a 30-year term. `convOver80` is used for conventional when income is over 80% of area median. `repeat` replaces the rates when First-time buyer is unticked, and `tip` is shown under the rate.
 3. **An estimate:** the national index in `rates.json`, plus
    - conventional only: Fannie Mae's price adjustments (`program.conv.llpa`) by credit score, down payment, 2–4 units and high-balance loans, at `ratePerPoint` (0.25) of rate per point. The index assumes a 780 score and 25% down, where the adjustment is zero. It's waived at up to 80% of area median income, or for first-time buyers up to 100% (120% in high-cost areas); that needs an income and a ZIP.
    - the state difference from `state-rates.json`.
