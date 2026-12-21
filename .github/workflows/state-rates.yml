@@ -1,0 +1,28 @@
+name: State rate differences
+# Builds public/state-rates.json from the two latest yearly HMDA loan files. Run by hand from the Actions tab once a
+# year, after the new file comes out (around the end of June). It commits to the branch it's run on.
+on:
+  workflow_dispatch:
+    inputs:
+      year:
+        description: "Latest HMDA year to use (e.g. 2026)"
+        required: true
+permissions:
+  contents: write
+concurrency: state-rates
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - run: pip install pandas==2.2.3 numpy==2.1.3
+      - run: python3 scripts/rates/build_state_rates.py "$YEAR" public/state-rates.json
+        env: { YEAR: "${{ inputs.year }}" }
+      - run: |
+          if [ -z "$(git status --porcelain -- public/state-rates.json)" ]; then echo "unchanged"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/state-rates.json && git commit -m "State rate differences $(date -u +%F)" && git pull --rebase && git push

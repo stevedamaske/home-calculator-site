@@ -9,11 +9,13 @@ public/theme.js     light/dark switch
 public/rates.json   market rates + FHA/VA/conventional rules and loan limits
 public/dpa.json     down payment assistance programs, requirements, lender lists, posted program rates
 public/geo.json     ZIP → county map with county loan limits, property-tax estimates and HUD income limits (built by a workflow)
+public/state-rates.json   state rate differences and buyer spread by loan type (built by a workflow from HMDA)
 public/help.json    text and links for the ⓘ explanations
 public/vendor/pdfjs-6.5.438/   pdf.js (Mozilla, Apache-2.0, legacy build + image-decoder wasm) for the quote reader — loaded only when someone adds a PDF
 public/vendor/tesseract-7.0.0/ Tesseract OCR (tesseract.js 7, Apache-2.0; English best_int model) — loaded only for screenshots, photos and scans
 public/_headers     security headers (incl. Content-Security-Policy); JSON never cached
 scripts/geo/        builds geo.json (build_geo.py) — run only by the "ZIP and county data" workflow
+scripts/rates/      builds state-rates.json (build_state_rates.py) — run by the "State rate differences" workflow
 scripts/browser-check/check.mjs   smoke test in Chromium, Firefox and WebKit
 scripts/quotes/     test.mjs + samples.json — checks the quote reader against sample Loan Estimates and lender texts
 .github/workflows/  geo-data.yml (Jan 3, May 5, Jun 5 and Dec 18), browser-check.yml (every push to public/)
@@ -36,6 +38,16 @@ A scheduled Claude task runs once a week — Fridays at 5:15 PM ET, or Thursday 
 - commits `rates.json`, `dpa.json` and `help.json` to `main` as "Data refresh YYYY-MM-DD" (Cloudflare redeploys) and publishes the same files to the artifact.
 
 It never changes `index.html`, `app.js`, `geo.json` or any other file.
+
+## How each rate is worked out
+`startRate()` in `app.js` picks the rate for each loan type, and the line under the rate boxes says which was used:
+1. **The buyer's own quote**, if they typed one or entered it in Lender pre-approval.
+2. **The agency's posted rate** (`details.agencyRates`, 21 days old or newer), when they've picked a program and a 30-year term. `convOver80` is used for conventional when income is over 80% of area median.
+3. **An estimate:** the national index in `rates.json`, plus
+   - conventional only: Fannie Mae's price adjustments (`program.conv.llpa`) by credit score, down payment, 2–4 units and high-balance loans, at `ratePerPoint` (0.25) of rate per point. The index assumes a 780 score and 25% down, where the adjustment is zero. It's waived at up to 80% of area median income, or for first-time buyers up to 100% (120% in high-cost areas); that needs an income and a ZIP.
+   - the state difference from `state-rates.json`.
+
+`state-rates.json` compares about 2.4 million federal loan records (HMDA) a year with similar loans elsewhere. `adj` is non-zero only when two years and two measures agree and average at least 0.05 points; most conventional states are 0. `lo`/`hi` are where the middle half of buyers sit around it. HMDA has no credit scores, so some of a state's FHA/VA difference may be its buyers' credit. Run the workflow by hand once a year, after the new HMDA file comes out (around the end of June).
 
 ## dpa.json
 - `states.{XX}`: `programs` (statewide), `local` (city/county programs by area name) and `areaCounties` (county FIPS codes for each local area, so the ZIP field can pick it); `national` holds nationwide and bank programs.

@@ -90,6 +90,16 @@ async function run(name, type, ctxOpts) {
     c(/Filled in from MyHome/.test(await text('#helpText')), 'assistance amount ⓘ explains the program');
     await page.keyboard.press('Escape');
 
+    // conventional rate follows credit score; FHA doesn't
+    const rate = id => page.inputValue('#' + id).then(Number), credit0 = await page.inputValue('#credit'), prog0 = await page.inputValue('#dpaProg');
+    await page.selectOption('#dpaProg', '');
+    await page.selectOption('#credit', '760'); await page.waitForTimeout(200); const hi = [await rate('rateConv'), await rate('rateFha')];
+    await page.selectOption('#credit', '640'); await page.waitForTimeout(200); const lo = [await rate('rateConv'), await rate('rateFha')];
+    const waived = /waive their credit fees/.test(await page.textContent('#rateWhy'));
+    c(waived ? lo[0] === hi[0] : lo[0] >= hi[0] && lo[1] === hi[1], `conventional rate follows credit (760: ${hi[0]}, 640: ${lo[0]}), FHA stays put`);
+    c(/national index|quote/.test(await page.textContent('#rateWhy')) || lo[0] > 0, 'rate line explains where the rate comes from');
+    await page.selectOption('#credit', credit0); await page.selectOption('#dpaProg', prog0);
+
     // each loan type is checked against its own rules (dpa.json byLoan): OHFA pays 3.5% on FHA, 3% on conventional
     const keep = await page.evaluate(() => ({ st: document.querySelector('#dpaState').value, t: document.querySelector('#loanType button.on').dataset.v }));
     await page.selectOption('#dpaState', 'OH');

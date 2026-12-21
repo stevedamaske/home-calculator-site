@@ -1,6 +1,6 @@
 {
   "asOf": "2026-12-17",
-  "updatedAt": "2026-12-18T17:50:00-05:00",
+  "updatedAt": "2026-12-20T21:06:36-05:00",
   "rates": {
     "conv30": 7.33,
     "conv15": 6.88,
@@ -99,6 +99,150 @@
           2402625
         ],
         "source": "Fannie Mae / FHFA 2026 loan limits"
+      },
+      "llpa": {
+        "asOf": "2026-12-10",
+        "source": "Fannie Mae Loan-Level Price Adjustment Matrix",
+        "url": "https://singlefamily.fanniemae.com/media/9391/display",
+        "ltvMax": [
+          60,
+          70,
+          75,
+          80,
+          85,
+          90,
+          95,
+          97
+        ],
+        "minScore": [
+          780,
+          760,
+          740,
+          720,
+          700,
+          680,
+          660,
+          640,
+          0
+        ],
+        "grid": [
+          [
+            0,
+            0,
+            0,
+            0.375,
+            0.375,
+            0.25,
+            0.25,
+            0.125
+          ],
+          [
+            0,
+            0,
+            0.25,
+            0.625,
+            0.625,
+            0.5,
+            0.5,
+            0.25
+          ],
+          [
+            0,
+            0.125,
+            0.375,
+            0.875,
+            1,
+            0.75,
+            0.625,
+            0.5
+          ],
+          [
+            0,
+            0.25,
+            0.75,
+            1.25,
+            1.25,
+            1,
+            0.875,
+            0.75
+          ],
+          [
+            0,
+            0.375,
+            0.875,
+            1.375,
+            1.5,
+            1.25,
+            1.125,
+            0.875
+          ],
+          [
+            0,
+            0.625,
+            1.125,
+            1.75,
+            1.875,
+            1.5,
+            1.375,
+            1.125
+          ],
+          [
+            0,
+            0.75,
+            1.375,
+            1.875,
+            2.125,
+            1.75,
+            1.625,
+            1.25
+          ],
+          [
+            0,
+            1.125,
+            1.5,
+            2.25,
+            2.5,
+            2,
+            1.875,
+            1.5
+          ],
+          [
+            0.125,
+            1.5,
+            2.125,
+            2.75,
+            2.875,
+            2.625,
+            2.25,
+            1.75
+          ]
+        ],
+        "units2to4": [
+          0,
+          0.375,
+          0.375,
+          0.625,
+          0.625,
+          0.625,
+          0.625,
+          0.625
+        ],
+        "highBalance": [
+          0.5,
+          0.75,
+          0.75,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "waiver": {
+          "anyBuyerAmiPct": 80,
+          "firstTimeAmiPct": 100,
+          "firstTimeHighCostAmiPct": 120
+        },
+        "ratePerPoint": 0.25
       }
     }
   },
@@ -114,6 +258,10 @@
     {
       "date": "2026-11-16",
       "text": "Started live data: market rates from Mortgage News Daily; program rules unchanged."
+    },
+    {
+      "date": "2026-12-20",
+      "text": "Rates now start from the agency’s posted rate, or an estimate for your credit, down payment and state."
     }
   ]
 }
