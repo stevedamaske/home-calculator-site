@@ -124,6 +124,17 @@ async function run(name, type, ctxOpts) {
     c(await page.inputValue('#rateConv') !== '1.23', 'a typed lender rate is cleared when rates change');
     await page.evaluate(() => { Date.now = window.__now; }); await page.unroute('**/rates.json');
 
+    // the assistance list can't load: say so, show no programs, keep the visitor's choice, recover on Try again
+    const nErr = errors.length, saved = await page.evaluate(() => ({ st: document.getElementById('dpaState').value, area: document.getElementById('dpaArea').value }));
+    await page.route('**/dpa.json', r => r.abort());
+    await page.reload(); await page.waitForTimeout(1200);
+    if (!saved.st) await page.selectOption('#dpaState', 'TX');
+    c(await page.locator('#dpaDown').count() === 1 && await page.locator('.prog').count() === 0, 'no old programs when the assistance list fails to load');
+    await page.unroute('**/dpa.json'); await page.click('#dpaRetry'); await page.waitForTimeout(1200);
+    c(await page.locator('.prog').count() > 0, 'Try again loads the assistance list');
+    c(!saved.st || (await val('#dpaState') === saved.st && await val('#dpaArea') === saved.area), 'state and area survive a failed load');
+    errors.push(...errors.splice(nErr).filter(e => !/Failed to load|ERR_FAILED|NetworkError|dpa\.json|Blocked by/i.test(e)));   // the blocked request logs its own error
+
     await page.click('#themeBtn');
     c(await page.evaluate(() => document.documentElement.dataset.theme) === 'light', 'theme switch turns on light mode');
     await page.reload(); await page.waitForTimeout(1000);
