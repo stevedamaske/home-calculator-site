@@ -26,10 +26,10 @@ tmp = tempfile.TemporaryFile()
 with urllib.request.urlopen(req, timeout=1800) as r: shutil.copyfileobj(r, tmp, 1<<20)
 z = zipfile.ZipFile(tmp)
 with z.open(next(x for x in z.namelist() if x.endswith('.csv'))) as r:
-    for c in pd.read_csv(r, usecols=COLS, dtype=str, chunksize=400_000):
-        n += len(c)
+    for c in pd.read_csv(r, usecols=lambda c: c.replace('-','_') in {x.replace('-','_') for x in COLS}, dtype=str, chunksize=400_000):
+        n += len(c); c.columns = [x.replace('-','_') for x in c.columns]
         k = c[(c.action_taken=='1')&(c.loan_purpose=='1')&(c.lien_status=='1')&(c.occupancy_type=='1')&(c.total_units=='1')&(c.construction_method=='1')&(c.reverse_mortgage!='1')
-              &(c['open-end_line_of_credit']!='1')&(c.business_or_commercial_purpose!='1')&(c.conforming_loan_limit=='C')
+              &(c.open_end_line_of_credit!='1')&(c.business_or_commercial_purpose!='1')&(c.conforming_loan_limit=='C')
               &(c.loan_term=='360')&c.state_code.isin(STATES)&c.loan_type.isin(['1','2','3'])]
         parts.append(pd.DataFrame({'lei':k.lei,'st':k.state_code,'t':k.loan_type.astype(int).map(TYPE),'amt':num(k.loan_amount),
             'ltv':num(k.combined_loan_to_value_ratio),'sp':num(k.rate_spread),'dti':dti(k.debt_to_income_ratio)}))
