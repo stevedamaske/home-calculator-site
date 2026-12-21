@@ -6,12 +6,12 @@ Loans are compared only with similar ones (same loan type, down payment, loan si
   state   - how far a state's typical loan sits from the national one, comparing each lender with itself across states
   lenders - how far lenders in the state sit from one another (25th to 75th percentile, weighted by loans)
 """
-import json, sys, urllib.request, datetime
+import json, sys, urllib.request, datetime, zipfile, shutil, tempfile
 import numpy as np, pandas as pd
 YEAR = int(sys.argv[1]) if len(sys.argv) > 1 else datetime.date.today().year - 1
 OUT = sys.argv[2] if len(sys.argv) > 2 else 'public/state-rates.json'
-URL = f'https://ffiec.cfpb.gov/v2/data-browser-api/view/nationwide/csv?years={YEAR}&actions_taken=1&loan_purposes=1'
-COLS = ['lei','state_code','conforming_loan_limit','loan_type','lien_status','reverse_mortgage','open-end_line_of_credit',
+URL = f'https://files.ffiec.cfpb.gov/static-data/snapshot/{YEAR}/{YEAR}_public_lar_csv.zip'
+COLS = ['lei','state_code','conforming_loan_limit','loan_type','lien_status','reverse_mortgage','open-end_line_of_credit','action_taken','loan_purpose',
         'business_or_commercial_purpose','loan_amount','combined_loan_to_value_ratio','rate_spread','loan_term',
         'occupancy_type','total_units','construction_method','debt_to_income_ratio']
 STATES = 'AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY'.split()
@@ -20,12 +20,15 @@ num = lambda s: pd.to_numeric(s, errors='coerce')
 def dti(s):
     m = {'<20%':10,'20%-<30%':25,'30%-<36%':33,'50%-60%':55,'>60%':65}
     return num(s.map(m).fillna(s))
-req = urllib.request.Request(URL, headers={'User-Agent':'home-calculator-site data build'})
+req = urllib.request.Request(URL, headers={'User-Agent':'home-calculator-site data build (github.com/stevedamaske/home-calculator-site)'})
 parts, n = [], 0
-with urllib.request.urlopen(req, timeout=1800) as r:
+tmp = tempfile.TemporaryFile()
+with urllib.request.urlopen(req, timeout=1800) as r: shutil.copyfileobj(r, tmp, 1<<20)
+z = zipfile.ZipFile(tmp)
+with z.open(next(x for x in z.namelist() if x.endswith('.csv'))) as r:
     for c in pd.read_csv(r, usecols=COLS, dtype=str, chunksize=400_000):
         n += len(c)
-        k = c[(c.lien_status=='1')&(c.occupancy_type=='1')&(c.total_units=='1')&(c.construction_method=='1')&(c.reverse_mortgage!='1')
+        k = c[(c.action_taken=='1')&(c.loan_purpose=='1')&(c.lien_status=='1')&(c.occupancy_type=='1')&(c.total_units=='1')&(c.construction_method=='1')&(c.reverse_mortgage!='1')
               &(c['open-end_line_of_credit']!='1')&(c.business_or_commercial_purpose!='1')&(c.conforming_loan_limit=='C')
               &(c.loan_term=='360')&c.state_code.isin(STATES)&c.loan_type.isin(['1','2','3'])]
         parts.append(pd.DataFrame({'lei':k.lei,'st':k.state_code,'t':k.loan_type.astype(int).map(TYPE),'amt':num(k.loan_amount),
