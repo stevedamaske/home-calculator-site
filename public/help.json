@@ -15,7 +15,7 @@
     },
     "rate": {
       "title": "Interest rate",
-      "text": "Pre-filled with today's market average for each loan type. Your actual rate depends on your credit, down payment, points and lender — type the rate from your Loan Estimate to override it.",
+      "text": "Pre-filled with our best estimate for you. If you pick an assistance program whose agency posts its rate, we use that. Otherwise we start from the national index and adjust for your state and, on conventional loans, your credit score and down payment. Lenders still differ a lot, so get at least 3 quotes and type yours in to replace the estimate.",
       "link": {
         "label": "Mortgage News Daily rates",
         "url": "https://www.mortgagenewsdaily.com/mortgage-rates"

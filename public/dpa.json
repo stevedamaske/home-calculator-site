@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-20T21:00:00-05:00",
+ "updatedAt": "2026-12-20T21:06:36-05:00",
  "deepState": null,
  "note": "Programs marked “Checked with agency” (400 of 415) were confirmed on the agency’s or lender’s own site on that date; the rest come from current state guides and are re-checked against each agency on a rolling weekly basis. Lender grants apply only in the lender’s eligible areas. Always confirm amounts and eligibility with the program. Local lists cover each state’s largest cities and counties and can miss smaller programs; a few city websites (for example Portland, Maine) block automated checks, so also ask your city or county housing office.",
  "national": [
@@ -3379,7 +3379,8 @@
        "conv": 7.875,
        "date": "2026-12-17",
        "url": "https://dchfa.org/lenders/dc-open-doors/",
-       "note": "Conventional with 3% DPA, <=80% AMI (>80% AMI with DPA 8.125); FHA with 3.5% DPA shown N/A (FHA no-DPA 7.500)"
+       "note": "Conventional with 3% DPA, <=80% AMI (>80% AMI with DPA 8.125); FHA with 3.5% DPA shown N/A (FHA no-DPA 7.500)",
+       "convOver80": 8.125
       }
      },
      "byLoan": {
@@ -13182,7 +13183,8 @@
        "conv": 7.625,
        "date": "2026-12-18",
        "url": "https://www.nhhousing.org/homeownership/rates/",
-       "note": "Lowest cash-DPA tier ($5,000 'Plus'), 30-yr: gov = Flex Plus (FHA/VA/USDA); conv = Preferred under 80% AMI Plus (over 80%: 7.875). $10k/$15k: gov 7.250/7.375, conv 7.750/7.875 (over 80%: 8.000/8.125). First Government / First Conventional <80% (MRB) Plus $5k: 6.375/6.625; page undated"
+       "note": "Lowest cash-DPA tier ($5,000 'Plus'), 30-yr: gov = Flex Plus (FHA/VA/USDA); conv = Preferred under 80% AMI Plus (over 80%: 7.875). $10k/$15k: gov 7.250/7.375, conv 7.750/7.875 (over 80%: 8.000/8.125). First Government / First Conventional <80% (MRB) Plus $5k: 6.375/6.625; page undated",
+       "convOver80": 7.875
       }
      }
     },
@@ -14159,7 +14161,8 @@
        "conv": 7.75,
        "date": "2026-12-18",
        "url": "https://housingnm.org/lenders-realtors/current-rates",
-       "note": "HomeForward first mortgage; Government (FHA/VA/USDA) 7.750; conv = FNMA/FHLMC <80% AMI 7.750 (>80% AMI 7.875); page undated"
+       "note": "HomeForward first mortgage; Government (FHA/VA/USDA) 7.750; conv = FNMA/FHLMC <80% AMI 7.750 (>80% AMI 7.875); page undated",
+       "convOver80": 7.875
       },
       "limitsChecked": "2026-12-18",
       "priceMax": 804846
@@ -14760,7 +14763,8 @@
        "conv": 7.375,
        "date": "2026-12-18",
        "url": "https://nvrural.org/programs/homeownership/program-rates/",
-       "note": "Rural Rocks $20K, 0% discount, TMS servicer (waitlist is TMS only; US Bank gov 7.125 / conv 7.375); with 2% discount gov 6.500, conv 6.750 TMS / 6.875 US Bank; conv = <80% AMI (>80% AMI 7.500); fully reserved, waitlist open"
+       "note": "Rural Rocks $20K, 0% discount, TMS servicer (waitlist is TMS only; US Bank gov 7.125 / conv 7.375); with 2% discount gov 6.500, conv 6.750 TMS / 6.875 US Bank; conv = <80% AMI (>80% AMI 7.500); fully reserved, waitlist open",
+       "convOver80": 7.5
       }
      }
     },
@@ -18804,7 +18808,8 @@
        "conv": 7.625,
        "date": "2026-12-17",
        "url": "https://www.tsahc.org/lenders-realtors/daily-interest-rates/",
-       "note": "3% DPA, 3-yr deferred forgivable 2nd (non-bond); conv = HFA Advantage/Preferred at or below 80% AMFI (above 80%: 7.875). Gov forgivable 2% 7.000/4% 7.500; bond 5% repayable (gov) 6.875; no-DPA gov 6.750"
+       "note": "3% DPA, 3-yr deferred forgivable 2nd (non-bond); conv = HFA Advantage/Preferred at or below 80% AMFI (above 80%: 7.875). Gov forgivable 2% 7.000/4% 7.500; bond 5% repayable (gov) 6.875; no-DPA gov 6.750",
+       "convOver80": 7.875
       },
       "incomeAmiPct": 170,
       "incomeAmiBySize": false,
@@ -18869,7 +18874,8 @@
        "conv": 7.625,
        "date": "2026-12-17",
        "url": "https://www.tsahc.org/lenders-realtors/daily-interest-rates/",
-       "note": "Same TSAHC rate sheet as Home Sweet Texas: 3% DPA, 3-yr deferred forgivable 2nd; conv = HFA Advantage/Preferred <=80% AMFI (above 80%: 7.875)"
+       "note": "Same TSAHC rate sheet as Home Sweet Texas: 3% DPA, 3-yr deferred forgivable 2nd; conv = HFA Advantage/Preferred <=80% AMFI (above 80%: 7.875)",
+       "convOver80": 7.875
       },
       "incomeAmiPct": 170,
       "incomeAmiBySize": false,
@@ -20941,7 +20947,8 @@
        "conv": 8.25,
        "date": "2026-12-18",
        "url": "https://heretohome.org/rates/",
-       "note": "Home Advantage 30-yr fixed with 4% DPA option, 1% orig fee; conv = Fannie/Freddie <80% AMI (>80% AMI 8.375%). Other tiers: 3% DPA 7.625% gov / 7.875% conv, 5% DPA 8.75% gov / 8.75% conv (no orig fee)"
+       "note": "Home Advantage 30-yr fixed with 4% DPA option, 1% orig fee; conv = Fannie/Freddie <80% AMI (>80% AMI 8.375%). Other tiers: 3% DPA 7.625% gov / 7.875% conv, 5% DPA 8.75% gov / 8.75% conv (no orig fee)",
+       "convOver80": 8.375
       }
      }
     },
@@ -20999,7 +21006,8 @@
        "conv": 8.25,
        "date": "2026-12-18",
        "url": "https://heretohome.org/rates/",
-       "note": "Home Advantage 4% DPA rate option, 1% orig fee; conv = <80% AMI"
+       "note": "Home Advantage 4% DPA rate option, 1% orig fee; conv = <80% AMI",
+       "convOver80": 8.375
       }
      }
     },
@@ -21057,7 +21065,8 @@
        "conv": 7.0,
        "date": "2026-12-18",
        "url": "https://heretohome.org/rates/",
-       "note": "House Key Opportunity 30-yr fixed, 1% orig fee; conv = Fannie/Freddie <80% AMI (>80% AMI 7.375%)"
+       "note": "House Key Opportunity 30-yr fixed, 1% orig fee; conv = Fannie/Freddie <80% AMI (>80% AMI 7.375%)",
+       "convOver80": 7.375
       },
       "priceMax": 750000
      }
@@ -21116,7 +21125,8 @@
        "conv": 7.0,
        "date": "2026-12-18",
        "url": "https://heretohome.org/rates/",
-       "note": "House Key Opportunity rate shown (conv <80% AMI); may instead pair with Home Advantage (no-DPA conv 7.25%)"
+       "note": "House Key Opportunity rate shown (conv <80% AMI); may instead pair with Home Advantage (no-DPA conv 7.25%)",
+       "convOver80": 7.375
       }
      }
     },
@@ -21173,7 +21183,8 @@
        "conv": 7.25,
        "date": "2026-12-18",
        "url": "https://heretohome.org/rates/",
-       "note": "Covenant Homeownership first mortgage, 1% orig fee; conv = <80% AMI (>80% AMI 7.375%)"
+       "note": "Covenant Homeownership first mortgage, 1% orig fee; conv = <80% AMI (>80% AMI 7.375%)",
+       "convOver80": 7.375
       }
      },
      "rate": 0,
@@ -21231,7 +21242,8 @@
        "conv": 7.0,
        "date": "2026-12-18",
        "url": "https://heretohome.org/rates/",
-       "note": "House Key Opportunity rate shown (conv <80% AMI); may instead pair with Home Advantage"
+       "note": "House Key Opportunity rate shown (conv <80% AMI); may instead pair with Home Advantage",
+       "convOver80": 7.375
       }
      }
     }
@@ -21388,7 +21400,8 @@
         "conv": 7.0,
         "date": "2026-12-18",
         "url": "https://heretohome.org/rates/",
-        "note": "House Key Opportunity rate shown (conv <80% AMI); may instead pair with Home Advantage. Uses WSHFC lender list; ARCH has no separate list found"
+        "note": "House Key Opportunity rate shown (conv <80% AMI); may instead pair with Home Advantage. Uses WSHFC lender list; ARCH has no separate list found",
+        "convOver80": 7.375
        }
       }
      }
