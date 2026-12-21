@@ -21,10 +21,12 @@ Some programs have a `byLoan` field: rules that differ by first-mortgage type (`
 Steve, Dec 20, 2026: the calculator is meant to be dynamic and plausible given the relevant data, and the Friday run is there to make it as close to real time as possible.
 
 - Refresh every `agencyRates` entry from the agency's live page, with its `repeat`, `convOver80` and `tip` values. If a page has no date, use the check date only when you read the live page that day.
+- When the live page still shows an older date and the same rates, leave `date` alone and set `agencyRates.checked` to today. The page counts its 21 days from the later of the two. Set `checked` only when you read the live page that day, never from a stored copy or a search result. (Arkansas and Maine often keep one rate for weeks; without this they'd drop off while still correct.)
+- Never delete `agencyRates` just because `date` is more than 21 days old. Delete it only when the agency has stopped posting the rate, or when neither `date` nor `checked` is within 60 days.
 - Then look for posted rates in states that have none: up to 8 states a run, largest first, skipping ones checked in the last 4 weeks. Record what you found (page, or why it can't be used) in the run summary.
 - If a rate can't be confirmed as current, leave it out. The page then shows its labeled estimate, which is better than an old number.
 - If an agency's posted assistance size changes, update the program's `amount` and `amountText` to match.
-- In the summary, list the states still without posted rates, and any program whose posted rate is more than 14 days old.
+- In the summary, list the states still without posted rates, and any program whose posted rate was neither dated nor checked in the last 14 days.
 
 ## When refreshing `public/rates.json`
 

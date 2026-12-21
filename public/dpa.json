@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-20T21:20:27-05:00",
+ "updatedAt": "2026-12-20T22:45:00-05:00",
  "deepState": null,
  "note": "Programs marked “Checked with agency” (400 of 415) were confirmed on the agency’s or lender’s own site on that date; the rest come from current state guides and are re-checked against each agency on a rolling weekly basis. Lender grants apply only in the lender’s eligible areas. Always confirm amounts and eligibility with the program. Local lists cover each state’s largest cities and counties and can miss smaller programs; a few city websites (for example Portland, Maine) block automated checks, so also ask your city or county housing office.",
  "national": [
@@ -1450,7 +1450,15 @@
        "conv": 6.375,
        "date": "2026-12-01",
        "url": "https://adfa.arkansas.gov/homeloans/",
-       "note": "StartSmart (first-time buyer) 30-yr fixed, page 'last updated 12/01/2026'; govt = 'Government Mortgage Loan' (FHA/VA/USDA not broken out); conv = Freddie Mac below 80% AMI. Move-Up: govt 6.875, conv 7.125 (<80% AMI) / 7.25 (>80% AMI). No separate with/without-DPA rates"
+       "note": "StartSmart (first-time buyer) 30-yr fixed, page 'last updated 12/01/2026'; govt = 'Government Mortgage Loan' (FHA/VA/USDA not broken out); conv = Freddie Mac below 80% AMI. repeat = Move-Up; convOver80 = Move-Up above 80% AMI (StartSmart conventional is below 80% only). No separate with/without-DPA rates",
+       "checked": "2026-12-20",
+       "repeat": {
+        "fha": 6.875,
+        "va": 6.875,
+        "usda": 6.875,
+        "conv": 7.125
+       },
+       "convOver80": 7.25
       }
      },
      "minCredit": 640,
@@ -1937,7 +1945,8 @@
          "va": "A 6.85% bond rate with 4% assistance is also posted while funds last.",
          "usda": "A 6.85% bond rate with 4% assistance is also posted while funds last.",
          "conv": "Rate shown is with 3% assistance, or 2% if your income is over 80% of area median."
-        }
+        },
+        "checked": "2026-12-20"
        }
       }
      },
@@ -10421,7 +10430,8 @@
        "conv": 6.25,
        "date": "2026-12-01",
        "url": "https://www.mainehousing.org/programs-services/homebuyer/current-interest-rates",
-       "note": "First Home Loan 30-yr (APR basis), 0 points with Advantage (Advantage not available with 2-point option); effective Dec 1, 2026"
+       "note": "First Home Loan 30-yr (APR basis), 0 points with Advantage (Advantage not available with 2-point option); effective Dec 1, 2026",
+       "checked": "2026-12-20"
       }
      }
     },
@@ -10475,7 +10485,8 @@
        "conv": 6.25,
        "date": "2026-12-01",
        "url": "https://www.mainehousing.org/programs-services/homebuyer/current-interest-rates",
-       "note": "First Home Loan, 0 points (same rate with or without Advantage); Salute ME borrowers 5.75%; effective Dec 1, 2026"
+       "note": "First Home Loan, 0 points (same rate with or without Advantage); Salute ME borrowers 5.75%; effective Dec 1, 2026",
+       "checked": "2026-12-20"
       }
      }
     },
@@ -10531,7 +10542,8 @@
        "conv": 5.75,
        "date": "2026-12-01",
        "url": "https://www.mainehousing.org/programs-services/homebuyer/current-interest-rates",
-       "note": "Salute ME, 0 points with Advantage; effective Dec 1, 2026"
+       "note": "Salute ME, 0 points with Advantage; effective Dec 1, 2026",
+       "checked": "2026-12-20"
       }
      }
     },
@@ -10592,7 +10604,8 @@
        "conv": 5.25,
        "date": "2026-12-01",
        "url": "https://www.mainehousing.org/programs-services/homebuyer/current-interest-rates",
-       "note": "First Generation, 0 points; effective Dec 1, 2026"
+       "note": "First Generation, 0 points; effective Dec 1, 2026",
+       "checked": "2026-12-20"
       }
      }
     }
@@ -18824,12 +18837,12 @@
       "checked": "2026-12-12",
       "lenderList": "tx-tdhca",
       "agencyRates": {
-       "fha": 6.75,
-       "va": 6.75,
-       "usda": 6.75,
-       "date": "2026-12-04",
+       "fha": 6.625,
+       "va": 6.625,
+       "usda": 6.625,
+       "date": "2026-12-18",
        "url": "https://welcomehome.tdhca.texas.gov/uploads/RateNotice.pdf",
-       "note": "30-yr fixed Government (FHA/VA/USDA) with 3% DPA (2% N/A); 4% DPA 6.875, 5% DPA 7.125, no-DPA 6.500; Targeted Area 0.125 lower (6.625 at 3%)"
+       "note": "30-yr fixed Government (FHA/VA/USDA) with 3% DPA (2% N/A); 4% DPA 6.750, 5% DPA 6.875, no-DPA 6.375; Targeted Area 0.125 lower (6.500 at 3%). Column order 0/2/3/4/5% DPA"
       }
      }
     },
