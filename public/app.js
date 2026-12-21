@@ -13,15 +13,14 @@
     return (h >>> 0).toString(36) + '.' + t.length.toString(36);
   })();
   let clearedReason = '';
-  // Saved inputs are also cleared when the data files change (the weekly refresh of rates.json / dpa.json / help.json),
-  // and an open tab checks for newer code or data whenever it comes back into view.
+  // When the data files change (the rate refreshes), what the visitor typed is kept and recalculated; only lender rates and
+  // pre-approval numbers they typed are cleared, since those go stale. An open tab loads new data in place.
   const fingerprint = t => { let h = 0x811c9dc5; for (let i = 0; i < t.length; i++){ h ^= t.charCodeAt(i); h = Math.imul(h, 0x01000193); } return (h >>> 0).toString(36) + '.' + t.length.toString(36); };
   const SCRIPT_V = (((document.currentScript && document.currentScript.src) || '').match(/[?&]v=([^&#]+)/) || [])[1] || '';   // site: app.js?v=<hash>; artifact: inline script
   let savedData = null;          // data-file versions the saved inputs were made with
   const dataNow = {};            // data-file versions loaded on this page
   const CLEARED_MSG = {
     updated: 'The calculator was updated, so your saved inputs were cleared.',
-    data: 'The calculator’s rates and program data were updated, so your saved inputs were cleared.',
     idle: 'Your inputs were cleared — they’re kept for 48 hours from when you first entered them.'
   };
   const FALLBACK = {"asOf": "2026-11-16", "updatedAt": "2026-11-16T21:00:00-05:00", "rates": {"conv30": 7.51, "conv15": 7.04, "fha30": 7.08, "va30": 7.1}, "rateSource": {"name": "Mortgage News Daily rate index", "url": "https://www.mortgagenewsdaily.com/mortgage-rates", "date": "2026-11-16"}, "benchmark": {"name": "Freddie Mac PMMS weekly average", "url": "https://www.freddiemac.com/pmms", "date": "2026-11-12", "conv30": 7.11, "conv15": 6.45}, "program": {"fha": {"ufmip": 0.0175, "highBalanceThreshold": 726200, "mip": {"long": {"std": {"le95": 0.005, "gt95": 0.0055}, "high": {"le95": 0.007, "gt95": 0.0075}}, "short": {"std": {"le90": 0.0015, "gt90": 0.004}, "high": {"le78": 0.0015, "le90": 0.004, "gt90": 0.0065}}}, "mipYearsIfDown10": 11, "source": "HUD Mortgagee Letter 2023-05"}, "va": {"fee": {"first": [0.0215, 0.015, 0.0125], "subsequent": [0.033, 0.015, 0.0125]}, "source": "VA funding fee chart, effective April 7, 2023"}, "conv": {"conformingLimit": 832750, "conformingLimitYear": 2026, "source": "FHFA 2026 conforming loan limits"}}, "notes": ["2027 conforming loan limits are normally announced by FHFA in late November and take effect January 1."], "changes": [{"date": "2026-11-16", "text": "Started live data: market rates from Mortgage News Daily; program rules unchanged."}]};
@@ -2493,23 +2492,74 @@
   const touched = () => { if (!firstAt) firstAt = Date.now(); };
   ['input', 'change'].forEach(ev => document.addEventListener(ev, e => { if (e.target.matches && e.target.matches('input, select, textarea')) touched(); }, true));
   document.addEventListener('click', e => { if (e.target.closest && e.target.closest('.typeseg button, .seg button, .perseg button, #itemsWrap .btn, #itemsTbl .x')) touched(); }, true);
-  // A data file finished loading: if the saved inputs were made with an older version of it, start fresh.
+  // A data file finished loading. If the inputs were made with an older version of it, keep them, recalculate with the
+  // new numbers and clear only what goes stale: a lender rate or pre-approval the visitor typed in.
   function noteData(key, ver){
     if (!ver) return;
     dataNow[key] = ver;
     const old = savedData && savedData[key];
     savedData = Object.assign({}, savedData, { [key]: ver });
-    if (old && old !== ver && firstAt) clearAll(CLEARED_MSG.data, 5000);
+    if (old && old !== ver && firstAt && key !== 'h') dataChanged();
   }
-  // Open tab: has a newer version of the code or the data been published since this page loaded? If so, clear and reload.
+  let freshT = 0, freshCleared = false;
+  function dataChanged(){
+    if (clearLenderNumbers()) freshCleared = true;
+    clearTimeout(freshT);
+    freshT = setTimeout(() => {     // rates.json and dpa.json land one after the other: one note for both
+      toast(`Rates updated ${fmtDate(String(CFG.updatedAt || '').slice(0, 10))}. Your numbers were recalculated.${freshCleared ? ' The lender rate or pre-approval you typed was cleared, so enter it again if it still holds.' : ''}`, freshCleared ? 8000 : 5000);
+      freshCleared = false;
+    }, 600);
+  }
+  // Clears a typed rate and the pre-approval card. Returns true if there was anything the visitor had typed.
+  function clearLenderNumbers(){
+    let had = Object.keys(RATE_ID).some(t => rateCustom[t] && preSet.rate !== t);
+    if ($('preOn').checked){
+      const typed = ['preAmt','preCC','prePoints','preLender'].some(id => $(id).value.trim()) || (!preRateAuto && $('preRate').value.trim()) || (!preDpaAuto && $('preDpa').value.trim());
+      had = had || !!typed;
+      $('preOn').checked = false; clearPreapproval();
+      ['preAmt','preCC','prePoints','preRate','preDpa','preLender'].forEach(id => { $(id).value = ''; });
+      preRateAuto = false; preDpaAuto = false;
+    }
+    rateCustom = { fha:false, va:false, conv:false };
+    Object.keys(RATE_ID).forEach(t => { $(RATE_ID[t]).value = startRate(t).rate; });   // even a rate box that still has the cursor in it
+    applyMarket(); syncVis(); calc();
+    return had;
+  }
+  // The assistance list changed: keep the chosen program with its current terms, or drop it if it no longer exists.
+  function useDpaData(j){
+    const old = savedData && savedData.d, gone = () => { $('dpaAmt').value = '0'; };
+    DPA = j;
+    const area = $('dpaArea').value; populateStates(); pendingArea = area; populateAreas();
+    const id = dpaSel ? dpaSel.id : pendingSel; pendingSel = '';
+    if (id){
+      dpaSel = findProg(id);
+      if (!dpaSel) gone();
+      else if (old && old !== j.updatedAt){
+        const p = forLoan(dpaSel); $('dpaType').value = p.type;
+        if (p.forgiveYears) $('dpaForgive').value = p.forgiveYears;
+        if (p.rate != null) $('dpaRate').value = p.rate;
+        if (p.termYears) $('dpaTerm').value = p.termYears;
+      }
+    }
+    noteData('d', j.updatedAt); renderRateInfo(); syncVis(); calc();
+  }
+  function useRateData(j){ CFG = j; online = true; noteData('r', j.updatedAt); applyMarket(); calc(); }
+  // Open tab: newer data is loaded in place, without a reload; newer code clears the inputs and reloads the page.
+  let lastEntry = 0;
+  document.addEventListener('input', () => { lastEntry = Date.now(); }, true);
   let newerAt = 0;
   async function checkNewer(){
     if (!online || Date.now() - newerAt < 60000) return;
+    if (Date.now() - lastEntry < 10000){ setTimeout(checkNewer, 12000); return; }   // don't change numbers under someone who's typing
     newerAt = Date.now();
     let reason = '';
     try {
       const r = await fetch('rates.json', { cache:'no-store' }).then(x => x.ok ? x.json() : null).catch(() => null);
-      if (r && r.updatedAt && dataNow.r && r.updatedAt !== dataNow.r) reason = 'data';   // every data refresh updates rates.json
+      if (r && r.rates && r.program && r.updatedAt && dataNow.r && r.updatedAt !== dataNow.r){   // every data refresh updates rates.json
+        const d = await fetch('dpa.json', { cache:'no-store' }).then(x => x.ok ? x.json() : null).catch(() => null);
+        if (d && d.states && d.updatedAt !== dataNow.d) useDpaData(d);
+        useRateData(r);
+      }
       if (!reason){
         const t = await fetch(location.href.split('#')[0], { cache:'no-store' }).then(x => x.ok ? x.text() : '').catch(() => '');
         if (t && SCRIPT_V){ const m = t.match(/app\.js\?v=([0-9a-f]+)/); if (m && m[1] !== SCRIPT_V) reason = 'updated'; }
@@ -2547,11 +2597,11 @@
   fetch('help.json', { cache:'no-store' }).then(r => r.ok ? r.json() : null).then(j => { if (j && j.items){ HELP = j; noteData('h', j.updatedAt); } }).catch(() => {});
   fetch('dpa.json', { cache:'no-store' })
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(j => { if (!j || !j.states) throw new Error('bad'); DPA = j; noteData('d', j.updatedAt); const area = $('dpaArea').value; populateStates(); pendingArea = area; populateAreas(); if (dpaSel) dpaSel = findProg(dpaSel.id); else if (pendingSel){ dpaSel = findProg(pendingSel); pendingSel = ''; } renderRateInfo(); calc(); })
+    .then(j => { if (!j || !j.states) throw new Error('bad'); useDpaData(j); })
     .catch(() => {});
   fetch('state-rates.json').then(r => r.ok ? r.json() : null).then(j => { if (j && j.states){ STATE_RATES = j; applyMarket(); calc(); } }).catch(() => {});
   fetch('rates.json', { cache:'no-store' })
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(j => { if (!j || !j.rates || !j.program) throw new Error('bad data'); CFG = j; online = true; noteData('r', j.updatedAt); applyMarket(); calc(); })
+    .then(j => { if (!j || !j.rates || !j.program) throw new Error('bad data'); useRateData(j); })
     .catch(() => { online = false; renderRateInfo(); });
 })();

@@ -30,6 +30,8 @@ Cloudflare Workers Builds is connected to this repo. Every push to `main` deploy
 There is also a copy of the calculator as a private Claude artifact. It's a single-file version of the page (the script inlined) that loads the same four data files; page changes are made to both copies. One exception: the artifact copy's "Compare lender quotes" card takes pasted and typed-in quotes only — it doesn't carry `vendor/` (pdf.js, Tesseract), so it points buyers to the site for PDFs and screenshots, and its inline script replaces `addFiles` with that message.
 
 ## Data refresh
+Two scheduled Claude tasks keep the data current. The small one runs Monday to Thursday at 5:40 PM ET and updates only the national rates and up to 8 agency rate pages, oldest first ("Rate refresh YYYY-MM-DD"). The full one is below.
+
 A scheduled Claude task runs once a week — Fridays at 5:15 PM ET, or Thursday in a holiday week (after Mortgage News Daily's ~4 PM daily index). It:
 - updates market rates and the Freddie Mac weekly average in `rates.json`, and FHA/VA/conforming rules when they officially change;
 - re-checks 10 states' assistance programs against the agencies' own sites (amounts, terms, loan types, requirements, lender lists), refreshes every program's posted agency rate, confirms loan types for programs that don't publish them, and re-checks the bank lender grants;
@@ -111,11 +113,12 @@ Tapping the ⓘ next to a field opens a short explanation with a link to an offi
 
 ## Saved inputs
 A visitor's inputs are kept only in their own browser (localStorage key `home-calc-v3`; no cookies, nothing on the server). They are cleared automatically when:
-- the calculator's code changes — the page fingerprints its own script, so any edit to `app.js` resets saved inputs on the next visit;
-- the data changes — the saved inputs remember the `updatedAt` of `rates.json`, `dpa.json` and `help.json` they were made with, so the weekly data refresh (or any edit to those files) resets them on the next visit; or
+- the calculator's code changes — the page fingerprints its own script, so any edit to `app.js` resets saved inputs on the next visit; or
 - 48 hours pass from the visitor's first entry (typing or picking in any field, or switching a loan type or toggle) — however often they come back in between. Checked on load, when a page comes back via Back/Forward, whenever an open tab comes back into view, and every 15 minutes. Clear all restarts the clock with the next entry.
 
-A tab that's left open also checks for a newer version when it comes back into view, on focus (at most once a minute) and every 15 minutes: it re-reads `rates.json` (every data refresh changes its `updatedAt`) and the page itself (the `app.js?v=` hash on the site, or the inline script's fingerprint in the artifact). If either is newer, it clears the saved inputs and reloads.
+**When the data changes** (a rate or program refresh gives `rates.json` or `dpa.json` a new `updatedAt`), inputs are kept and recalculated with the new numbers. Only what goes stale is cleared: a lender rate the visitor typed, and the Lender pre-approval card. A note says so. A chosen assistance program takes its current terms, or is dropped if it no longer exists. A new `help.json` clears nothing. This is a two-week trial Steve started on Dec 20, 2026; before that, every data change cleared everything.
+
+A tab that's left open checks for newer versions when it comes back into view, on focus (at most once a minute) and every 15 minutes, but not while someone is typing. New data is loaded in place, with no reload, so quotes being compared stay put. New code (the `app.js?v=` hash on the site, or the inline script's fingerprint in the artifact) clears the inputs and reloads.
 
 The browser's own refilling of form fields on reload or Back is turned off (`autocomplete="off"` on every field, set by `app.js`), so the saved inputs are the only thing that brings entries back.
 
