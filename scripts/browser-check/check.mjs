@@ -112,6 +112,18 @@ async function run(name, type, ctxOpts) {
     c(/FHA/.test(own.conv.line || '') && /Conventional/.test(own.conv.line || ''), 'program card lists every loan type it takes');
     await page.click(`#loanType button[data-v=${keep.t}]`); await page.selectOption('#dpaState', keep.st);
 
+    // new rates arriving in an open tab: inputs stay, a typed lender rate is cleared, no reload
+    const nd = JSON.parse(readFileSync('public/rates.json', 'utf8')); nd.updatedAt = '2099-01-02T18:00:00-05:00';
+    await page.route('**/rates.json', r => r.fulfill({ json: nd }));
+    const before = await page.inputValue('#price');
+    await page.fill('#rateConv', '1.23'); await page.waitForTimeout(200);
+    await page.evaluate(() => { window.__same = true; const n = Date.now() + 600000; window.__now = Date.now; Date.now = () => n; window.dispatchEvent(new Event('focus')); });
+    await page.waitForTimeout(2500);
+    c(await page.evaluate(() => window.__same === true), 'new rates load without reloading the page');
+    c(before !== '' && await page.inputValue('#price') === before, 'inputs are kept when rates change');
+    c(await page.inputValue('#rateConv') !== '1.23', 'a typed lender rate is cleared when rates change');
+    await page.evaluate(() => { Date.now = window.__now; }); await page.unroute('**/rates.json');
+
     await page.click('#themeBtn');
     c(await page.evaluate(() => document.documentElement.dataset.theme) === 'light', 'theme switch turns on light mode');
     await page.reload(); await page.waitForTimeout(1000);
