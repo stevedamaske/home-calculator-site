@@ -17,6 +17,7 @@ scripts/geo/        builds geo.json (build_geo.py) — run only by the "ZIP and 
 scripts/browser-check/check.mjs   smoke test in Chromium, Firefox and WebKit
 scripts/quotes/     test.mjs + samples.json — checks the quote reader against sample Loan Estimates and lender texts
 .github/workflows/  geo-data.yml (Jan 3, May 5, Jun 5 and Dec 18), browser-check.yml (every push to public/)
+CLAUDE.md           rules the weekly refresh follows for loan-type terms (byLoan)
 wrangler.jsonc      static-assets config and custom domain (no Worker code)
 deploy.sh           optional manual deploy from a computer
 ```
