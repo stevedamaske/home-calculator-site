@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18",
+  "updatedAt": "2026-12-20",
   "items": {
     "price": {
       "title": "Purchase price",
@@ -363,7 +363,7 @@
     },
     "dpaGood": {
       "title": "Possible good fit",
-      "text": "Programs whose rules you meet except one: they don't take the loan type picked at the top (FHA, conventional or VA). If another loan type could work for you, switch it at the top to see these in Best fit, along with that loan's payment and costs. A lender can tell you which loan types you qualify for.",
+      "text": "Programs that don't fit with the loan type picked at the top, but would with another one (FHA, conventional or VA). Some don't take your loan type; others take it but set a different credit score, income or price limit for it. If another loan type could work for you, switch it at the top to see these in Best fit, along with that loan's payment and costs. A lender can tell you which loan types you qualify for.",
       "link": {
         "label": "CFPB: compare loan types",
         "url": "https://www.consumerfinance.gov/owning-a-home/loan-options/"

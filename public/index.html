@@ -61,7 +61,21 @@
   .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
   .row > *, .row3 > *{min-width:0}
   .row3.rowinc{grid-template-columns:1.8fr .8fr 1.4fr}
-  @media (max-width:520px){.row,.row3{grid-template-columns:1fr}}
+  /* phones: keep fields side by side; the income row gives income its own line with household + debts under it */
+  @media (max-width:520px){
+    .row,.row3{gap:10px}
+    .row3.rowinc{grid-template-columns:1fr 1fr}
+    .row3.rowinc > :first-child{grid-column:1/-1}
+    .row3.mwide,.row3.mins{grid-template-columns:1fr 1fr;grid-auto-flow:dense}
+    .row3.mwide > :first-child,.row3.mins > :has(#ins){grid-column:1/-1}
+    .row.m1{grid-template-columns:1fr;gap:0}
+    .row.solo > :last-child:nth-child(odd),.row.solo > :first-child:has(+ .hide:last-child){grid-column:1/-1}
+    .row > label > .hint:empty,.row3 > label > .hint:empty{display:none}
+    .row > label,.row3 > label{display:flex;flex-direction:column}
+    .row > label > .field,.row3 > label > .field{margin-top:auto}
+  }
+  /* very narrow phones: one per line */
+  @media (max-width:339px){.row,.row3,.row3.rowinc,.row3.mwide,.row3.mins{grid-template-columns:1fr}}
   label{display:block;margin-bottom:12px}
   label > span{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
   .field{display:flex;align-items:center;border:1px solid var(--line);border-radius:8px;background:var(--bg);overflow:hidden}
@@ -153,6 +167,7 @@
   .cmp tr.hl td:first-child{color:var(--ink)}
   .cmp tr td.best,.cmp tr.hl td.best{color:var(--good);font-weight:700}
   .cmp .note{font-size:11px;color:var(--warn);display:block;font-weight:400}
+  @media (max-width:400px){.cmp{font-size:12px}.cmp th{font-size:12px}.cmp th,.cmp td{padding:7px 4px}.cmp tr td:first-child{hyphens:auto;-webkit-hyphens:auto}}
   /* compare lender quotes */
   .vh{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
   .qfile{position:relative}
@@ -356,7 +371,7 @@
         <label><span>Purchase price</span><div class="field"><i>$</i><input id="price" data-money value="0"></div></label>
         <label><span>Appraised value <em style="font-style:normal;opacity:.7">(optional)</em></span><div class="field"><i>$</i><input id="appraisal" data-money placeholder="same as price"></div></label>
       </div>
-      <div class="row">
+      <div class="solo row">
         <label><span>ZIP code <em style="font-style:normal;opacity:.7">(optional)</em></span><div class="field"><input id="zip" inputmode="numeric" autocomplete="postal-code" maxlength="10" placeholder="fills in county details"></div><div class="hint" id="zipHint" aria-live="polite"></div></label>
         <label id="zipCountyWrap" class="hide"><span>County</span><div class="field"><select id="zipCounty"></select></div></label>
       </div>
@@ -366,7 +381,7 @@
         <label><span>VA rate</span><div class="field" id="rf-va"><input id="rateVa" value="7.1" inputmode="decimal"><i class="suf">%</i></div><div class="rh" id="rh-va"></div></label>
         <label><span>Conventional rate</span><div class="field" id="rf-conv"><input id="rateConv" value="7.51" inputmode="decimal"><i class="suf">%</i></div><div class="rh" id="rh-conv"></div></label>
       </div>
-      <div class="row3">
+      <div class="mwide row3">
         <label><span>Property</span><div class="field"><select id="units"><option value="1" selected>1 unit (house/condo)</option><option value="2">2 units (duplex)</option><option value="3">3 units</option><option value="4">4 units</option></select></div></label>
         <label><span>Loan term</span><div class="field"><select id="term"><option value="30" selected>30 years</option><option value="25">25 years</option><option value="20">20 years</option><option value="15">15 years</option></select></div></label>
         <label><span>Credit score</span><div class="field"><select id="credit">
@@ -384,7 +399,7 @@
           <label class="check"><input type="checkbox" id="empFed"> Federal</label>
         </div>
       </div>
-      <div class="row">
+      <div class="m1 row">
         <label class="t-fha"><span>County FHA loan limit <em style="font-style:normal;opacity:.7">(optional)</em></span><div class="field"><i>$</i><input id="fhaLimit" data-money placeholder="look up your county"></div>
           <div class="hint" id="fhaLimitHint">Leave blank unless your loan is large; your lender can confirm your county's limit.</div></label>
         <label class="t-conv"><span>Conforming loan limit</span><div class="field"><i>$</i><input id="confLimit" data-money value="832,750"></div>
@@ -408,17 +423,17 @@
     <div class="card">
       <h2>Monthly costs</h2>
       <div class="seg" id="taxMode"><button data-v="pct" class="on">Tax rate %</button><button data-v="amt">Tax $ / year</button></div>
-      <div class="row3">
+      <div class="mins row3">
         <label id="taxPctWrap"><span>Property tax rate</span><div class="field"><input id="taxPct" value="1.1" inputmode="decimal"><i class="suf">%/yr</i></div></label>
         <label id="taxAmtWrap" class="hide"><span>Property tax</span><div class="field"><i>$</i><input id="taxAmt" data-money value="3,850"><i class="suf">/yr</i></div></label>
         <label><span>Homeowners ins.</span><div class="field"><i>$</i><input id="ins" data-money value="150"><span class="perseg" id="insPer" role="group" aria-label="Insurance period"><button type="button" data-v="yr" aria-label="per year">/yr</button><button type="button" data-v="mo" class="on" aria-label="per month">/mo</button></span></div></label>
         <label><span>HOA</span><div class="field"><i>$</i><input id="hoa" data-money value="0"><i class="suf">/mo</i></div></label>
       </div>
-      <div class="row t-fha">
+      <div class="solo row t-fha">
         <label><span>Annual MIP rate</span><div class="field"><select id="mipMode"><option value="auto" selected>Auto (HUD table)</option><option value="manual">Override…</option></select></div></label>
         <label id="mipManualWrap" class="hide"><span>Custom annual MIP</span><div class="field"><input id="mipManual" value="0.55" inputmode="decimal"><i class="suf">%</i></div></label>
       </div>
-      <div class="row t-conv">
+      <div class="solo row t-conv">
         <label><span>PMI rate</span><div class="field"><select id="pmiMode"><option value="auto" selected>Auto (typical estimate)</option><option value="manual">Use my quote…</option></select></div></label>
         <label id="pmiManualWrap" class="hide"><span>Annual PMI from quote</span><div class="field"><input id="pmiManual" value="0.50" inputmode="decimal"><i class="suf">%</i></div></label>
       </div>
@@ -485,7 +500,7 @@
           <label><span>Lender</span><div class="field hide" id="preLenderSelWrap"><select id="preLenderSel"></select></div><div class="field" id="preLenderWrap"><input id="preLender" autocomplete="off" placeholder="lender name"></div><div class="hint" id="preLenderHint"></div></label>
           <label><span>Loan type</span><div class="field"><select id="preType"><option value="fha">FHA</option><option value="conv">Conventional</option><option value="va">VA</option></select></div></label>
         </div>
-        <div class="row">
+        <div class="m1 row">
           <label><span>Approved up to</span><div class="field"><i>$</i><input id="preAmt" data-money placeholder="amount"><select id="preAmtKind" aria-label="Approved amount is the" style="flex:0 0 auto;width:auto;padding-right:10px"><option value="price">price</option><option value="loan">loan amount</option></select><i class="suf" aria-hidden="true" style="pointer-events:none;margin-left:-6px">▾</i></div></label>
           <label><span>Closing costs</span><div class="field"><i>$</i><input id="preCC" data-money placeholder="section J"></div></label>
         </div>
@@ -523,7 +538,7 @@
 
     <div class="card">
       <h2>Rate buydown <em style="font-style:normal;text-transform:none;letter-spacing:0;opacity:.7">(optional)</em></h2>
-      <div class="row3">
+      <div class="mwide row3">
         <label><span>Discount points</span><div class="field"><input id="points" value="0" inputmode="decimal"><i class="suf">points</i></div></label>
         <label><span>Rate cut per point</span><div class="field"><input id="ptsPer" value="0.25" inputmode="decimal"><i class="suf">%</i></div></label>
         <label><span>Points paid by</span><div class="field"><select id="ptsPayer"><option value="buyer" selected>Buyer</option><option value="seller">Seller</option></select></div></label>
@@ -541,9 +556,9 @@
       <div id="itemsWrap">
         <table class="items" id="itemsTbl"></table>
         <div class="btns" style="margin:0 0 12px"><button class="btn sm" id="addBuyerItem">+ Buyer cost</button><button class="btn sm" id="addSellerItem">+ Seller cost</button><button class="btn sm" id="resetItems">Reset to typical</button></div>
-        <div class="row"><label><span>Seller's mortgage payoff <em style="font-style:normal;opacity:.7">(optional, for seller net)</em></span><div class="field"><i>$</i><input id="payoff" data-money value="0"></div></label><div></div></div>
+        <div class="m1 row"><label><span>Seller's mortgage payoff <em style="font-style:normal;opacity:.7">(optional, for seller net)</em></span><div class="field"><i>$</i><input id="payoff" data-money value="0"></div></label><div></div></div>
       </div>
-      <div class="row">
+      <div class="solo row">
         <label id="ccPctWrap" class="hide"><span>Closing costs</span><div class="field"><input id="ccPct" value="3" inputmode="decimal"><i class="suf">% of price</i></div></label>
         <label id="ccAmtWrap" class="hide"><span>Closing costs</span><div class="field"><i>$</i><input id="ccAmt" data-money value="10,500"></div></label>
         <label><span>Seller / lender credits</span><div class="field"><i>$</i><input id="credits" data-money value="0"></div></label>
@@ -629,6 +644,6 @@
 <div class="pop hide" id="helpPop" role="dialog" aria-modal="false" aria-labelledby="helpTitle"><button class="px" type="button" aria-label="Close">×</button><b id="helpTitle"></b><div id="helpText"></div><a id="helpLink" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"></a></div>
 <div class="toast" id="toast" role="status" aria-live="polite">Copied</div>
 
-<script src="app.js?v=903d9fa1e0"></script>
+<script src="app.js?v=58fc87b827"></script>
 </body>
 </html>

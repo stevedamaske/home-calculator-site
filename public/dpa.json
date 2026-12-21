@@ -1,7 +1,7 @@
 {
- "updatedAt": "2026-12-18T17:45:00-05:00",
+ "updatedAt": "2026-12-20T21:00:00-05:00",
  "deepState": null,
- "note": "Programs marked “Checked with agency” (399 of 414) were confirmed on the agency’s or lender’s own site on that date; the rest come from current state guides and are re-checked against each agency on a rolling weekly basis. Lender grants apply only in the lender’s eligible areas. Always confirm amounts and eligibility with the program. Local lists cover each state’s largest cities and counties and can miss smaller programs; a few city websites (for example Portland, Maine) block automated checks, so also ask your city or county housing office.",
+ "note": "Programs marked “Checked with agency” (400 of 415) were confirmed on the agency’s or lender’s own site on that date; the rest come from current state guides and are re-checked against each agency on a rolling weekly basis. Lender grants apply only in the lender’s eligible areas. Always confirm amounts and eligibility with the program. Local lists cover each state’s largest cities and counties and can miss smaller programs; a few city websites (for example Portland, Maine) block automated checks, so also ask your city or county housing office.",
  "national": [
   {
    "id": "chenoa",
@@ -686,6 +686,43 @@
      "Primary residence",
      "Applications 11/01/2026–4/30/2027"
     ]
+   }
+  },
+  {
+   "id": "fannie-homeready-2500",
+   "name": "HomeReady $2,500 credit",
+   "agency": "Fannie Mae",
+   "url": "https://singlefamily.fanniemae.com/originating-underwriting/mortgage-products/homeready-mortgage",
+   "type": "grant",
+   "amountText": "$2,500 toward down payment or closing costs",
+   "amount": {
+    "max": 2500,
+    "pct": null,
+    "of": "price"
+   },
+   "firstTimeOnly": true,
+   "loanTypes": [
+    "conv"
+   ],
+   "loanTypesChecked": "2026-12-20",
+   "incomeNote": "Income at or below 50% of area median income",
+   "status": "active",
+   "verified": "2026-12-20",
+   "notes": "A credit your lender gives you on a Fannie Mae HomeReady loan, a conventional loan with as little as 3% down. TD Bank’s HomeReady grant has the same terms, so don’t count both. Ask any lender that offers HomeReady.",
+   "details": {
+    "incomeAmiPct": 50,
+    "incomeAmiBySize": false,
+    "incomeText": "Income used to qualify must be at or below 50% of area median income where the home is",
+    "firstMortgage": true,
+    "firstMortgageText": "Requires a Fannie Mae HomeReady conventional purchase loan",
+    "lenderRequired": false,
+    "lenderText": "Any lender that offers HomeReady loans",
+    "otherReqs": [
+     "At least one buyer must be a first-time homebuyer",
+     "2–4 unit homes with less than 20% down need 5% from other funds first"
+    ],
+    "sourceUrl": "https://singlefamily.fanniemae.com/media/document/pdf/lender-letter-ll-2024-01-homeready-product-enhancement",
+    "checked": "2026-12-20"
    }
   }
  ],
@@ -1680,6 +1717,11 @@
        "sourceUrl": "https://homein5advantage.com/uploads/Home_Five_Government_V26.2.pdf",
        "checked": "2026-12-13",
        "lenderUrl": "https://homein5advantage.com/find-a-lender/"
+      },
+      "byLoan": {
+       "conv": {
+        "forgiveYears": 30
+       }
       }
      },
      {
@@ -1728,6 +1770,14 @@
        ],
        "sourceUrl": "https://www.ehousingplus.com/wp-content/uploads/2025-Home-in-5-Platinum-Income-and-Sales-Price.pdf",
        "checked": "2026-11-30"
+      },
+      "byLoan": {
+       "conv": {
+        "incomeAmiPct": 80
+       },
+       "usda": {
+        "incomeAmiPct": 80
+       }
       }
      },
      {
@@ -1963,7 +2013,7 @@
      ],
      "incomeNote": "CalHFA income limits by county",
      "status": "active",
-     "notes": "Deferred-payment junior loan; must be paired with a CalHFA first mortgage. 640 min credit per CalHFA government-loan matrix (01/2026; 700 for DTI up to 50%); conventional pairing may require a higher score. Rate varies and is not published.",
+     "notes": "Deferred-payment junior loan; must be paired with a CalHFA first mortgage. 640 min credit per CalHFA government-loan matrix (01/2026; 700 for DTI up to 50%); CalHFA conventional needs 660, or 680 when income is over 80% of area median. Rate varies and is not published.",
      "verified": "2026-12-12",
      "details": {
       "incomeMax": 325000,
@@ -1987,6 +2037,30 @@
       "sourceUrl": "https://www.calhfa.ca.gov/homeownership/programs/myhome.pdf",
       "checked": "2026-12-12",
       "lenderList": "ca-calhfa"
+     },
+     "byLoan": {
+      "conv": {
+       "amount": {
+        "max": null,
+        "pct": 3,
+        "of": "price"
+       },
+       "minCredit": 660
+      },
+      "va": {
+       "amount": {
+        "max": null,
+        "pct": 3,
+        "of": "price"
+       }
+      },
+      "usda": {
+       "amount": {
+        "max": null,
+        "pct": 3,
+        "of": "price"
+       }
+      }
      }
     },
     {
@@ -2872,6 +2946,11 @@
        "sourceUrl": "https://admin.elpasoco.com/economic-development/housing-programs/ppdpa/",
        "checked": "2026-12-12",
        "lenderList": "co-ppdpa"
+      },
+      "byLoan": {
+       "conv": {
+        "incomeMax": 92560
+       }
       }
      }
     ]
@@ -2952,7 +3031,18 @@
      },
      "verified": "2026-12-04",
      "notes": "Repayable second mortgage at the lesser of the CHFA first-mortgage rate or 5.00%. First-time rule waived in targeted areas.",
-     "rate": 5
+     "rate": 5,
+     "byLoan": {
+      "fha": {
+       "maxDti": 50
+      },
+      "conv": {
+       "maxDti": 50
+      },
+      "usda": {
+       "maxDti": 50
+      }
+     }
     },
     {
      "id": "ct-timetoown",
@@ -3059,7 +3149,16 @@
       "incomeAmiPct": 120,
       "incomeAmiBySize": false
      },
-     "verified": "2026-12-04"
+     "verified": "2026-12-04",
+     "byLoan": {
+      "conv": {
+       "amount": {
+        "max": null,
+        "pct": 3,
+        "of": "loan"
+       }
+      }
+     }
     }
    ],
    "local": {
@@ -3281,6 +3380,15 @@
        "date": "2026-12-17",
        "url": "https://dchfa.org/lenders/dc-open-doors/",
        "note": "Conventional with 3% DPA, <=80% AMI (>80% AMI with DPA 8.125); FHA with 3.5% DPA shown N/A (FHA no-DPA 7.500)"
+      }
+     },
+     "byLoan": {
+      "fha": {
+       "amount": {
+        "max": null,
+        "pct": 3.5,
+        "of": "price"
+       }
       }
      }
     },
@@ -4640,7 +4748,7 @@
      "id": "ga-peach-plus",
      "name": "Georgia Dream — Peach Plus",
      "agency": "Georgia DCA",
-     "url": "https://dca.georgia.gov/affordable-housing/home-ownership/georgia-dream",
+     "url": "https://dca.georgia.gov/affordable-housing/home-ownership/georgia-dream-mortgage-products/peach-plus-loan-program",
      "type": "deferred",
      "amountText": "Lesser of 3.5% or $10,000 (4% or $12,500 for PEN/CHOICE buyers)",
      "amount": {
@@ -4651,19 +4759,17 @@
      "firstTimeOnly": false,
      "loanTypes": [
       "fha",
-      "va",
-      "conv",
-      "usda"
+      "va"
      ],
      "incomeNote": "Higher limits: income to ~$237K, price to ~$725K",
      "status": "active",
      "verified": "2026-12-12",
-     "notes": "Open to repeat buyers. 0% deferred second.",
+     "notes": "Open to repeat buyers. 0% deferred second. FHA and VA loans only; conventional buyers can look at Georgia Dream Peach Advantage.",
      "details": {
       "education": true,
       "educationText": "DCA- or HUD-approved homebuyer course (online eHome course OK, $50); certificate within 12 months",
       "firstMortgage": true,
-      "firstMortgageText": "Requires Georgia Dream 30-year fixed first mortgage (FHA, VA, USDA or conventional)",
+      "firstMortgageText": "Requires a Georgia Dream Peach Plus 30-year fixed first mortgage (FHA or VA)",
       "lenderRequired": true,
       "lenderCount": 90,
       "lenderUrl": "https://dca.georgia.gov/affordable-housing/home-ownership/georgia-dream-mortgage-products/georgia-dream-lenders-0",
@@ -4689,7 +4795,8 @@
        "note": "Peach Plus Loan Program, 30-yr fixed, FHA/VA only, with or without DPA"
       }
      },
-     "minCredit": 640
+     "minCredit": 640,
+     "loanTypesChecked": "2026-12-20"
     },
     {
      "id": "ga-peach-advantage",
@@ -5139,7 +5246,15 @@
        "incomeLimitUnknown": true
       },
       "minCredit": 640,
-      "firstTimeOnly": false
+      "firstTimeOnly": false,
+      "byLoan": {
+       "fha": {
+        "minCredit": 660
+       },
+       "va": {
+        "minCredit": 660
+       }
+      }
      }
     ],
     "Savannah": [
@@ -5360,6 +5475,14 @@
        "who": "Cobb County Government (Board of Commissioners) employees, or City of Marietta employees buying in Marietta",
        "extra": "+$10,000 grant for full-time Cobb County Government employees with 12+ months (not school district or city staff); City of Marietta employees buying in Marietta: +$10,000, or $15,000 for public safety",
        "add": 10000
+      },
+      "byLoan": {
+       "conv": {
+        "incomeAmiPct": 80
+       },
+       "fha": {
+        "minCredit": 660
+       }
       }
      }
     ],
@@ -7027,6 +7150,11 @@
       "sourceUrl": "https://www.in.gov/ihcda/homebuyers/income-and-acquisition-limits",
       "checked": "2026-12-12",
       "lenderList": "in-ihcda"
+     },
+     "byLoan": {
+      "fha": {
+       "priceMax": 692211
+      }
      }
     }
    ],
@@ -7385,7 +7513,18 @@
       "sourceUrl": "https://www.ehousingplus.com/wp-content/uploads/Kansas-DPA-Guide-06-10-26b.pdf",
       "checked": "2026-12-11"
      },
-     "verified": "2026-12-11"
+     "verified": "2026-12-11",
+     "byLoan": {
+      "fha": {
+       "minCredit": null
+      },
+      "va": {
+       "minCredit": null
+      },
+      "usda": {
+       "minCredit": null
+      }
+     }
     }
    ],
    "local": {
@@ -7591,7 +7730,12 @@
      "minCredit": 620,
      "firstTimeOnly": false,
      "verified": "2026-12-11",
-     "notes": "Repayable second mortgage at 4.75% fixed amortized over 15 years; payable early without penalty. Requires a KHC first mortgage. Cannot be combined with KHC's Shared Appreciation Mortgage. Funded first-come, first-served."
+     "notes": "Repayable second mortgage at 4.75% fixed amortized over 15 years; payable early without penalty. Requires a KHC first mortgage. Cannot be combined with KHC's Shared Appreciation Mortgage. Funded first-come, first-served.",
+     "byLoan": {
+      "conv": {
+       "minCredit": 660
+      }
+     }
     },
     {
      "id": "ky-affordable-dap",
@@ -7636,7 +7780,12 @@
      },
      "reviewed": "2026-12-11",
      "source": "KHC Check Available Funds page (terms not published)",
-     "loanTypesChecked": "2026-12-14"
+     "loanTypesChecked": "2026-12-14",
+     "byLoan": {
+      "conv": {
+       "minCredit": 660
+      }
+     }
     },
     {
      "id": "ky-sam",
@@ -8002,7 +8151,12 @@
       }
      },
      "firstTimeOnly": true,
-     "forgiveYears": 5
+     "forgiveYears": 5,
+     "byLoan": {
+      "conv": {
+       "incomeAmiPct": 80
+      }
+     }
     },
     {
      "id": "la-soft",
@@ -14270,6 +14424,12 @@
        "url": "https://www.homeispossiblenv.org/todays-rates",
        "note": "HIP for First-Time Homebuyers w/2% DPA, 30-yr, 640+ FICO; 4% tier: FHA/VA/USDA 7.125, conv 7.250; conv = <80% AMI"
       }
+     },
+     "byLoan": {
+      "conv": {
+       "incomeAmiPct": 80,
+       "priceMax": 570000
+      }
      }
     },
     {
@@ -14417,6 +14577,11 @@
       "sourceUrl": "https://www.homeispossiblenv.org/home-possible-teachers",
       "checked": "2026-12-14",
       "lenderList": "nv-nhd"
+     },
+     "byLoan": {
+      "conv": {
+       "incomeAmiPct": 80
+      }
      }
     },
     {
@@ -14700,6 +14865,14 @@
        "sourceUrl": "https://culinaryunion226.org/affiliates/housing-fund",
        "checked": "2026-12-14",
        "priceLimitUnknown": true
+      },
+      "byLoan": {
+       "fha": {
+        "contribPct": 3.5
+       },
+       "conv": {
+        "contribPct": 1
+       }
       }
      }
     ],
@@ -14975,6 +15148,12 @@
       "checked": "2026-12-12",
       "lenderList": "ny-sonyma",
       "limitsChecked": "2026-12-14"
+     },
+     "byLoan": {
+      "conv": {
+       "minCredit": 620,
+       "incomeAmiPct": 80
+      }
      }
     }
    ],
@@ -15497,6 +15676,18 @@
        "url": "https://ohiohome.org/rates/",
        "note": "Traditional First-Time Homebuyer, 30-yr fixed, with OHFA DPA (3.5% govt / 3% conv). Ohio Heroes with DPA: 7.375 govt / 7.5 conv. EDGE/Next Home rates higher (8.000/8.250)."
       }
+     },
+     "byLoan": {
+      "conv": {
+       "amount": {
+        "max": null,
+        "pct": 3,
+        "of": "price"
+       }
+      },
+      "fha": {
+       "minCredit": 650
+      }
      }
     },
     {
@@ -15553,7 +15744,19 @@
        "note": "Grants for Grads column, Traditional First-Time Homebuyer, 30-yr fixed with OHFA DPA"
       }
      },
-     "minCredit": 640
+     "minCredit": 640,
+     "byLoan": {
+      "conv": {
+       "amount": {
+        "max": null,
+        "pct": 3,
+        "of": "price"
+       }
+      },
+      "fha": {
+       "minCredit": 650
+      }
+     }
     },
     {
      "id": "oh-cfo",
@@ -15823,6 +16026,17 @@
       ],
       "who": "Oklahoma state employees",
       "extra": "Special rates for state employees — ask an OHFA lender"
+     },
+     "byLoan": {
+      "fha": {
+       "priceMax": 427198
+      },
+      "va": {
+       "priceMax": 427198
+      },
+      "usda": {
+       "priceMax": 427198
+      }
      }
     },
     {
@@ -16419,6 +16633,20 @@
       "sourceUrl": "https://www.phfa.org/programs/assistance.aspx",
       "checked": "2026-12-13",
       "lenderList": "pa-phfa"
+     },
+     "byLoan": {
+      "fha": {
+       "maxDti": 45
+      },
+      "va": {
+       "maxDti": 45
+      },
+      "usda": {
+       "maxDti": 45
+      },
+      "conv": {
+       "incomeMax": 171700
+      }
      }
     },
     {
@@ -16472,6 +16700,17 @@
       "sourceUrl": "https://www.phfa.org/forms/overviews/first_mortgage_programs_overview.pdf",
       "checked": "2026-12-13",
       "lenderList": "pa-phfa"
+     },
+     "byLoan": {
+      "fha": {
+       "maxDti": 45
+      },
+      "va": {
+       "maxDti": 45
+      },
+      "usda": {
+       "maxDti": 45
+      }
      }
     },
     {
@@ -16526,6 +16765,17 @@
       "sourceUrl": "https://www.phfa.org/programs/purchase/kdate.aspx",
       "checked": "2026-12-13",
       "lenderList": "pa-phfa"
+     },
+     "byLoan": {
+      "fha": {
+       "maxDti": 45
+      },
+      "va": {
+       "maxDti": 45
+      },
+      "usda": {
+       "maxDti": 45
+      }
      }
     },
     {
@@ -17886,6 +18136,15 @@
       "incomeLimitUnknown": true,
       "priceLimitUnknown": true,
       "limitsChecked": "2026-12-14"
+     },
+     "byLoan": {
+      "conv": {
+       "amount": {
+        "max": 6000,
+        "pct": null,
+        "of": "price"
+       }
+      }
      }
     },
     {
@@ -18550,6 +18809,11 @@
       "incomeAmiPct": 170,
       "incomeAmiBySize": false,
       "limitsChecked": "2026-12-14"
+     },
+     "byLoan": {
+      "conv": {
+       "minCredit": 640
+      }
      }
     },
     {
@@ -18610,6 +18874,11 @@
       "incomeAmiPct": 170,
       "incomeAmiBySize": false,
       "limitsChecked": "2026-12-14"
+     },
+     "byLoan": {
+      "conv": {
+       "minCredit": 640
+      }
      }
     }
    ],
@@ -19639,7 +19908,16 @@
       "checked": "2026-12-14",
       "lenderList": "va-vh"
      },
-     "minCredit": 620
+     "minCredit": 620,
+     "byLoan": {
+      "conv": {
+       "amount": {
+        "max": null,
+        "pct": 2,
+        "of": "price"
+       }
+      }
+     }
     },
     {
      "id": "va-ccgrant",
@@ -19728,7 +20006,21 @@
       "checked": "2026-12-14",
       "lenderList": "va-vh"
      },
-     "minCredit": 620
+     "minCredit": 620,
+     "byLoan": {
+      "fha": {
+       "amount": {
+        "max": null,
+        "pct": 3.5,
+        "of": "price"
+       },
+       "rateAboveFirst": 0.25
+      },
+      "conv": {
+       "minCredit": 640,
+       "rateAboveFirst": 0.125
+      }
+     }
     },
     {
      "id": "va-dhcd",
@@ -21221,7 +21513,12 @@
       "checked": "2026-12-14",
       "lenderList": "wi-wheda"
      },
-     "rateAboveFirst": 0
+     "rateAboveFirst": 0,
+     "byLoan": {
+      "fha": {
+       "minCredit": 640
+      }
+     }
     },
     {
      "id": "wi-capital",
@@ -21791,6 +22088,11 @@
        ],
        "sourceUrl": "https://www.ehousingplus.com/wp-content/uploads/Cheyenne-US-Bank-Guide-11-02-26.pdf",
        "checked": "2026-12-14"
+      },
+      "byLoan": {
+       "conv": {
+        "minCredit": null
+       }
       }
      }
     ]

@@ -90,6 +90,18 @@ async function run(name, type, ctxOpts) {
     c(/Filled in from MyHome/.test(await text('#helpText')), 'assistance amount ⓘ explains the program');
     await page.keyboard.press('Escape');
 
+    // each loan type is checked against its own rules (dpa.json byLoan): OHFA pays 3.5% on FHA, 3% on conventional
+    const keep = await page.evaluate(() => ({ st: document.querySelector('#dpaState').value, t: document.querySelector('#loanType button.on').dataset.v }));
+    await page.selectOption('#dpaState', 'OH');
+    const own = {};
+    for (const t of ['fha', 'conv']){
+      await page.click(`#loanType button[data-v=${t}]`); await page.waitForTimeout(200);
+      own[t] = await page.evaluate(() => { for (const b of ['best', 'good', 'bad']){ document.querySelector(`#dpaAvail [data-tab=${b}]`).click(); const e = document.querySelector('.prog[data-prog=oh-choice]'); if (e) return { amt: +e.querySelector('.amt b').textContent.replace(/[^0-9]/g, ''), line: e.querySelector('.ltline').textContent }; } return {}; });
+    }
+    c(own.fha.amt > own.conv.amt && own.conv.amt > 0, 'assistance amount follows the loan type (OHFA: FHA more than conventional)');
+    c(/FHA/.test(own.conv.line || '') && /Conventional/.test(own.conv.line || ''), 'program card lists every loan type it takes');
+    await page.click(`#loanType button[data-v=${keep.t}]`); await page.selectOption('#dpaState', keep.st);
+
     await page.click('#themeBtn');
     c(await page.evaluate(() => document.documentElement.dataset.theme) === 'light', 'theme switch turns on light mode');
     await page.reload(); await page.waitForTimeout(1000);
