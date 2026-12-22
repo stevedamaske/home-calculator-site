@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-21T17:55:00-05:00",
+ "updatedAt": "2026-12-22T17:42:50-05:00",
  "deepState": null,
  "note": "Programs marked “Checked with agency” (400 of 415) were confirmed on the agency’s or lender’s own site on that date; the rest come from current state guides and are re-checked against each agency on a rolling weekly basis. Lender grants apply only in the lender’s eligible areas. Always confirm amounts and eligibility with the program. Local lists cover each state’s largest cities and counties and can miss smaller programs; a few city websites (for example Portland, Maine) block automated checks, so also ask your city or county housing office.",
  "national": [
@@ -11089,7 +11089,7 @@
        "va": 7.0,
        "usda": 7.0,
        "conv": 7.375,
-       "date": "2026-12-18",
+       "date": "2026-12-22",
        "url": "https://mnhousing.gov/lenders-and-partners/homeownership-lender-toolkit/homeownership-interest-rates",
        "note": "Start Up 30-yr, 1.5% SRP column; conv = Fannie HFA Preferred / Freddie HFA Advantage; FHA/VA/RD combined; Step Up 30-yr is 7.125 / 7.500"
       }
@@ -11146,7 +11146,7 @@
        "va": 7.0,
        "usda": 7.0,
        "conv": 7.375,
-       "date": "2026-12-18",
+       "date": "2026-12-22",
        "url": "https://mnhousing.gov/lenders-and-partners/homeownership-lender-toolkit/homeownership-interest-rates",
        "note": "Start Up 30-yr with or without downpayment loan, 1.5% SRP column; conv = HFA Preferred/Advantage; FHA/VA/RD combined"
       }
@@ -11203,7 +11203,7 @@
        "va": 7.0,
        "usda": 7.0,
        "conv": 7.375,
-       "date": "2026-12-18",
+       "date": "2026-12-22",
        "url": "https://mnhousing.gov/lenders-and-partners/homeownership-lender-toolkit/homeownership-interest-rates",
        "note": "Start Up 30-yr with or without downpayment loan, 1.5% SRP column; conv = HFA Preferred/Advantage; FHA/VA/RD combined"
       }
@@ -14094,7 +14094,7 @@
        "va": 6.75,
        "usda": 6.75,
        "conv": 6.875,
-       "date": "2026-12-18",
+       "date": "2026-12-22",
        "url": "https://housingnm.org/lenders-realtors/current-rates",
        "note": "FirstHome first mortgage, 0+0 points; Government (FHA/VA/USDA) 6.750; conv = FNMA/FHLMC 6.875 (<80% and >80% AMI); page undated"
       },
@@ -14152,7 +14152,7 @@
        "va": 6.75,
        "usda": 6.75,
        "conv": 6.875,
-       "date": "2026-12-18",
+       "date": "2026-12-22",
        "url": "https://housingnm.org/lenders-realtors/current-rates",
        "note": "FirstHome first mortgage (FirstDown Plus third at 0%); page undated"
       },
@@ -14216,7 +14216,7 @@
        "va": 6.75,
        "usda": 6.75,
        "conv": 6.875,
-       "date": "2026-12-18",
+       "date": "2026-12-22",
        "url": "https://housingnm.org/lenders-realtors/current-rates",
        "note": "FirstHome first mortgage, 0+0 points; page undated"
       },
@@ -14266,14 +14266,14 @@
       "checked": "2026-12-18",
       "lenderList": "nm-mfa",
       "agencyRates": {
-       "fha": 7.75,
-       "va": 7.75,
-       "usda": 7.75,
-       "conv": 7.75,
-       "date": "2026-12-18",
+       "fha": 7.875,
+       "va": 7.875,
+       "usda": 7.875,
+       "conv": 7.875,
+       "date": "2026-12-22",
        "url": "https://housingnm.org/lenders-realtors/current-rates",
-       "note": "HomeForward first mortgage; Government (FHA/VA/USDA) 7.750; conv = FNMA/FHLMC <80% AMI 7.750 (>80% AMI 7.875); page undated",
-       "convOver80": 7.875
+       "note": "HomeForward first mortgage; Government (FHA/VA/USDA) 7.875; conv = FNMA/FHLMC <80% AMI 7.875 (>80% AMI 8.000); page undated",
+       "convOver80": 8.0
       },
       "limitsChecked": "2026-12-18",
       "priceMax": 804846
@@ -21082,13 +21082,13 @@
       "checked": "2026-12-13",
       "lenderList": "wa-wshfc",
       "agencyRates": {
-       "fha": 7.875,
-       "va": 7.875,
-       "usda": 7.875,
+       "fha": 8.0,
+       "va": 8.0,
+       "usda": 8.0,
        "conv": 8.25,
-       "date": "2026-12-18",
+       "date": "2026-12-21",
        "url": "https://heretohome.org/rates/",
-       "note": "Home Advantage 30-yr fixed with 4% DPA option, 1% orig fee; conv = Fannie/Freddie <80% AMI (>80% AMI 8.375%). Other tiers: 3% DPA 7.625% gov / 7.875% conv, 5% DPA 8.75% gov / 8.75% conv (no orig fee)",
+       "note": "Home Advantage 30-yr fixed with 4% DPA option, 1% orig fee; conv = Fannie/Freddie <80% AMI (>80% AMI 8.375%). Other tiers: 3% DPA 7.75% gov / 7.875% conv, 5% DPA 8.75% gov / 8.75% conv (no orig fee); effective 12-21-2026 9:00 AM",
        "convOver80": 8.375
       }
      }
@@ -21141,11 +21141,11 @@
       "checked": "2026-12-13",
       "lenderList": "wa-wshfc",
       "agencyRates": {
-       "fha": 7.875,
-       "va": 7.875,
-       "usda": 7.875,
+       "fha": 8.0,
+       "va": 8.0,
+       "usda": 8.0,
        "conv": 8.25,
-       "date": "2026-12-18",
+       "date": "2026-12-21",
        "url": "https://heretohome.org/rates/",
        "note": "Home Advantage 4% DPA rate option, 1% orig fee; conv = <80% AMI",
        "convOver80": 8.375
@@ -21204,7 +21204,7 @@
        "va": 6.875,
        "usda": 6.875,
        "conv": 7.0,
-       "date": "2026-12-18",
+       "date": "2026-12-21",
        "url": "https://heretohome.org/rates/",
        "note": "House Key Opportunity 30-yr fixed, 1% orig fee; conv = Fannie/Freddie <80% AMI (>80% AMI 7.375%)",
        "convOver80": 7.375
@@ -21264,7 +21264,7 @@
        "va": 6.875,
        "usda": 6.875,
        "conv": 7.0,
-       "date": "2026-12-18",
+       "date": "2026-12-21",
        "url": "https://heretohome.org/rates/",
        "note": "House Key Opportunity rate shown (conv <80% AMI); may instead pair with Home Advantage (no-DPA conv 7.25%)",
        "convOver80": 7.375
@@ -21322,7 +21322,7 @@
        "va": 6.875,
        "usda": 6.875,
        "conv": 7.25,
-       "date": "2026-12-18",
+       "date": "2026-12-21",
        "url": "https://heretohome.org/rates/",
        "note": "Covenant Homeownership first mortgage, 1% orig fee; conv = <80% AMI (>80% AMI 7.375%)",
        "convOver80": 7.375
@@ -21381,7 +21381,7 @@
        "va": 6.875,
        "usda": 6.875,
        "conv": 7.0,
-       "date": "2026-12-18",
+       "date": "2026-12-21",
        "url": "https://heretohome.org/rates/",
        "note": "House Key Opportunity rate shown (conv <80% AMI); may instead pair with Home Advantage",
        "convOver80": 7.375
@@ -21539,7 +21539,7 @@
         "va": 6.875,
         "usda": 6.875,
         "conv": 7.0,
-        "date": "2026-12-18",
+        "date": "2026-12-21",
         "url": "https://heretohome.org/rates/",
         "note": "House Key Opportunity rate shown (conv <80% AMI); may instead pair with Home Advantage. Uses WSHFC lender list; ARCH has no separate list found",
         "convOver80": 7.375
