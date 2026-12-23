@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-22T17:42:50-05:00",
+ "updatedAt": "2026-12-23T17:43:23-05:00",
  "deepState": null,
  "note": "Programs marked “Checked with agency” (400 of 415) were confirmed on the agency’s or lender’s own site on that date; the rest come from current state guides and are re-checked against each agency on a rolling weekly basis. Lender grants apply only in the lender’s eligible areas. Always confirm amounts and eligibility with the program. Local lists cover each state’s largest cities and counties and can miss smaller programs; a few city websites (for example Portland, Maine) block automated checks, so also ask your city or county housing office.",
  "national": [
@@ -772,13 +772,13 @@
       "checked": "2026-12-04",
       "lenderList": "ak-ahfc",
       "agencyRates": {
-       "fha": 6.375,
-       "va": 6.375,
-       "usda": 6.375,
-       "conv": 6.375,
-       "date": "2026-12-18",
+       "fha": 6.5,
+       "va": 6.5,
+       "usda": 6.5,
+       "conv": 6.5,
+       "date": "2026-12-23",
        "url": "https://www.ahfc.us/buy/resources/current-rates",
-       "note": "AHFC First Home Limited 30-yr rate valid 12/18/2026 (same for all insurance types); rate page doesn't mention CCA. First Home (non-limited) 6.875; 97% LTV adds +0.25"
+       "note": "AHFC First Home Limited 30-yr rate valid 12/23/2026 (same for all insurance types); rate page doesn't mention CCA. First Home (non-limited) 7.000; 97% LTV adds +0.25"
       },
       "incomeLimitUnknown": true,
       "limitsChecked": "2026-12-18"
@@ -3047,13 +3047,13 @@
       "checked": "2026-12-04",
       "lenderList": "ct-chfa",
       "agencyRates": {
-       "fha": 6.75,
-       "va": 6.75,
-       "usda": 6.75,
-       "conv": 7.125,
-       "date": "2026-12-18",
+       "fha": 6.875,
+       "va": 6.875,
+       "usda": 6.875,
+       "conv": 7.25,
+       "date": "2026-12-23",
        "url": "https://www.chfa.org/homebuyer-mortgage-interest-rates-/",
-       "note": "CHFA first-mortgage rate: Government Insured 6.750% (FHA/VA/USDA), HFA Preferred/Advantage 7.125% (conv); page undated; Targeted Area -0.25% discount not applied"
+       "note": "CHFA first-mortgage rate: Government Insured 6.875% (FHA/VA/USDA), HFA Preferred/Advantage 7.250% (conv); page undated; Targeted Area -0.25% discount not applied"
       }
      },
      "verified": "2026-12-04",
@@ -3118,13 +3118,13 @@
       "checked": "2026-12-04",
       "lenderList": "ct-chfa",
       "agencyRates": {
-       "fha": 6.75,
-       "va": 6.75,
-       "usda": 6.75,
-       "conv": 7.125,
-       "date": "2026-12-18",
+       "fha": 6.875,
+       "va": 6.875,
+       "usda": 6.875,
+       "conv": 7.25,
+       "date": "2026-12-23",
        "url": "https://www.chfa.org/homebuyer-mortgage-interest-rates-/",
-       "note": "CHFA first-mortgage rate: Government Insured 6.750% (FHA/VA/USDA), HFA Preferred/Advantage 7.125% (conv); page undated; Targeted Area -0.25% discount not applied"
+       "note": "CHFA first-mortgage rate: Government Insured 6.875% (FHA/VA/USDA), HFA Preferred/Advantage 7.250% (conv); page undated; Targeted Area -0.25% discount not applied"
       },
       "incomeMax": 156800
      },
@@ -3657,7 +3657,8 @@
        "conv": 7.75,
        "date": "2026-12-14",
        "url": "https://www.destatehousing.com/interest-rates/",
-       "note": "First State Home Loan with Welcome Home (first-time buyer) 30-yr fixed; govt rate applies to FHA/VA/USDA. Open Door: govt 8.75, conv 8.50. Targeted Areas (Welcome Home): 5.75/6.25; page undated"
+       "note": "First State Home Loan with Welcome Home (first-time buyer) 30-yr fixed; govt rate applies to FHA/VA/USDA. Open Door: govt N/A, conv 8.625. Targeted Areas (Welcome Home): 5.75/6.25; page undated",
+       "checked": "2026-12-23"
       }
      },
      "firstTimeOnly": false,
@@ -3712,7 +3713,8 @@
        "conv": 7.875,
        "date": "2026-12-14",
        "url": "https://www.destatehousing.com/interest-rates/",
-       "note": "Keys4You Home Loan, Welcome Home 30-yr fixed; govt rate = FHA/VA/USDA. Targeted Areas: 6.00/6.375; page undated"
+       "note": "Keys4You Home Loan, Welcome Home 30-yr fixed; govt rate = FHA/VA/USDA. Targeted Areas: 6.00/6.375; page undated",
+       "checked": "2026-12-23"
       }
      },
      "firstTimeOnly": false,
@@ -3769,7 +3771,8 @@
        "conv": 8.375,
        "date": "2026-12-14",
        "url": "https://www.destatehousing.com/interest-rates/",
-       "note": "Take5 Home Loan, Welcome Home 30-yr fixed; govt rate = FHA/VA/USDA. Targeted Areas: 6.50/6.875; page undated"
+       "note": "Take5 Home Loan, Welcome Home 30-yr fixed; govt rate = FHA/VA/USDA. Targeted Areas: 6.50/6.875; page undated",
+       "checked": "2026-12-23"
       }
      },
      "loanTypesChecked": "2026-12-13"
@@ -3823,7 +3826,8 @@
        "fha": 8.0,
        "date": "2026-12-14",
        "url": "https://www.destatehousing.com/interest-rates/",
-       "note": "Diamond In The Rough, Welcome Home 30-yr fixed; posted only as government loan rate (no conventional rate posted); page undated"
+       "note": "Diamond In The Rough, Welcome Home 30-yr fixed; posted only as government loan rate (no conventional rate posted); page undated",
+       "checked": "2026-12-23"
       }
      },
      "loanTypesChecked": "2026-12-13"
@@ -4764,9 +4768,9 @@
        "va": 6.75,
        "usda": 6.75,
        "conv": 6.75,
-       "date": "2026-12-17",
+       "date": "2026-12-23",
        "url": "https://dca.georgia.gov/affordable-housing/home-ownership/georgia-dream-mortgage-products/georgia-dream-lenders/current",
-       "note": "Georgia Dream First Mortgage, 30-yr fixed, same rate with or without DPA (conv = uninsured conventional); effective 12/17/2026 5pm"
+       "note": "Georgia Dream First Mortgage, 30-yr fixed, same rate with or without DPA (conv = uninsured conventional); effective 12/23/2026 5pm"
       }
      }
     },
@@ -4824,7 +4828,7 @@
        "va": 6.75,
        "usda": 6.75,
        "conv": 6.75,
-       "date": "2026-12-17",
+       "date": "2026-12-23",
        "url": "https://dca.georgia.gov/affordable-housing/home-ownership/georgia-dream-mortgage-products/georgia-dream-lenders/current",
        "note": "Georgia Dream First Mortgage, 30-yr fixed (page has no separate PEN/CHOICE rate)"
       }
@@ -4876,7 +4880,7 @@
       "agencyRates": {
        "fha": 7.25,
        "va": 7.25,
-       "date": "2026-12-17",
+       "date": "2026-12-23",
        "url": "https://dca.georgia.gov/affordable-housing/home-ownership/georgia-dream-mortgage-products/georgia-dream-lenders/current",
        "note": "Peach Plus Loan Program, 30-yr fixed, FHA/VA only, with or without DPA"
       }
@@ -8199,7 +8203,8 @@
        "conv": 7.6,
        "date": "2026-12-18",
        "url": "https://www.lhc.la.gov/daily-rates",
-       "note": "HomeStart Advantage (4% DPA), 'up to' rate; GNMA 7.600% (applied to FHA/VA/USDA), Conventional 7.600%; page undated, no term stated"
+       "note": "HomeStart Advantage (4% DPA), 'up to' rate; GNMA 7.600% (applied to FHA/VA/USDA), Conventional 7.600%; page undated, no term stated",
+       "checked": "2026-12-23"
       }
      }
     },
@@ -8255,7 +8260,8 @@
        "conv": 6.95,
        "date": "2026-12-18",
        "url": "https://www.lhc.la.gov/daily-rates",
-       "note": "HomeStart Assist (4% DPA), 'up to' rate; GNMA/Government 6.950% (FHA/VA/USDA), Conventional 6.950%; page undated"
+       "note": "HomeStart Assist (4% DPA), 'up to' rate; GNMA/Government 6.950% (FHA/VA/USDA), Conventional 6.950%; page undated",
+       "checked": "2026-12-23"
       }
      },
      "firstTimeOnly": true,
@@ -8313,13 +8319,13 @@
       "checked": "2026-12-18",
       "lenderList": "la-lhc",
       "agencyRates": {
-       "fha": 7.25,
-       "va": 7.25,
-       "usda": 7.25,
-       "conv": 7.5,
-       "date": "2026-12-18",
+       "fha": 7.5,
+       "va": 7.5,
+       "usda": 7.5,
+       "conv": 7.625,
+       "date": "2026-12-23",
        "url": "https://www.lhc.la.gov/daily-rates",
-       "note": "HomeStart Plus (serviced by Lakeview): Government 7.250%, Conventional 7.500%; page undated"
+       "note": "HomeStart Plus (serviced by Lakeview): Government 7.500%, Conventional 7.625%; page undated"
       },
       "incomeAmiPct": 80,
       "incomeAmiBySize": true
@@ -8914,8 +8920,8 @@
        "fha": 7.125,
        "va": 7.125,
        "usda": 7.125,
-       "conv": 7.5,
-       "date": "2026-12-18",
+       "conv": 7.625,
+       "date": "2026-12-22",
        "url": "https://mmp.maryland.gov/rates",
        "note": "MMP 1st Time Advantage 6000 row; 'Government' column (FHA/VA/USDA incl. FHA 203(k)); conv = FNMA/FHLMC; 30-yr fixed"
       }
@@ -8974,8 +8980,8 @@
        "fha": 7.5,
        "va": 7.5,
        "usda": 7.5,
-       "conv": 7.875,
-       "date": "2026-12-18",
+       "conv": 8.0,
+       "date": "2026-12-22",
        "url": "https://mmp.maryland.gov/rates",
        "note": "MMP Flex 6000 row; 'Government' column (FHA/VA/USDA incl. FHA 203(k)); conv = FNMA/FHLMC; 30-yr fixed"
       }
@@ -9034,8 +9040,8 @@
        "fha": 7.5,
        "va": 7.5,
        "usda": 7.5,
-       "conv": 7.875,
-       "date": "2026-12-18",
+       "conv": 8.0,
+       "date": "2026-12-22",
        "url": "https://mmp.maryland.gov/rates",
        "note": "MMP Flex 3% row; 'Government' column (FHA/VA/USDA incl. FHA 203(k)); conv = FNMA/FHLMC; 30-yr fixed"
       }
@@ -9095,8 +9101,8 @@
        "fha": 6.875,
        "va": 6.875,
        "usda": 6.875,
-       "conv": 7.25,
-       "date": "2026-12-18",
+       "conv": 7.375,
+       "date": "2026-12-22",
        "url": "https://mmp.maryland.gov/rates",
        "note": "'First Homes for First Responders and Teachers' row (5% DPA); 'Government' column (FHA/VA/USDA incl. FHA 203(k)); conv = FNMA/FHLMC; 30-yr fixed"
       }
@@ -9157,10 +9163,10 @@
        "fha": 7.125,
        "va": 7.125,
        "usda": 7.125,
-       "conv": 7.5,
-       "date": "2026-12-18",
+       "conv": 7.625,
+       "date": "2026-12-22",
        "url": "https://mmp.maryland.gov/rates",
-       "note": "HK4E pairs with 1st Time Advantage 6000 (rates shown); repeat buyers use Flex 6000 = conv 7.875 / gov 7.500; 'Government' column (FHA/VA/USDA incl. FHA 203(k)); conv = FNMA/FHLMC; 30-yr fixed"
+       "note": "HK4E pairs with 1st Time Advantage 6000 (rates shown); repeat buyers use Flex 6000 = conv 8.000 / gov 7.500; 'Government' column (FHA/VA/USDA incl. FHA 203(k)); conv = FNMA/FHLMC; 30-yr fixed"
       }
      },
      "rate": 0,
@@ -9225,8 +9231,8 @@
        "fha": 7.375,
        "va": 7.375,
        "usda": 7.375,
-       "conv": 7.75,
-       "date": "2026-12-18",
+       "conv": 7.875,
+       "date": "2026-12-22",
        "url": "https://mmp.maryland.gov/rates",
        "note": "1st Time Advantage 5% row; 'Government' column (FHA/VA/USDA incl. FHA 203(k)); conv = FNMA/FHLMC; 30-yr fixed"
       }
@@ -9284,8 +9290,8 @@
        "fha": 7.25,
        "va": 7.25,
        "usda": 7.25,
-       "conv": 7.625,
-       "date": "2026-12-18",
+       "conv": 7.75,
+       "date": "2026-12-22",
        "url": "https://mmp.maryland.gov/rates",
        "note": "1st Time Advantage 4% row; 'Government' column (FHA/VA/USDA incl. FHA 203(k)); conv = FNMA/FHLMC; 30-yr fixed"
       }
@@ -9345,8 +9351,8 @@
        "fha": 7.125,
        "va": 7.125,
        "usda": 7.125,
-       "conv": 7.5,
-       "date": "2026-12-18",
+       "conv": 7.625,
+       "date": "2026-12-22",
        "url": "https://mmp.maryland.gov/rates",
        "note": "1st Time Advantage 3% row; 'Government' column (FHA/VA/USDA incl. FHA 203(k)); conv = FNMA/FHLMC; 30-yr fixed"
       }
@@ -9405,8 +9411,8 @@
        "fha": 7.125,
        "va": 7.125,
        "usda": 7.125,
-       "conv": 7.375,
-       "date": "2026-12-18",
+       "conv": 7.5,
+       "date": "2026-12-22",
        "url": "https://mmp.maryland.gov/rates",
        "note": "HomeStart 6% row (income <=50% AMI); 'Government' column (FHA/VA/USDA incl. FHA 203(k)); conv = FNMA/FHLMC; 30-yr fixed"
       }
@@ -9465,10 +9471,10 @@
        "fha": 7.125,
        "va": 7.125,
        "usda": 7.125,
-       "conv": 7.5,
-       "date": "2026-12-18",
+       "conv": 7.625,
+       "date": "2026-12-22",
        "url": "https://mmp.maryland.gov/rates",
-       "note": "Partner Match used with 1st Time Advantage 6000 (rates shown); with Flex 6000 = conv 7.875 / gov 7.500; 'Government' column (FHA/VA/USDA incl. FHA 203(k)); conv = FNMA/FHLMC; 30-yr fixed"
+       "note": "Partner Match used with 1st Time Advantage 6000 (rates shown); with Flex 6000 = conv 8.000 / gov 7.500; 'Government' column (FHA/VA/USDA incl. FHA 203(k)); conv = FNMA/FHLMC; 30-yr fixed"
       }
      },
      "rate": 0,
@@ -9570,10 +9576,10 @@
       "checked": "2026-12-14",
       "lenderList": "md-mmp",
       "agencyRates": {
-       "conv": 7.5,
-       "date": "2026-12-18",
+       "conv": 7.625,
+       "date": "2026-12-22",
        "url": "https://mmp.maryland.gov/rates",
-       "note": "Maryland SmartBuy 6000 / No DPA rows = 7.500 conv; SmartBuy 6% (<50% AMI) = 7.375; conventional only"
+       "note": "Maryland SmartBuy 6000 / No DPA rows = 7.625 conv; SmartBuy 6% (<50% AMI) = 7.500; conventional only"
       }
      }
     },
@@ -18106,7 +18112,8 @@
        },
        "tip": {
         "all": "This is the 5% option. The 3% option is 0.125% lower."
-       }
+       },
+       "checked": "2026-12-23"
       }
      }
     },
@@ -18168,7 +18175,8 @@
        "note": "Give Me Five 5%, first-time buyers, 30-yr, effective 12/15/2026",
        "tip": {
         "all": "Only first-time buyers can get this one."
-       }
+       },
+       "checked": "2026-12-23"
       }
      }
     }
