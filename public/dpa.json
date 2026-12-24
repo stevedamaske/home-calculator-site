@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-23T17:43:23-05:00",
+ "updatedAt": "2026-12-24T17:42:23-05:00",
  "deepState": null,
  "note": "Programs marked “Checked with agency” (400 of 415) were confirmed on the agency’s or lender’s own site on that date; the rest come from current state guides and are re-checked against each agency on a rolling weekly basis. Lender grants apply only in the lender’s eligible areas. Always confirm amounts and eligibility with the program. Local lists cover each state’s largest cities and counties and can miss smaller programs; a few city websites (for example Portland, Maine) block automated checks, so also ask your city or county housing office.",
  "national": [
@@ -11830,7 +11830,8 @@
        "conv": 7.24,
        "date": "2026-12-18",
        "url": "https://www.mshomecorp.com/home/daily-rates-and-funds-copy/",
-       "note": "MHC 'Today's Rates' for Smart7 (undated page; Government rate applied to FHA/VA/USDA, Conventional to conv); 30-yr fixed"
+       "note": "MHC 'Today's Rates' for Smart7 (undated page; Government rate applied to FHA/VA/USDA, Conventional to conv); 30-yr fixed",
+       "checked": "2026-12-24"
       }
      }
     },
@@ -11886,7 +11887,8 @@
        "conv": 6.69,
        "date": "2026-12-18",
        "url": "https://www.mshomecorp.com/home/daily-rates-and-funds-copy/",
-       "note": "MHC 'Today's Rates' for Easy8 (undated page; Government rate applied to FHA/VA/USDA, Conventional to conv); 30-yr fixed"
+       "note": "MHC 'Today's Rates' for Easy8 (undated page; Government rate applied to FHA/VA/USDA, Conventional to conv); 30-yr fixed",
+       "checked": "2026-12-24"
       }
      }
     },
@@ -11943,7 +11945,8 @@
        "conv": 6.59,
        "date": "2026-12-18",
        "url": "https://www.mshomecorp.com/home/daily-rates-and-funds-copy/",
-       "note": "MHC 'Today's Rates' for Trusty10 (undated page; Government rate applied to FHA/VA/USDA, Conventional to conv); 30-yr fixed"
+       "note": "MHC 'Today's Rates' for Trusty10 (undated page; Government rate applied to FHA/VA/USDA, Conventional to conv); 30-yr fixed",
+       "checked": "2026-12-24"
       }
      }
     },
@@ -12043,7 +12046,8 @@
        "conv": 6.09,
        "date": "2026-12-18",
        "url": "https://www.mshomecorp.com/home/daily-rates-and-funds-copy/",
-       "note": "MHC 'Today's Rates' for Home4All (undated page; Government rate applied to FHA/VA/USDA, Conventional to conv); 30-yr fixed"
+       "note": "MHC 'Today's Rates' for Home4All (undated page; Government rate applied to FHA/VA/USDA, Conventional to conv); 30-yr fixed",
+       "checked": "2026-12-24"
       },
       "incomeAmiPct": 80,
       "incomeAmiBySize": true
@@ -13056,11 +13060,11 @@
       "checked": "2026-12-13",
       "lenderList": "ne-nifa",
       "agencyRates": {
-       "fha": 6.625,
-       "va": 6.625,
-       "usda": 6.625,
+       "fha": 6.75,
+       "va": 6.75,
+       "usda": 6.75,
        "conv": 7.125,
-       "date": "2026-12-18",
+       "date": "2026-12-22",
        "url": "https://www.nifa.org/interest-rates",
        "note": "HBA 1st loan rate (with assistance), 30-yr; Government = FHA/VA/USDA; assistance 2nd at 1%, 10-yr"
       }
@@ -13117,11 +13121,11 @@
       "checked": "2026-12-13",
       "lenderList": "ne-nifa",
       "agencyRates": {
-       "fha": 7.25,
-       "va": 7.25,
-       "usda": 7.25,
+       "fha": 7.375,
+       "va": 7.375,
+       "usda": 7.375,
        "conv": 7.75,
-       "date": "2026-12-18",
+       "date": "2026-12-22",
        "url": "https://www.nifa.org/interest-rates",
        "note": "WHA 1st loan rate (with assistance), 30-yr; Government = FHA/VA/USDA; assistance 2nd at 1%, 10-yr"
       }
@@ -14540,7 +14544,7 @@
        "va": 6.875,
        "usda": 6.875,
        "conv": 7.125,
-       "date": "2026-12-18",
+       "date": "2026-12-24",
        "url": "https://www.homeispossiblenv.org/todays-rates",
        "note": "HIP for First-Time Homebuyers w/2% DPA, 30-yr, 640+ FICO; 4% tier: FHA/VA/USDA 7.125, conv 7.250; conv = <80% AMI"
       }
@@ -14640,7 +14644,7 @@
        "va": 7.625,
        "usda": 7.625,
        "conv": 7.875,
-       "date": "2026-12-18",
+       "date": "2026-12-24",
        "url": "https://www.homeispossiblenv.org/todays-rates",
        "note": "HIP-DPA w/3% DPA, 30-yr, 640+ FICO; 5% tier: FHA/VA/USDA 7.875, conv 8.000; conv 3% same for <80% and >80% AMI"
       }
@@ -14757,7 +14761,7 @@
        "va": 7.375,
        "usda": 7.375,
        "conv": 7.625,
-       "date": "2026-12-18",
+       "date": "2026-12-23",
        "url": "https://nvrural.org/programs/homeownership/program-rates/",
        "note": "'Launchpad' w/3% DPA (5%: gov 7.625, conv 7.750); 'Launchpad for First-Time Homebuyers' 2%: gov 6.625/conv 6.875, 4%: 6.875/7.000; conv = <80% AMI (>80% AMI 3% also 7.625)"
       }
@@ -14816,7 +14820,7 @@
        "va": 6.5,
        "usda": 6.5,
        "conv": 6.875,
-       "date": "2026-12-18",
+       "date": "2026-12-23",
        "url": "https://nvrural.org/programs/homeownership/program-rates/",
        "note": "Kickstart TMS rate incl. 2% discount ($20,000 + 2% assistance); conv = <80% AMI; only Carson City, Douglas, Lyon, Storey, Washoe (excl. Reno)"
       },
@@ -14874,13 +14878,13 @@
       "checked": "2026-12-14",
       "lenderList": "nv-nrh",
       "agencyRates": {
-       "fha": 7.0,
-       "va": 7.0,
-       "usda": 7.0,
+       "fha": 7.125,
+       "va": 7.125,
+       "usda": 7.125,
        "conv": 7.375,
-       "date": "2026-12-18",
+       "date": "2026-12-23",
        "url": "https://nvrural.org/programs/homeownership/program-rates/",
-       "note": "Rural Rocks $20K, 0% discount, TMS servicer (waitlist is TMS only; US Bank gov 7.125 / conv 7.375); with 2% discount gov 6.500, conv 6.750 TMS / 6.875 US Bank; conv = <80% AMI (>80% AMI 7.500); fully reserved, waitlist open",
+       "note": "Rural Rocks $20K, 0% discount, TMS servicer (waitlist is TMS only; US Bank gov 7.125 / conv 7.500); with 2% discount gov 6.500 TMS / 6.625 US Bank, conv 6.875 TMS / 7.000 US Bank; conv = <80% AMI (>80% AMI 7.500 TMS / 7.750 US Bank); fully reserved, waitlist open",
        "convOver80": 7.5
       }
      }
