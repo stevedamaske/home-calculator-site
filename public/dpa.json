@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-25T18:30:00-05:00",
+ "updatedAt": "2026-12-28T17:42:49-05:00",
  "deepState": null,
  "note": "Programs marked “Checked with agency” (404 of 417) were confirmed on the agency’s or lender’s own site on that date; the rest come from current state guides and are re-checked against each agency on a rolling weekly basis. Lender grants apply only in the lender’s eligible areas. Always confirm amounts and eligibility with the program. Local lists cover each state’s largest cities and counties and can miss smaller programs; a few city websites (for example Portland, Maine) block automated checks, so also ask your city or county housing office.",
  "national": [
@@ -1102,7 +1102,7 @@
        "date": "2026-12-18",
        "url": "https://www.ahfa.com/programs/homeownership/interest-rates",
        "note": "Step Up (DPA built in); conv = 'CONV - Freddie Mac' (HFA Advantage). Page undated, no term shown",
-       "checked": "2026-12-21"
+       "checked": "2026-12-28"
       }
      }
     },
@@ -1160,7 +1160,7 @@
        "date": "2026-12-18",
        "url": "https://www.ahfa.com/programs/homeownership/interest-rates",
        "note": "First Step as posted (FHA/VA/USDA 6.500%, CONV - Freddie Mac 7.000%); page undated, no separate with-DPA tier",
-       "checked": "2026-12-21"
+       "checked": "2026-12-28"
       }
      }
     },
@@ -3059,7 +3059,8 @@
        "conv": 7.25,
        "date": "2026-12-23",
        "url": "https://www.chfa.org/homebuyer-mortgage-interest-rates-/",
-       "note": "CHFA first-mortgage rate: Government Insured 6.875% (FHA/VA/USDA), HFA Preferred/Advantage 7.250% (conv); page undated; Targeted Area -0.25% discount not applied"
+       "note": "CHFA first-mortgage rate: Government Insured 6.875% (FHA/VA/USDA), HFA Preferred/Advantage 7.250% (conv); page undated; Targeted Area -0.25% discount not applied",
+       "checked": "2026-12-28"
       }
      },
      "verified": "2026-12-04",
@@ -3130,7 +3131,8 @@
        "conv": 7.25,
        "date": "2026-12-23",
        "url": "https://www.chfa.org/homebuyer-mortgage-interest-rates-/",
-       "note": "CHFA first-mortgage rate: Government Insured 6.875% (FHA/VA/USDA), HFA Preferred/Advantage 7.250% (conv); page undated; Targeted Area -0.25% discount not applied"
+       "note": "CHFA first-mortgage rate: Government Insured 6.875% (FHA/VA/USDA), HFA Preferred/Advantage 7.250% (conv); page undated; Targeted Area -0.25% discount not applied",
+       "checked": "2026-12-28"
       },
       "incomeMax": 156800
      },
@@ -3413,7 +3415,8 @@
        "date": "2026-12-23",
        "url": "https://dchfa.org/lenders/dc-open-doors/",
        "note": "Conventional with 3% DPA, <=80% AMI (>80% AMI with DPA 8.125); FHA with 3.5% DPA shown N/A (FHA no-DPA 7.250)",
-       "convOver80": 8.125
+       "convOver80": 8.125,
+       "checked": "2026-12-28"
       }
      },
      "byLoan": {
@@ -4090,19 +4093,19 @@
       "priceLimitUnknown": true,
       "limitsChecked": "2026-12-14",
       "agencyRates": {
-       "fha": 8.25,
-       "va": 8.25,
-       "usda": 8.25,
+       "fha": 8.75,
+       "va": 8.75,
+       "usda": 8.75,
        "conv": 8.125,
-       "date": "2026-12-18",
+       "date": "2026-12-28",
        "url": "https://www.ehousingplus.com/homeownership/florida-housing-finance-corporation/program-highlights/",
-       "note": "Standard TBA offering with FL Assist or FL HLP; conv = Freddie HFA Advantage <=80% AMI (over 80%: 8.375). Standard Bond: gov 8.000, Freddie 8.000, Fannie 8.250",
+       "note": "Standard TBA offering with FL Assist or FL HLP; conv = Freddie HFA Advantage <=80% AMI (over 80%: 8.375). Standard Bond: gov 8.500, Freddie 8.250, Fannie 8.500",
        "convOver80": 8.375,
        "tip": {
-        "fha": "Florida Housing also posts 8.00% with bond money, if you qualify and it’s available.",
-        "va": "Florida Housing also posts 8.00% with bond money, if you qualify and it’s available.",
-        "usda": "Florida Housing also posts 8.00% with bond money, if you qualify and it’s available.",
-        "conv": "Florida Housing also posts 8.00% to 8.25% with bond money, if you qualify and it’s available."
+        "fha": "Florida Housing also posts 8.50% with bond money, if you qualify and it’s available.",
+        "va": "Florida Housing also posts 8.50% with bond money, if you qualify and it’s available.",
+        "usda": "Florida Housing also posts 8.50% with bond money, if you qualify and it’s available.",
+        "conv": "Florida Housing also posts 8.25% to 8.50% with bond money, if you qualify and it’s available."
        }
       }
      }
@@ -4157,19 +4160,19 @@
       "priceLimitUnknown": true,
       "limitsChecked": "2026-12-14",
       "agencyRates": {
-       "fha": 8.25,
-       "va": 8.25,
-       "usda": 8.25,
+       "fha": 8.75,
+       "va": 8.75,
+       "usda": 8.75,
        "conv": 8.125,
-       "date": "2026-12-18",
+       "date": "2026-12-28",
        "url": "https://www.ehousingplus.com/homeownership/florida-housing-finance-corporation/program-highlights/",
-       "note": "Standard TBA offering with FL Assist or FL HLP; conv = Freddie HFA Advantage <=80% AMI (over 80%: 8.375). Standard Bond: gov 8.000, Freddie 8.000, Fannie 8.250",
+       "note": "Standard TBA offering with FL Assist or FL HLP; conv = Freddie HFA Advantage <=80% AMI (over 80%: 8.375). Standard Bond: gov 8.500, Freddie 8.250, Fannie 8.500",
        "convOver80": 8.375,
        "tip": {
-        "fha": "Florida Housing also posts 8.00% with bond money, if you qualify and it’s available.",
-        "va": "Florida Housing also posts 8.00% with bond money, if you qualify and it’s available.",
-        "usda": "Florida Housing also posts 8.00% with bond money, if you qualify and it’s available.",
-        "conv": "Florida Housing also posts 8.00% to 8.25% with bond money, if you qualify and it’s available."
+        "fha": "Florida Housing also posts 8.50% with bond money, if you qualify and it’s available.",
+        "va": "Florida Housing also posts 8.50% with bond money, if you qualify and it’s available.",
+        "usda": "Florida Housing also posts 8.50% with bond money, if you qualify and it’s available.",
+        "conv": "Florida Housing also posts 8.25% to 8.50% with bond money, if you qualify and it’s available."
        }
       }
      }
@@ -4221,7 +4224,7 @@
       "limitsChecked": "2026-12-14",
       "agencyRates": {
        "conv": 8.0,
-       "date": "2026-12-18",
+       "date": "2026-12-28",
        "url": "https://www.ehousingplus.com/homeownership/florida-housing-finance-corporation/program-highlights/",
        "note": "PLUS TBA with 3% DPA; conv = Freddie HFA Advantage <=80% AMI (over 80%: 8.125). 4% DPA: 8.375 / 8.500; 5% DPA not offered that day",
        "convOver80": 8.125,
@@ -4281,11 +4284,11 @@
       "priceLimitUnknown": true,
       "limitsChecked": "2026-12-14",
       "agencyRates": {
-       "fha": 7.125,
-       "va": 7.125,
-       "usda": 7.125,
+       "fha": 7.25,
+       "va": 7.25,
+       "usda": 7.25,
        "conv": 7.375,
-       "date": "2026-12-18",
+       "date": "2026-12-28",
        "url": "https://www.ehousingplus.com/homeownership/florida-housing-finance-corporation/program-highlights/",
        "note": "2026 Hometown Heroes TBA with 5% DPA (max $35,000); conv = Freddie HFA Advantage <=80% AMI (over 80%: 7.500). Hometown Heroes Bond (over $10M DPA left): gov 7.000, Freddie 7.250, Fannie 7.500",
        "convOver80": 7.5,
@@ -8282,7 +8285,7 @@
        "date": "2026-12-18",
        "url": "https://www.lhc.la.gov/daily-rates",
        "note": "HomeStart Advantage (4% DPA), 'up to' rate; GNMA 7.600% (applied to FHA/VA/USDA), Conventional 7.600%; page undated, no term stated",
-       "checked": "2026-12-23"
+       "checked": "2026-12-28"
       }
      }
     },
@@ -8339,7 +8342,7 @@
        "date": "2026-12-18",
        "url": "https://www.lhc.la.gov/daily-rates",
        "note": "HomeStart Assist (4% DPA), 'up to' rate; GNMA/Government 6.950% (FHA/VA/USDA), Conventional 6.950%; page undated",
-       "checked": "2026-12-23"
+       "checked": "2026-12-28"
       }
      },
      "firstTimeOnly": true,
@@ -8403,7 +8406,8 @@
        "conv": 7.625,
        "date": "2026-12-23",
        "url": "https://www.lhc.la.gov/daily-rates",
-       "note": "HomeStart Plus (serviced by Lakeview): Government 7.500%, Conventional 7.625%; page undated"
+       "note": "HomeStart Plus (serviced by Lakeview): Government 7.500%, Conventional 7.625%; page undated",
+       "checked": "2026-12-28"
       },
       "incomeAmiPct": 80,
       "incomeAmiBySize": true
@@ -10518,7 +10522,7 @@
        "date": "2026-12-01",
        "url": "https://www.mainehousing.org/programs-services/homebuyer/current-interest-rates",
        "note": "First Home Loan 30-yr (APR basis), 0 points with Advantage (Advantage not available with 2-point option); effective Dec 1, 2026",
-       "checked": "2026-12-20"
+       "checked": "2026-12-28"
       }
      }
     },
@@ -10573,7 +10577,7 @@
        "date": "2026-12-01",
        "url": "https://www.mainehousing.org/programs-services/homebuyer/current-interest-rates",
        "note": "First Home Loan, 0 points (same rate with or without Advantage); Salute ME borrowers 5.75%; effective Dec 1, 2026",
-       "checked": "2026-12-20"
+       "checked": "2026-12-28"
       }
      }
     },
@@ -10630,7 +10634,7 @@
        "date": "2026-12-01",
        "url": "https://www.mainehousing.org/programs-services/homebuyer/current-interest-rates",
        "note": "Salute ME, 0 points with Advantage; effective Dec 1, 2026",
-       "checked": "2026-12-20"
+       "checked": "2026-12-28"
       }
      }
     },
@@ -10692,7 +10696,7 @@
        "date": "2026-12-01",
        "url": "https://www.mainehousing.org/programs-services/homebuyer/current-interest-rates",
        "note": "First Generation, 0 points; effective Dec 1, 2026",
-       "checked": "2026-12-20"
+       "checked": "2026-12-28"
       }
      }
     }
@@ -15236,7 +15240,8 @@
        "conv": 7.2,
        "date": "2026-12-18",
        "url": "https://hcr.ny.gov/current-rates",
-       "note": "Low Interest Rate program, 30-yr, 'With Down Payment Assistance' column (7.200%; 6.800% without). Achieving the Dream (income-limited) with DPA = 6.800%. Page undated; table not split by insurance type"
+       "note": "Low Interest Rate program, 30-yr, 'With Down Payment Assistance' column (7.200%; 6.800% without). Achieving the Dream (income-limited) with DPA = 6.800%. Page undated; table not split by insurance type",
+       "checked": "2026-12-28"
       }
      }
     },
@@ -15291,7 +15296,8 @@
        "conv": 7.2,
        "date": "2026-12-18",
        "url": "https://hcr.ny.gov/current-rates",
-       "note": "Low Interest Rate program, 30-yr, 'With Down Payment Assistance' column (7.200%; 6.800% without). Achieving the Dream (income-limited) with DPA = 6.800%. Page undated; table not split by insurance type"
+       "note": "Low Interest Rate program, 30-yr, 'With Down Payment Assistance' column (7.200%; 6.800% without). Achieving the Dream (income-limited) with DPA = 6.800%. Page undated; table not split by insurance type",
+       "checked": "2026-12-28"
       }
      }
     },
@@ -15344,7 +15350,8 @@
        "conv": 7.2,
        "date": "2026-12-18",
        "url": "https://hcr.ny.gov/current-rates",
-       "note": "Low Interest Rate program, 30-yr, 'With Down Payment Assistance' column (7.200%; 6.800% without). Achieving the Dream (income-limited) with DPA = 6.800%. Page undated; table not split by insurance type"
+       "note": "Low Interest Rate program, 30-yr, 'With Down Payment Assistance' column (7.200%; 6.800% without). Achieving the Dream (income-limited) with DPA = 6.800%. Page undated; table not split by insurance type",
+       "checked": "2026-12-28"
       }
      }
     },
@@ -19033,7 +19040,7 @@
        "fha": 6.75,
        "va": 6.75,
        "usda": 6.75,
-       "date": "2026-12-21",
+       "date": "2026-12-24",
        "url": "https://welcomehome.tdhca.texas.gov/uploads/RateNotice.pdf",
        "note": "30-yr fixed Government (FHA/VA/USDA) with 3% DPA (2% N/A); 4% DPA 6.875, 5% DPA 7.000, no-DPA 6.500; Targeted Area 0.125 lower (6.625 at 3%). Column order 0/2/3/4/5% DPA"
       }
