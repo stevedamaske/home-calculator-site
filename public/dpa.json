@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-28T17:42:49-05:00",
+ "updatedAt": "2026-12-29T17:41:59-05:00",
  "deepState": null,
  "note": "Programs marked “Checked with agency” (404 of 417) were confirmed on the agency’s or lender’s own site on that date; the rest come from current state guides and are re-checked against each agency on a rolling weekly basis. Lender grants apply only in the lender’s eligible areas. Always confirm amounts and eligibility with the program. Local lists cover each state’s largest cities and counties and can miss smaller programs; a few city websites (for example Portland, Maine) block automated checks, so also ask your city or county housing office.",
  "national": [
@@ -778,9 +778,9 @@
        "va": 6.5,
        "usda": 6.5,
        "conv": 6.5,
-       "date": "2026-12-24",
+       "date": "2026-12-29",
        "url": "https://www.ahfc.us/buy/resources/current-rates",
-       "note": "AHFC First Home Limited 30-yr rate valid 12/24/2026 (same for all insurance types); rate page doesn't mention CCA. First Home (non-limited) 7.000; 97% LTV adds +0.25"
+       "note": "AHFC First Home Limited 30-yr rate valid 12/29/2026 (same for all insurance types); rate page doesn't mention CCA. First Home (non-limited) 7.000; 97% LTV adds +0.25"
       },
       "incomeLimitUnknown": true,
       "limitsChecked": "2026-12-18"
@@ -11178,7 +11178,7 @@
        "va": 7.125,
        "usda": 7.125,
        "conv": 7.5,
-       "date": "2026-12-24",
+       "date": "2026-12-29",
        "url": "https://mnhousing.gov/lenders-and-partners/homeownership-lender-toolkit/homeownership-interest-rates",
        "note": "Start Up 30-yr, 1.5% SRP column; conv = Fannie HFA Preferred / Freddie HFA Advantage; FHA/VA/RD combined; Step Up 30-yr is 7.250 / 7.625"
       }
@@ -11235,7 +11235,7 @@
        "va": 7.125,
        "usda": 7.125,
        "conv": 7.5,
-       "date": "2026-12-24",
+       "date": "2026-12-29",
        "url": "https://mnhousing.gov/lenders-and-partners/homeownership-lender-toolkit/homeownership-interest-rates",
        "note": "Start Up 30-yr with or without downpayment loan, 1.5% SRP column; conv = HFA Preferred/Advantage; FHA/VA/RD combined"
       }
@@ -11292,7 +11292,7 @@
        "va": 7.125,
        "usda": 7.125,
        "conv": 7.5,
-       "date": "2026-12-24",
+       "date": "2026-12-29",
        "url": "https://mnhousing.gov/lenders-and-partners/homeownership-lender-toolkit/homeownership-interest-rates",
        "note": "Start Up 30-yr with or without downpayment loan, 1.5% SRP column; conv = HFA Preferred/Advantage; FHA/VA/RD combined"
       }
@@ -14644,7 +14644,7 @@
        "va": 7.125,
        "usda": 7.125,
        "conv": 7.25,
-       "date": "2026-12-24",
+       "date": "2026-12-29",
        "url": "https://www.homeispossiblenv.org/todays-rates",
        "note": "HIP for First-Time Homebuyers w/4% DPA (matches program max), 30-yr, 640+ FICO; 2% tier: FHA/VA/USDA 6.875, conv 7.125; conv = <=80% AMI",
        "tip": {
@@ -14750,7 +14750,7 @@
        "va": 7.875,
        "usda": 7.875,
        "conv": 8.0,
-       "date": "2026-12-24",
+       "date": "2026-12-29",
        "url": "https://www.homeispossiblenv.org/todays-rates",
        "note": "HIP-DPA w/5% DPA (matches program max), 30-yr, 640+ FICO; 3% tier: FHA/VA/USDA 7.625, conv 7.875; conv same for <=80% and >80% AMI",
        "tip": {
@@ -14873,7 +14873,7 @@
        "va": 7.625,
        "usda": 7.625,
        "conv": 7.75,
-       "date": "2026-12-23",
+       "date": "2026-12-29",
        "url": "https://nvrural.org/programs/homeownership/program-rates/",
        "note": "'Launchpad' w/5% DPA (matches program max); 3% tier: gov 7.375, conv 7.625 (<80% and >80% AMI); 'Launchpad for First-Time Homebuyers' 2%: gov 6.625/conv 6.875, 4%: 6.875/7.000; conv = <80% AMI (>80% AMI 5% also 7.750)",
        "convOver80": 7.75,
@@ -14939,7 +14939,7 @@
        "va": 6.5,
        "usda": 6.5,
        "conv": 6.875,
-       "date": "2026-12-23",
+       "date": "2026-12-29",
        "url": "https://nvrural.org/programs/homeownership/program-rates/",
        "note": "Kickstart TMS rate incl. 2% discount ($20,000 + 2% assistance); conv = <80% AMI; only Carson City, Douglas, Lyon, Storey, Washoe (excl. Reno)"
       },
@@ -15006,7 +15006,7 @@
        "va": 7.125,
        "usda": 7.125,
        "conv": 7.375,
-       "date": "2026-12-23",
+       "date": "2026-12-29",
        "url": "https://nvrural.org/programs/homeownership/program-rates/",
        "note": "Rural Rocks $20K, 0% discount, TMS servicer (waitlist is TMS only; US Bank gov 7.125 / conv 7.500); with 2% discount gov 6.500 TMS / 6.625 US Bank, conv 6.875 TMS / 7.000 US Bank; conv = <80% AMI (>80% AMI 7.500 TMS / 7.750 US Bank); fully reserved, waitlist open",
        "convOver80": 7.5
@@ -15927,7 +15927,7 @@
        "va": 7.625,
        "usda": 7.625,
        "conv": 7.75,
-       "date": "2026-12-23",
+       "date": "2026-12-29",
        "url": "https://ohiohome.org/rates/",
        "note": "Traditional First-Time Homebuyer, 30-yr fixed, with OHFA DPA (3.5% govt / 3% conv). Ohio Heroes with DPA: 7.375 govt / 7.5 conv. EDGE/Next Home rates higher (8.000/8.250)."
       }
@@ -15994,7 +15994,7 @@
        "va": 7.5,
        "usda": 7.5,
        "conv": 7.625,
-       "date": "2026-12-23",
+       "date": "2026-12-29",
        "url": "https://ohiohome.org/rates/",
        "note": "Grants for Grads column, Traditional First-Time Homebuyer, 30-yr fixed with OHFA DPA"
       }
@@ -16321,7 +16321,7 @@
        "va": 6.5,
        "usda": 6.5,
        "conv": 6.625,
-       "date": "2026-12-23",
+       "date": "2026-12-29",
        "url": "https://www.ohfa.org/interest-rates/",
        "note": "GOLD with 3.5% DPA (page doesn't state term); 'Government' rate = FHA/VA/USDA (not broken out); conv = GOLD Freddie HFA Advantage. DREAM w/ 3.5% DPA: govt 8.25, Freddie 8.375. GOLD 4Schools/Shield/State Employees: 6.375 govt / 6.5 Freddie"
       }
