@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-29T17:41:59-05:00",
+ "updatedAt": "2026-12-30T17:42:28-05:00",
  "deepState": null,
  "note": "Programs marked “Checked with agency” (404 of 417) were confirmed on the agency’s or lender’s own site on that date; the rest come from current state guides and are re-checked against each agency on a rolling weekly basis. Lender grants apply only in the lender’s eligible areas. Always confirm amounts and eligibility with the program. Local lists cover each state’s largest cities and counties and can miss smaller programs; a few city websites (for example Portland, Maine) block automated checks, so also ask your city or county housing office.",
  "national": [
@@ -11914,7 +11914,7 @@
        "date": "2026-12-18",
        "url": "https://www.mshomecorp.com/home/daily-rates-and-funds-copy/",
        "note": "MHC 'Today's Rates' for Smart7 (undated page; Government rate applied to FHA/VA/USDA, Conventional to conv); 30-yr fixed",
-       "checked": "2026-12-24"
+       "checked": "2026-12-30"
       }
      }
     },
@@ -11971,7 +11971,7 @@
        "date": "2026-12-18",
        "url": "https://www.mshomecorp.com/home/daily-rates-and-funds-copy/",
        "note": "MHC 'Today's Rates' for Easy8 (undated page; Government rate applied to FHA/VA/USDA, Conventional to conv); 30-yr fixed",
-       "checked": "2026-12-24"
+       "checked": "2026-12-30"
       }
      }
     },
@@ -12029,7 +12029,7 @@
        "date": "2026-12-18",
        "url": "https://www.mshomecorp.com/home/daily-rates-and-funds-copy/",
        "note": "MHC 'Today's Rates' for Trusty10 (undated page; Government rate applied to FHA/VA/USDA, Conventional to conv); 30-yr fixed",
-       "checked": "2026-12-24"
+       "checked": "2026-12-30"
       }
      }
     },
@@ -12130,7 +12130,7 @@
        "date": "2026-12-18",
        "url": "https://www.mshomecorp.com/home/daily-rates-and-funds-copy/",
        "note": "MHC 'Today's Rates' for Home4All (undated page; Government rate applied to FHA/VA/USDA, Conventional to conv); 30-yr fixed",
-       "checked": "2026-12-24"
+       "checked": "2026-12-30"
       },
       "incomeAmiPct": 80,
       "incomeAmiBySize": true
@@ -17549,9 +17549,9 @@
        "va": 6.875,
        "usda": 6.875,
        "conv": 7.75,
-       "date": "2026-12-24",
+       "date": "2026-12-30",
        "url": "https://www.rihousing.com/interest-rates/",
-       "note": "RIHousing posted purchase rates (20/30-yr, zero points) as of 12/24/2026: 'FHA, VA, RD Purchase' 6.875% (APR 7.684), Conventional 7.750% (APR 8.316); no separate with/without-DPA rates; higher rates may apply >80% AMI"
+       "note": "RIHousing posted purchase rates (20/30-yr, zero points) as of 12/30/2026: 'FHA, VA, RD Purchase' 6.875% (APR 7.684), Conventional 7.750% (APR 8.316); no separate with/without-DPA rates; higher rates may apply >80% AMI"
       }
      }
     },
@@ -17605,7 +17605,7 @@
        "va": 6.875,
        "usda": 6.875,
        "conv": 7.75,
-       "date": "2026-12-24",
+       "date": "2026-12-30",
        "url": "https://www.rihousing.com/interest-rates/",
        "note": "RIHousing posted purchase rates (20/30-yr, zero points): FHA/VA/RD 6.875%, Conventional 7.750%; no separate with/without-DPA rates"
       }
@@ -17662,7 +17662,7 @@
        "va": 6.875,
        "usda": 6.875,
        "conv": 7.75,
-       "date": "2026-12-24",
+       "date": "2026-12-30",
        "url": "https://www.rihousing.com/interest-rates/",
        "note": "RIHousing posted purchase rates (20/30-yr, zero points): FHA/VA/RD 6.875%, Conventional 7.750%; no separate FirstGenHomeRI rate"
       }
@@ -19040,7 +19040,7 @@
        "fha": 6.75,
        "va": 6.75,
        "usda": 6.75,
-       "date": "2026-12-24",
+       "date": "2026-12-29",
        "url": "https://welcomehome.tdhca.texas.gov/uploads/RateNotice.pdf",
        "note": "30-yr fixed Government (FHA/VA/USDA) with 3% DPA (2% N/A); 4% DPA 6.875, 5% DPA 7.000, no-DPA 6.500; Targeted Area 0.125 lower (6.625 at 3%). Column order 0/2/3/4/5% DPA"
       }
@@ -19145,9 +19145,9 @@
        "va": 7.375,
        "usda": 7.375,
        "conv": 7.875,
-       "date": "2026-12-24",
+       "date": "2026-12-29",
        "url": "https://www.tsahc.org/lenders-realtors/daily-interest-rates/",
-       "note": "3% DPA, 3-yr deferred forgivable 2nd (non-bond); conv = HFA Advantage/Preferred at or below 80% AMFI (above 80%: 8.000). Gov forgivable 2% 7.000/4% 7.750; bond 5% repayable (gov) 6.750; no-DPA gov 6.875",
+       "note": "3% DPA, 3-yr deferred forgivable 2nd (non-bond); conv = HFA Advantage/Preferred at or below 80% AMFI (above 80%: 8.000). Gov forgivable 2% 7.125/4% 7.625; bond 5% repayable (gov) 6.750; no-DPA gov 7.000",
        "convOver80": 8.0
       },
       "incomeAmiPct": 170,
@@ -19211,7 +19211,7 @@
        "va": 7.375,
        "usda": 7.375,
        "conv": 7.875,
-       "date": "2026-12-24",
+       "date": "2026-12-29",
        "url": "https://www.tsahc.org/lenders-realtors/daily-interest-rates/",
        "note": "Same TSAHC rate sheet as Home Sweet Texas: 3% DPA, 3-yr deferred forgivable 2nd; conv = HFA Advantage/Preferred <=80% AMFI (above 80%: 8.000)",
        "convOver80": 8.0
@@ -19899,7 +19899,7 @@
        "fha": 6.375,
        "va": 6.375,
        "conv": 6.75,
-       "date": "2026-12-24",
+       "date": "2026-12-30",
        "url": "https://utahhousingcorp.org/rate_adjustments",
        "note": "FirstHome Government / Conventional (<=80% AMI) base rate, 0 buydown; FHA/VA 7.125, HFA Advantage 7.500. DPA second = first rate +1% (traditional 6%, max 8%) or 3.5% deferred"
       },
@@ -19953,7 +19953,7 @@
        "fha": 6.375,
        "va": 6.375,
        "conv": 6.75,
-       "date": "2026-12-24",
+       "date": "2026-12-30",
        "url": "https://utahhousingcorp.org/rate_adjustments",
        "note": "FirstHome Government / Conventional base rate; any UHC first allowed (FHA/VA 7.125, HFA Advantage 7.500)"
       },
@@ -20043,7 +20043,7 @@
        "fha": 6.375,
        "va": 6.375,
        "conv": 6.75,
-       "date": "2026-12-24",
+       "date": "2026-12-30",
        "url": "https://utahhousingcorp.org/rate_adjustments",
        "note": "FirstHome Government / Conventional base rate; any UHC first allowed (FHA/VA 7.125, HFA Advantage 7.500)"
       }
@@ -21290,9 +21290,9 @@
        "va": 8.125,
        "usda": 8.125,
        "conv": 8.25,
-       "date": "2026-12-24",
+       "date": "2026-12-30",
        "url": "https://heretohome.org/rates/",
-       "note": "Home Advantage 30-yr fixed with 4% DPA option, 1% orig fee; conv = Fannie/Freddie <80% AMI (>80% AMI 8.375%). Other tiers: 3% DPA 7.875% gov / 8.000% conv, 5% DPA 8.75% gov / 8.75% conv (no orig fee); effective 12-24-2026 9:00 AM",
+       "note": "Home Advantage 30-yr fixed with 4% DPA option, 1% orig fee; conv = Fannie/Freddie <80% AMI (>80% AMI 8.375%). Other tiers: 3% DPA 7.875% gov / 7.875% Freddie, 8.000% Fannie conv, 5% DPA 8.75% gov / 8.75% conv (no orig fee); effective 12-30-2026 9:00 AM",
        "convOver80": 8.375
       }
      }
@@ -21349,7 +21349,7 @@
        "va": 8.125,
        "usda": 8.125,
        "conv": 8.25,
-       "date": "2026-12-24",
+       "date": "2026-12-30",
        "url": "https://heretohome.org/rates/",
        "note": "Home Advantage 4% DPA rate option, 1% orig fee; conv = <80% AMI",
        "convOver80": 8.375
@@ -21408,7 +21408,7 @@
        "va": 6.875,
        "usda": 6.875,
        "conv": 7.0,
-       "date": "2026-12-24",
+       "date": "2026-12-30",
        "url": "https://heretohome.org/rates/",
        "note": "House Key Opportunity 30-yr fixed, 1% orig fee; conv = Fannie/Freddie <80% AMI (>80% AMI 7.375%)",
        "convOver80": 7.375
@@ -21468,7 +21468,7 @@
        "va": 6.875,
        "usda": 6.875,
        "conv": 7.0,
-       "date": "2026-12-24",
+       "date": "2026-12-30",
        "url": "https://heretohome.org/rates/",
        "note": "House Key Opportunity rate shown (conv <80% AMI); may instead pair with Home Advantage (no-DPA conv 7.25%)",
        "convOver80": 7.375
@@ -21526,7 +21526,7 @@
        "va": 7.25,
        "usda": 7.25,
        "conv": 7.25,
-       "date": "2026-12-24",
+       "date": "2026-12-30",
        "url": "https://heretohome.org/rates/",
        "note": "Covenant Homeownership first mortgage, 1% orig fee; conv = <80% AMI (>80% AMI 7.375%)",
        "convOver80": 7.375
@@ -21585,7 +21585,7 @@
        "va": 6.875,
        "usda": 6.875,
        "conv": 7.0,
-       "date": "2026-12-24",
+       "date": "2026-12-30",
        "url": "https://heretohome.org/rates/",
        "note": "House Key Opportunity rate shown (conv <80% AMI); may instead pair with Home Advantage",
        "convOver80": 7.375
@@ -21743,7 +21743,7 @@
         "va": 6.875,
         "usda": 6.875,
         "conv": 7.0,
-        "date": "2026-12-24",
+        "date": "2026-12-30",
         "url": "https://heretohome.org/rates/",
         "note": "House Key Opportunity rate shown (conv <80% AMI); may instead pair with Home Advantage. Uses WSHFC lender list; ARCH has no separate list found",
         "convOver80": 7.375
