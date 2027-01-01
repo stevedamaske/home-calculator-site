@@ -153,6 +153,17 @@ async function run(name, type, ctxOpts) {
       }
     }
 
+    // the Use button is a tick: a second tap stops using the program
+    {
+      const b = page.locator('.prog [data-use].on').first();
+      if (await b.count()){
+        const id = await b.getAttribute('data-use');
+        await b.click(); await page.waitForTimeout(300);
+        c(await page.locator(`[data-use="${id}"]`).getAttribute('aria-pressed') === 'false' && (await page.inputValue('#dpaAmt')).replace(/\D/g,'') === '0', 'tapping Using again stops using the program');
+        await page.click(`[data-use="${id}"]`); await page.waitForTimeout(300);
+      }
+    }
+
     // the cash-to-close bubble lists what's added and taken off
     await page.click('#outCashLbl .helpi'); await page.waitForTimeout(200);
     const cashHelp = await page.$eval('#helpText', e => e.textContent);
