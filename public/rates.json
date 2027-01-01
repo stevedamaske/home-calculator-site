@@ -1,6 +1,6 @@
 {
   "asOf": "2026-12-31",
-  "updatedAt": "2026-12-31T17:42:13-05:00",
+  "updatedAt": "2027-01-01T17:32:12-05:00",
   "rates": {
     "conv30": 7.51,
     "conv15": 7.01,
@@ -49,20 +49,20 @@
       "mipYearsIfDown10": 11,
       "source": "HUD Mortgagee Letter 2023-05",
       "limits": {
-        "year": 2026,
+        "year": 2027,
         "floor": [
-          541287,
-          693050,
-          837700,
-          1041125
+          556010,
+          711900,
+          860525,
+          1069475
         ],
         "ceiling": [
-          1249125,
-          1599375,
-          1933200,
-          2402625
+          1283100,
+          1642875,
+          1985850,
+          2468025
         ],
-        "source": "HUD 2026 FHA forward mortgage limits (HUD No. 25-145)"
+        "source": "HUD 2027 FHA forward mortgage limits (HUD No. 26-103)"
       }
     },
     "va": {
@@ -81,24 +81,24 @@
       "source": "VA funding fee chart, effective April 7, 2023"
     },
     "conv": {
-      "conformingLimit": 832750,
-      "conformingLimitYear": 2026,
-      "source": "FHFA 2026 conforming loan limits",
+      "conformingLimit": 855400,
+      "conformingLimitYear": 2027,
+      "source": "FHFA 2027 conforming loan limits",
       "unitLimits": {
-        "year": 2026,
+        "year": 2027,
         "baseline": [
-          832750,
-          1066250,
-          1288800,
-          1601750
+          855400,
+          1095250,
+          1323900,
+          1645350
         ],
         "ceiling": [
-          1249125,
-          1599375,
-          1933200,
-          2402625
+          1283100,
+          1642875,
+          1985850,
+          2468025
         ],
-        "source": "Fannie Mae / FHFA 2026 loan limits"
+        "source": "Fannie Mae / FHFA 2027 loan limits"
       },
       "llpa": {
         "asOf": "2026-12-10",
@@ -246,10 +246,7 @@
       }
     }
   },
-  "notes": [
-    "FHFA announced (Nov 24, 2026) the 2027 baseline conforming loan limit of $855,400 for one-unit homes (high-cost ceiling $1,283,100), effective January 1, 2027.",
-    "HUD announced (HUD No. 26-103) the 2027 FHA forward-mortgage limits, effective for case numbers assigned on or after January 1, 2027: one-unit floor $556,010 and ceiling $1,283,100."
-  ],
+  "notes": [],
   "changes": [
     {
       "date": "2026-11-23",
@@ -266,6 +263,10 @@
     {
       "date": "2026-12-20",
       "text": "Added posted agency rates for Florida, South Dakota, Kansas and Tucson."
+    },
+    {
+      "date": "2027-01-01",
+      "text": "2027 loan limits now in effect: conforming baseline $855,400 (1 unit; high-cost ceiling $1,283,100) and FHA floor $556,010 / ceiling $1,283,100, with the 2–4 unit tables."
     }
   ]
 }
