@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20",
+  "updatedAt": "2026-12-31",
   "items": {
     "price": {
       "title": "Purchase price",
@@ -187,7 +187,7 @@
     },
     "cash": {
       "title": "Cash to close",
-      "text": "What you bring to closing: down payment plus closing costs, minus credits and assistance. Earnest money you already paid counts toward it.",
+      "text": "What you bring to closing day, beyond anything you've already paid.\n\nAdded together:\n• Down payment\n• Closing costs: lender fees, appraisal, title, recording, prepaid interest, homeowners insurance and escrow\n• Discount points or a temporary buydown, if you chose one\n• FHA upfront MIP or the VA funding fee, only when paid in cash instead of added to the loan\n\nThen taken off:\n• Costs the seller agreed to pay for you\n• Seller or lender credits\n• Down payment assistance, which covers the down payment first and then closing costs\n\nClosing costs never include the down payment. Earnest money you've already paid counts toward this total. Moving costs and any savings a lender wants you to keep afterward (reserves) aren't included. The Cash to close card shows each line with your numbers.",
       "link": {
         "label": "CFPB home loan toolkit",
         "url": "https://files.consumerfinance.gov/f/documents/cfpb_your-home-loan-toolkit_print_2026-08.pdf"

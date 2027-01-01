@@ -346,6 +346,7 @@
   .hide{display:none!important}
   .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none}
   .toast.show{opacity:1}
+#helpText{white-space:pre-line}
 </style>
 </head>
 <body>
@@ -583,7 +584,7 @@
           <div class="hint hide" id="outTemp" style="margin:6px 0 0"></div>
         </div>
         <div style="text-align:right">
-          <div style="font-size:13px;color:var(--muted);margin-bottom:6px">Cash needed at closing</div>
+          <div style="font-size:13px;color:var(--muted);margin-bottom:6px" id="outCashLbl">Cash needed at closing</div>
           <div style="font-size:26px;font-weight:700" id="outCash">$0</div>
         </div>
       </div>
@@ -645,6 +646,6 @@
 <div class="pop hide" id="helpPop" role="dialog" aria-modal="false" aria-labelledby="helpTitle"><button class="px" type="button" aria-label="Close">×</button><b id="helpTitle"></b><div id="helpText"></div><a id="helpLink" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"></a></div>
 <div class="toast" id="toast" role="status" aria-live="polite">Copied</div>
 
-<script src="app.js?v=ba54525cf6"></script>
+<script src="app.js?v=7d130ed73c"></script>
 </body>
 </html>

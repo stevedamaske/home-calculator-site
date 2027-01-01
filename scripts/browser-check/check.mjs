@@ -135,6 +135,12 @@ async function run(name, type, ctxOpts) {
     c(!saved.st || (await val('#dpaState') === saved.st && await val('#dpaArea') === saved.area), 'state and area survive a failed load');
     errors.push(...errors.splice(nErr).filter(e => !/Failed to load|ERR_FAILED|NetworkError|dpa\.json|Blocked by/i.test(e)));   // the blocked request logs its own error
 
+    // the cash-to-close bubble lists what's added and taken off
+    await page.click('#outCashLbl .helpi'); await page.waitForTimeout(200);
+    const cashHelp = await page.$eval('#helpText', e => e.textContent);
+    c(/Added together/.test(cashHelp) && /taken off/.test(cashHelp) && /never include the down payment/.test(cashHelp), 'cash to close ⓘ explains what goes into it');
+    await page.click('#helpPop .px');
+
     await page.click('#themeBtn');
     c(await page.evaluate(() => document.documentElement.dataset.theme) === 'light', 'theme switch turns on light mode');
     await page.reload(); await page.waitForTimeout(1000);
