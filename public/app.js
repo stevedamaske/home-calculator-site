@@ -581,7 +581,7 @@
     return `<div class="prog ${sel?'sel':''} ${progFit(p).fits?'':'dim'}" data-prog="${p.id}">
       ${why.length ? `<div class="nofit"><b>${sel ? 'You likely don’t qualify' : 'Doesn’t fit your numbers'}:</b> ${why.join('; ')}.${alt.length ? ` <span style="color:var(--text,inherit)">With ${orList(alt)} it fits.</span>` : ''}</div>` : ''}
       <div class="top"><div><div class="nm">${p.name}</div><div class="ag">${p.agency}</div></div>
-        <div class="act"><a href="${p.url}" target="_blank" rel="noopener">Details</a>${usable ? `<button class="btn sm ${sel?'':'primary'}" data-use="${p.id}">${sel?'Using':'Use'}</button>` : ''}</div></div>
+        <div class="act"><a href="${p.url}" target="_blank" rel="noopener">Details</a>${usable ? `<button type="button" class="btn sm usetick${sel?' on':''}" data-use="${p.id}" aria-pressed="${sel?'true':'false'}" aria-label="${sel?'Stop using':'Use'} ${escR(p.name)}"><span class="box" aria-hidden="true">${sel?'✓':''}</span>${sel?'Using':'Use'}</button>` : ''}</div></div>
       <div class="amt">${p.amountText}${amt!=null && p.amount.pct!=null ? ` — <b>${fmt0(amt)}</b> on this home` : ''}</div>
       ${(pb => `<div class="payback ${pb.cls}"><button type="button" class="helpi" data-help="${PAY_HELP[p.type] || 'payRepay'}" aria-label="What does ${(TYPE_LBL[p.type] || 'this').toLowerCase()} mean?" aria-expanded="false" aria-controls="helpPop">i</button><span>${pb.html}</span></div>`)(payBack(p))}
       ${(L => L.length > 1 ? `<label class="optpick">Assistance size <select data-opt="${p.id}" aria-label="Assistance size for ${escR(p.name)}">${L.map(o => `<option value="${o.pct}"${o.pct === p.amount.pct ? ' selected' : ''}>${optLabel(p, o)}</option>`).join('')}</select></label>` : '')(optList(p.amount))}
@@ -671,13 +671,13 @@
       dpaScopeKey = scopeKey; dpaSelGroup = selGroup;
       dpaLastSelId = dpaSel ? dpaSel.id : null;
     }
-    $('dpaAvail').querySelectorAll('[data-use]').forEach(b => b.onclick = () => useProgram(b.dataset.use));
+    $('dpaAvail').querySelectorAll('[data-use]').forEach(b => b.onclick = () => dpaSel && dpaSel.id === b.dataset.use ? stopProgram() : useProgram(b.dataset.use));   // a second tap untics it
     if (dpaSel){
       $('dpaUsing').classList.remove('hide');
       const selWhy = forType(dpaSel) && !((preInfo()||{}).dpa > 0) ? fitReasons(dpaSel) : [];
       $('dpaUsing').classList.toggle('bad', selWhy.length > 0);
       $('dpaUsing').innerHTML = `<span>${selWhy.length ? `<span class="warni" aria-hidden="true">!</span> ` : ''}Using <b>${dpaSel.name}</b>${selWhy.length ? ` — you likely don’t qualify: ${selWhy.join('; ')}. It’s still counted below until you remove it or your lender approves it.` : !forType(dpaSel) ? ` — not available with ${LT_LBL[loanType]} loans, so it isn't counted`:(preInfo()||{}).dpa > 0 ? ' — amount approved by your lender':progAmount(dpaSel) == null ? ' — amount not published; enter yours below':dpaSel._capped?' — capped at what you need (down payment + closing costs)':dpaSel.amount.pct!=null?' — updates with price':''}</span><a id="dpaClear">Remove</a>`;
-      $('dpaClear').onclick = () => { dpaSel = null; $('dpaAmt').value = '0'; syncVis(); calc(); };
+      $('dpaClear').onclick = stopProgram;
     } else $('dpaUsing').classList.add('hide');
     populatePreProg();
   }
@@ -816,6 +816,7 @@
     Object.assign(preSet, { rate:null, points:false, cc:false, dpa:false });
     preLock(); applyMarket();
   }
+  function stopProgram(){ dpaSel = null; $('dpaAmt').value = '0'; touched(); syncVis(); calc(); }
   function useProgram(id){
     const p = findProg(id); if (!p) return;
     if (dpaSel && dpaSel.id !== p.id){ $('preDpa').value = ''; preDpaAuto = false; if (preRateAuto){ $('preRate').value = ''; preRateAuto = false; } }   // an approved amount belongs to the program it was approved for
