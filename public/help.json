@@ -387,7 +387,7 @@
     },
     "dpaOpt": {
       "title": "Assistance size",
-      "text": "Some programs let you choose how much assistance to take, such as 3%, 4% or 5% of the loan. A bigger amount usually comes with a higher mortgage rate, so the smallest size is picked to start. When the agency posts a rate for the size you pick, the calculator uses it; otherwise it shows an estimate. Your lender confirms which sizes you can get."
+      "text": "Some programs let you choose how much assistance to take. For ones with set sizes, such as 3%, 4% or 5% of the loan, a bigger amount usually comes with a higher mortgage rate, so the smallest size is picked to start; when the agency posts a rate for the size you pick, the calculator uses it, otherwise it shows an estimate. For programs that give up to a set amount, the full amount is picked to start and you can take less. Your lender confirms what you can get."
     }
   }
 }
