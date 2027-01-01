@@ -153,6 +153,21 @@ async function run(name, type, ctxOpts) {
       }
     }
 
+    // "up to" programs: steps that start at the full amount and let the buyer take less
+    {
+      const up = Object.values(DPA.states).flatMap(s => s.programs).find(p => p.status !== 'paused' && p.loanTypes.includes('fha') && !p.amount.pct && p.amount.max > 0 && new RegExp('up to \\$' + p.amount.max.toLocaleString('en-US'), 'i').test(p.amountText));
+      if (up){
+        const st = Object.keys(DPA.states).find(c => DPA.states[c].programs.includes(up));
+        await page.click('#loanType button[data-v=fha]'); await page.selectOption('#dpaState', st); await page.waitForTimeout(300);
+        for (const tab of ['best', 'good', 'bad']){ if (await page.locator(`[data-use="${up.id}"]`).count()) break; await page.click(`button[data-tab=${tab}]`); await page.waitForTimeout(150); }
+        await page.click(`[data-use="${up.id}"]`); await page.waitForTimeout(300);
+        const opts = await page.$$eval('#dpaOpt option', o => o.map(x => x.value));
+        c(opts.length > 1 && await page.inputValue('#dpaOpt') === opts[opts.length - 1], `"up to" amounts start at the full amount (${up.id})`);
+        await page.selectOption('#dpaOpt', opts[0]); await page.waitForTimeout(300);
+        c(+(await page.inputValue('#dpaAmt')).replace(/\D/g, '') < up.amount.max, 'a smaller step lowers the assistance amount');
+      }
+    }
+
     // the Use button is a tick: a second tap stops using the program
     {
       const b = page.locator('.prog [data-use].on').first();
