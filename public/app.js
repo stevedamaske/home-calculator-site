@@ -608,8 +608,7 @@
     return `<div class="prog ${sel?'sel':''} ${progFit(p).fits?'':'dim'}" data-prog="${p.id}">
       ${why.length ? `<div class="nofit"><b>${sel ? 'You likely don’t qualify' : 'Doesn’t fit your numbers'}:</b> ${why.join('; ')}.${alt.length ? ` <span style="color:var(--text,inherit)">With ${orList(alt)} it fits.</span>` : ''}</div>` : ''}
       <div class="top"><div><div class="nm">${p.name}</div><div class="ag">${p.agency}</div></div>
-        <div class="act"><a href="${p.url}" target="_blank" rel="noopener">Details</a>${usable ? `<button type="button" class="btn sm usetick${sel?' on':''}" data-use="${p.id}" aria-pressed="${sel?'true':'false'}" aria-label="${sel?'Stop using':'Use'} ${escR(p.name)}"><span class="box" aria-hidden="true">${sel?'✓':''}</span>${sel?'Using':'Use'}</button>` : ''}</div></div>
-      ${(L => L.length > 1 && dpaSel && dpaSel.id === p.id ? `<div class="optpick"><label for="opt-${p.id}">${L[0].syn ? 'How much to take' : 'Assistance size'}</label><select id="opt-${p.id}" data-opt="${p.id}">${L.map(o => `<option value="${optKey(o)}"${o.pct === p.amount.pct && o.max === p.amount.max ? ' selected' : ''}>${optLabel(p, o)}</option>`).join('')}</select><span class="optnote">${L[0].syn ? 'Starts at the full amount. Take less if you want.' : 'Bigger sizes usually come with a higher rate.'}</span></div>` : '')(optList(p.amount, p._base || p))}
+        <div class="act"><a href="${p.url}" target="_blank" rel="noopener">Details</a>${usable ? useCtl(p, sel) : ''}</div></div>
       <div class="amt">${p.amountText}${amt!=null && p.amount.pct!=null ? ` — <b>${fmt0(amt)}</b> on this home` : ''}</div>
       ${(pb => `<div class="payback ${pb.cls}"><button type="button" class="helpi" data-help="${PAY_HELP[p.type] || 'payRepay'}" aria-label="What does ${(TYPE_LBL[p.type] || 'this').toLowerCase()} mean?" aria-expanded="false" aria-controls="helpPop">i</button><span>${pb.html}</span></div>`)(payBack(p))}
       ${loanLine(p)}
@@ -699,6 +698,12 @@
       dpaLastSelId = dpaSel ? dpaSel.id : null;
     }
     $('dpaAvail').querySelectorAll('[data-use]').forEach(b => b.onclick = () => dpaSel && dpaSel.id === b.dataset.use ? stopProgram() : useProgram(b.dataset.use));   // a second tap untics it
+      $('dpaAvail').querySelectorAll('select[data-usemenu]').forEach(m => m.onchange = () => {
+        const id = m.dataset.usemenu, v = m.value; if (!v) return;
+        if (v === '__stop') return stopProgram();
+        optSel[id] = v;
+        if (dpaSel && dpaSel.id === id){ touched(); calc(); } else useProgram(id);
+      });
     if (dpaSel){
       $('dpaUsing').classList.remove('hide');
       const selWhy = forType(dpaSel) && !((preInfo()||{}).dpa > 0) ? fitReasons(dpaSel) : [];
@@ -843,6 +848,20 @@
     if (preSet.dpa && !dpaSel) $('dpaAmt').value = '0';
     Object.assign(preSet, { rate:null, points:false, cc:false, dpa:false });
     preLock(); applyMarket();
+  }
+  // The card's Use control. With amount choices it opens a list of them (set sizes smallest first, "up to" steps full
+  // amount first) and picking one uses the program at that amount; once in use the list also offers "Stop using".
+  // Without choices it's a tick: tap to use, tap again to stop.
+  function useCtl(p, sel){
+    const L = optList(p.amount, p._base || p), box = `<span class="box" aria-hidden="true">${sel ? '✓' : ''}</span>`;
+    if (L.length < 2) return `<button type="button" class="btn sm usetick${sel ? ' on' : ''}" data-use="${p.id}" aria-pressed="${sel}" aria-label="${sel ? 'Stop using' : 'Use'} ${escR(p.name)}">${box}${sel ? 'Using' : 'Use'}</button>`;
+    const list = L[0].syn ? [...L].reverse() : L, cur = sel ? pickOpt(p._base || p, p.amount._orig || p.amount) : null;
+    const short = o => o.dollar ? fmt0(o.max) : `${o.pct}%`;
+    const opts = (sel ? '' : `<option value="" selected hidden>Use</option>`)
+      + list.map(o => `<option value="${optKey(o)}"${cur && optKey(cur) === optKey(o) ? ' selected' : ''}>${optLabel(p, o)}</option>`).join('')
+      + (sel ? '<option value="__stop">Stop using</option>' : '');
+    return `<span class="btn sm usetick usemenu${sel ? ' on' : ''}">${box}<span>${sel && cur ? `Using ${short(cur)}` : 'Use'}</span><span class="caret" aria-hidden="true">▾</span>`
+      + `<select data-usemenu="${p.id}" aria-label="${sel ? 'Change amount or stop using' : 'Use'} ${escR(p.name)}: choose how much">${opts}</select></span>`;
   }
   function stopProgram(){ dpaSel = null; $('dpaAmt').value = '0'; touched(); syncVis(); calc(); }
   function useProgram(id){
