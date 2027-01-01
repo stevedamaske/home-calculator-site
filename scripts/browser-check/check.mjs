@@ -48,6 +48,14 @@ async function run(name, type, ctxOpts) {
   page.on('console', m => { if (m.type() === 'error' && !/favicon|help\.json/.test(m.text())) errors.push(m.text()); });
   try {
     await page.goto(URL); await page.waitForTimeout(1200);
+    // picks a program from its card: the Use tick, or the first amount in the Use list
+    const useProg = async id => {
+      const m = page.locator(`select[data-usemenu="${id}"]`);
+      if (await m.count()){ const v = await m.evaluate(s => [...s.options].map(o => o.value).filter(x => x && x !== '__stop')); await m.selectOption(v[0]); }
+      else await page.click(`[data-use="${id}"]`);
+      await page.waitForTimeout(300);
+    };
+    const onCard = id => `[data-use="${id}"], select[data-usemenu="${id}"]`;
     const val = sel => page.$eval(sel, e => e.value);
     const text = sel => page.$eval(sel, e => e.textContent);
 
@@ -83,7 +91,7 @@ async function run(name, type, ctxOpts) {
 
     await page.fill('#zip', ''); await page.dispatchEvent('#zip', 'input');
     await page.selectOption('#dpaState', 'CA'); await page.waitForTimeout(300);
-    await page.click('[data-use="ca-myhome"]'); await page.waitForTimeout(200);
+    await useProg('ca-myhome');
     const amt = await val('#dpaAmt');
     c(/[1-9]/.test(amt), 'choosing a program fills the assistance amount');
     await page.click('label:has(#dpaAmt) .helpi'); await page.waitForTimeout(200);
@@ -141,8 +149,8 @@ async function run(name, type, ctxOpts) {
       if (multi){
         const st = Object.keys(DPA.states).find(c => DPA.states[c].programs.includes(multi)), t = multi.loanTypes.includes('fha') ? 'fha' : multi.loanTypes[0];
         await page.click(`#loanType button[data-v=${t}]`); await page.selectOption('#dpaState', st); await page.waitForTimeout(300);
-        for (const tab of ['best', 'good', 'bad']){ if (await page.locator(`[data-use="${multi.id}"]`).count()) break; await page.click(`button[data-tab=${tab}]`); await page.waitForTimeout(150); }
-        await page.click(`[data-use="${multi.id}"]`); await page.waitForTimeout(300);
+        for (const tab of ['best', 'good', 'bad']){ if (await page.locator(onCard(multi.id)).count()) break; await page.click(`button[data-tab=${tab}]`); await page.waitForTimeout(150); }
+        await useProg(multi.id);
         const opts = await page.$$eval('#dpaOpt option', o => o.map(x => +x.value)), a1 = await page.inputValue('#dpaAmt');
         c(opts.length > 1 && +(await page.inputValue('#dpaOpt')) === Math.min(...opts), `assistance size dropdown starts at the smallest size (${multi.id})`);
         const rid = t === 'conv' ? '#rateConv' : t === 'va' ? '#rateVa' : '#rateFha', r1 = await page.inputValue(rid);
@@ -159,8 +167,8 @@ async function run(name, type, ctxOpts) {
       if (up){
         const st = Object.keys(DPA.states).find(c => DPA.states[c].programs.includes(up));
         await page.click('#loanType button[data-v=fha]'); await page.selectOption('#dpaState', st); await page.waitForTimeout(300);
-        for (const tab of ['best', 'good', 'bad']){ if (await page.locator(`[data-use="${up.id}"]`).count()) break; await page.click(`button[data-tab=${tab}]`); await page.waitForTimeout(150); }
-        await page.click(`[data-use="${up.id}"]`); await page.waitForTimeout(300);
+        for (const tab of ['best', 'good', 'bad']){ if (await page.locator(onCard(up.id)).count()) break; await page.click(`button[data-tab=${tab}]`); await page.waitForTimeout(150); }
+        await useProg(up.id);
         const opts = await page.$$eval('#dpaOpt option', o => o.map(x => x.value));
         c(opts.length > 1 && await page.inputValue('#dpaOpt') === opts[opts.length - 1], `"up to" amounts start at the full amount (${up.id})`);
         await page.selectOption('#dpaOpt', opts[0]); await page.waitForTimeout(300);
@@ -168,14 +176,16 @@ async function run(name, type, ctxOpts) {
       }
     }
 
-    // the Use button is a tick: a second tap stops using the program
+    // Use: a tick when a program has no amount choices, a list when it has; both can stop using the program
     {
-      const b = page.locator('.prog [data-use].on').first();
-      if (await b.count()){
-        const id = await b.getAttribute('data-use');
-        await b.click(); await page.waitForTimeout(300);
-        c(await page.locator(`[data-use="${id}"]`).getAttribute('aria-pressed') === 'false' && (await page.inputValue('#dpaAmt')).replace(/\D/g,'') === '0', 'tapping Using again stops using the program');
-        await page.click(`[data-use="${id}"]`); await page.waitForTimeout(300);
+      const on = page.locator('.prog .usetick.on').first();
+      if (await on.count()){
+        const m = on.locator('select[data-usemenu]'), id = await m.count() ? await m.getAttribute('data-usemenu') : await on.getAttribute('data-use');
+        if (await m.count()) await m.selectOption('__stop'); else await on.click();
+        await page.waitForTimeout(300);
+        c(await page.locator('.prog .usetick.on').count() === 0 && (await page.inputValue('#dpaAmt')).replace(/\D/g,'') === '0', 'Stop using (or tapping Using again) stops using the program');
+        await useProg(id);
+        c(await page.locator('.prog .usetick.on').count() === 1, 'picking from the Use control uses the program');
       }
     }
 
