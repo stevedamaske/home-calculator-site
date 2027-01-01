@@ -384,6 +384,10 @@
         "label": "Site source code (GitHub)",
         "url": "https://github.com/stevedamaske/home-calculator-site"
       }
+    },
+    "dpaOpt": {
+      "title": "Assistance size",
+      "text": "Some programs let you choose how much assistance to take, such as 3%, 4% or 5% of the loan. A bigger amount usually comes with a higher mortgage rate, so the smallest size is picked to start. When the agency posts a rate for the size you pick, the calculator uses it; otherwise it shows an estimate. Your lender confirms which sizes you can get."
     }
   }
 }

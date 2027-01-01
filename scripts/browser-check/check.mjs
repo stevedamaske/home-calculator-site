@@ -135,6 +135,24 @@ async function run(name, type, ctxOpts) {
     c(!saved.st || (await val('#dpaState') === saved.st && await val('#dpaArea') === saved.area), 'state and area survive a failed load');
     errors.push(...errors.splice(nErr).filter(e => !/Failed to load|ERR_FAILED|NetworkError|dpa\.json|Blocked by/i.test(e)));   // the blocked request logs its own error
 
+    // programs with several assistance sizes: a dropdown, smallest first, and the rate follows the size
+    {
+      const multi = [...Object.values(DPA.states).flatMap(s => s.programs)].find(p => p.amount && (p.amount.options || []).length > 1 && p.details && p.details.agencyRates && p.details.agencyRates.byOption && p.details.agencyRates.byOption[String(Math.max(...p.amount.options.map(o => o.pct || o)))] && p.status !== 'paused');
+      if (multi){
+        const st = Object.keys(DPA.states).find(c => DPA.states[c].programs.includes(multi)), t = multi.loanTypes.includes('fha') ? 'fha' : multi.loanTypes[0];
+        await page.click(`#loanType button[data-v=${t}]`); await page.selectOption('#dpaState', st); await page.waitForTimeout(300);
+        for (const tab of ['best', 'good', 'bad']){ if (await page.locator(`[data-use="${multi.id}"]`).count()) break; await page.click(`button[data-tab=${tab}]`); await page.waitForTimeout(150); }
+        await page.click(`[data-use="${multi.id}"]`); await page.waitForTimeout(300);
+        const opts = await page.$$eval('#dpaOpt option', o => o.map(x => +x.value)), a1 = await page.inputValue('#dpaAmt');
+        c(opts.length > 1 && +(await page.inputValue('#dpaOpt')) === Math.min(...opts), `assistance size dropdown starts at the smallest size (${multi.id})`);
+        const rid = t === 'conv' ? '#rateConv' : t === 'va' ? '#rateVa' : '#rateFha', r1 = await page.inputValue(rid);
+        await page.selectOption('#dpaOpt', String(Math.max(...opts))); await page.waitForTimeout(300);
+        c(await page.inputValue('#dpaAmt') !== a1, 'picking a bigger assistance size changes the amount');
+        const other = multi.details.agencyRates.byOption[String(Math.max(...opts))];
+        if (other && other[t] > 0) c(+(await page.inputValue(rid)) === other[t] && await page.inputValue(rid) !== r1, 'the posted rate follows the assistance size');
+      }
+    }
+
     // the cash-to-close bubble lists what's added and taken off
     await page.click('#outCashLbl .helpi'); await page.waitForTimeout(200);
     const cashHelp = await page.$eval('#helpText', e => e.textContent);

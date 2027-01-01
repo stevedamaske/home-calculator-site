@@ -12,8 +12,12 @@
    "amountText": "3.5% or 5% of price (lower of price or appraised value)",
    "amount": {
     "max": null,
-    "pct": 5,
-    "of": "price"
+    "pct": 3.5,
+    "of": "price",
+    "options": [
+     3.5,
+     5
+    ]
    },
    "forgiveYears": 3,
    "minCredit": 600,
@@ -54,8 +58,12 @@
    "amountText": "3.5% or 5% of price (lower of price or appraised value)",
    "amount": {
     "max": null,
-    "pct": 5,
-    "of": "price"
+    "pct": 3.5,
+    "of": "price",
+    "options": [
+     3.5,
+     5
+    ]
    },
    "forgiveYears": null,
    "minCredit": 600,
@@ -1691,8 +1699,13 @@
       "amountText": "3%, 4% or 5% of loan (3-yr forgivable, FHA/VA); conventional 3–5% (30-yr forgivable) or 3–6% 10-yr amortizing; 7-yr forgivable option out of funds",
       "amount": {
        "max": null,
-       "pct": 5,
-       "of": "loan"
+       "pct": 3,
+       "of": "loan",
+       "options": [
+        3,
+        4,
+        5
+       ]
       },
       "minCredit": 640,
       "loanTypes": [
@@ -2100,8 +2113,12 @@
      "amountText": "2% or 3% of first loan amount, closing costs and prepaids only",
      "amount": {
       "max": null,
-      "pct": 3,
-      "of": "loan"
+      "pct": 2,
+      "of": "loan",
+      "options": [
+       2,
+       3
+      ]
      },
      "forgiveYears": null,
      "rate": 0,
@@ -2850,8 +2867,12 @@
       "amountText": "3% or 4% of first mortgage",
       "amount": {
        "max": null,
-       "pct": 4,
-       "of": "loan"
+       "pct": 3,
+       "of": "loan",
+       "options": [
+        3,
+        4
+       ]
       },
       "loanTypes": [
        "fha",
@@ -4187,7 +4208,12 @@
      "amount": {
       "max": null,
       "pct": 3,
-      "of": "loan"
+      "of": "loan",
+      "options": [
+       3,
+       4,
+       5
+      ]
      },
      "forgiveYears": 5,
      "firstTimeOnly": true,
@@ -4230,6 +4256,13 @@
        "convOver80": 8.125,
        "tip": {
         "conv": "This is the 3% option. The 4% option was 8.38%, or 8.50% with income over 80% of area median, and 5% wasn’t offered."
+       },
+       "pct": 3,
+       "byOption": {
+        "4": {
+         "conv": 8.375,
+         "convOver80": 8.5
+        }
        }
       }
      }
@@ -4920,8 +4953,14 @@
      "amountText": "0%, 2%, 3%, 4% or 5% of the first mortgage",
      "amount": {
       "max": null,
-      "pct": 5,
-      "of": "loan"
+      "pct": 2,
+      "of": "loan",
+      "options": [
+       2,
+       3,
+       4,
+       5
+      ]
      },
      "rate": 0,
      "termYears": 30,
@@ -7288,8 +7327,12 @@
      "amountText": "2.5% or 3.5% of price (lesser of price or appraised value)",
      "amount": {
       "max": null,
-      "pct": 3.5,
-      "of": "price"
+      "pct": 2.5,
+      "of": "price",
+      "options": [
+       2.5,
+       3.5
+      ]
      },
      "minCredit": 660,
      "loanTypes": [
@@ -8535,8 +8578,12 @@
       "amountText": "Up to 4% of loan (0%, 3% or 4% options)",
       "amount": {
        "max": null,
-       "pct": 4,
-       "of": "loan"
+       "pct": 3,
+       "of": "loan",
+       "options": [
+        3,
+        4
+       ]
       },
       "forgiveYears": 10,
       "rate": 0,
@@ -14598,8 +14645,12 @@
      "amountText": "2% or 4% of loan",
      "amount": {
       "max": null,
-      "pct": 4,
-      "of": "loan"
+      "pct": 2,
+      "of": "loan",
+      "options": [
+       2,
+       4
+      ]
      },
      "firstTimeOnly": true,
      "minCredit": 640,
@@ -14652,6 +14703,15 @@
         "va": "This is the 4% option. The 2% option is 6.875%.",
         "usda": "This is the 4% option. The 2% option is 6.875%.",
         "conv": "This is the 4% option. The 2% option is 7.125%."
+       },
+       "pct": 4,
+       "byOption": {
+        "2": {
+         "fha": 6.875,
+         "va": 6.875,
+         "usda": 6.875,
+         "conv": 7.125
+        }
        }
       }
      },
@@ -14705,8 +14765,12 @@
      "amountText": "3% or 5% of loan",
      "amount": {
       "max": null,
-      "pct": 5,
-      "of": "loan"
+      "pct": 3,
+      "of": "loan",
+      "options": [
+       3,
+       5
+      ]
      },
      "minCredit": 640,
      "incomeNote": "Income ≤ $165,000; price ≤ $832,750",
@@ -14758,6 +14822,15 @@
         "va": "This is the 5% option. The 3% option is 7.625%.",
         "usda": "This is the 5% option. The 3% option is 7.625%.",
         "conv": "This is the 5% option. The 3% option is 7.875%."
+       },
+       "pct": 5,
+       "byOption": {
+        "3": {
+         "fha": 7.625,
+         "va": 7.625,
+         "usda": 7.625,
+         "conv": 7.875
+        }
        }
       }
      }
@@ -14829,8 +14902,12 @@
      "amountText": "3% or 5% of loan (first-time version: 2% or 4%)",
      "amount": {
       "max": null,
-      "pct": 5,
-      "of": "loan"
+      "pct": 3,
+      "of": "loan",
+      "options": [
+       3,
+       5
+      ]
      },
      "forgiveYears": null,
      "rate": 0,
@@ -14882,6 +14959,16 @@
         "va": "This is the 5% option. The 3% option is 7.375%.",
         "usda": "This is the 5% option. The 3% option is 7.375%.",
         "conv": "This is the 5% option. The 3% option is 7.625%."
+       },
+       "pct": 5,
+       "byOption": {
+        "3": {
+         "fha": 7.375,
+         "va": 7.375,
+         "usda": 7.375,
+         "conv": 7.625,
+         "convOver80": 7.625
+        }
        }
       }
      }
@@ -16023,7 +16110,12 @@
      "amount": {
       "max": null,
       "pct": 3,
-      "of": "price"
+      "of": "price",
+      "options": [
+       3,
+       4,
+       5
+      ]
      },
      "minCredit": 620,
      "loanTypes": [
@@ -16619,7 +16711,11 @@
      "amount": {
       "max": null,
       "pct": 4,
-      "of": "loan"
+      "of": "loan",
+      "options": [
+       4,
+       5
+      ]
      },
      "loanTypes": [
       "fha",
@@ -17782,8 +17878,12 @@
      "amountText": "Up to 4% of loan (0%, 3% or 4% options), forgiven over 10 years",
      "amount": {
       "max": null,
-      "pct": 4,
-      "of": "loan"
+      "pct": 3,
+      "of": "loan",
+      "options": [
+       3,
+       4
+      ]
      },
      "forgiveYears": 10,
      "minCredit": 640,
@@ -18245,8 +18345,12 @@
      "amountText": "3% or 5% of the first-mortgage amount",
      "amount": {
       "max": null,
-      "pct": 5,
-      "of": "loan"
+      "pct": 3,
+      "of": "loan",
+      "options": [
+       3,
+       5
+      ]
      },
      "forgiveYears": null,
      "rate": 0,
@@ -18301,7 +18405,22 @@
        "tip": {
         "all": "This is the 5% option. The 3% option is 0.125% lower."
        },
-       "checked": "2026-12-25"
+       "checked": "2026-12-25",
+       "pct": 5,
+       "byOption": {
+        "3": {
+         "fha": 6.625,
+         "va": 6.625,
+         "usda": 6.625,
+         "conv": 7.0,
+         "repeat": {
+          "fha": 7.625,
+          "va": 7.625,
+          "usda": 7.625,
+          "conv": 8.0
+         }
+        }
+       }
       }
      }
     },
@@ -18997,8 +19116,13 @@
      "amountText": "2%–5% of the first-mortgage loan amount",
      "amount": {
       "max": null,
-      "pct": 5,
-      "of": "loan"
+      "pct": 3,
+      "of": "loan",
+      "options": [
+       3,
+       4,
+       5
+      ]
      },
      "rate": 0,
      "termYears": 30,
@@ -19042,7 +19166,20 @@
        "usda": 6.75,
        "date": "2026-12-29",
        "url": "https://welcomehome.tdhca.texas.gov/uploads/RateNotice.pdf",
-       "note": "30-yr fixed Government (FHA/VA/USDA) with 3% DPA (2% N/A); 4% DPA 6.875, 5% DPA 7.000, no-DPA 6.500; Targeted Area 0.125 lower (6.625 at 3%). Column order 0/2/3/4/5% DPA"
+       "note": "30-yr fixed Government (FHA/VA/USDA) with 3% DPA (2% N/A); 4% DPA 6.875, 5% DPA 7.000, no-DPA 6.500; Targeted Area 0.125 lower (6.625 at 3%). Column order 0/2/3/4/5% DPA",
+       "pct": 3,
+       "byOption": {
+        "4": {
+         "fha": 6.875,
+         "va": 6.875,
+         "usda": 6.875
+        },
+        "5": {
+         "fha": 7.0,
+         "va": 7.0,
+         "usda": 7.0
+        }
+       }
       }
      }
     },
@@ -19055,8 +19192,14 @@
      "amountText": "2%–5% of the first-mortgage loan amount",
      "amount": {
       "max": null,
-      "pct": 5,
-      "of": "loan"
+      "pct": 2,
+      "of": "loan",
+      "options": [
+       2,
+       3,
+       4,
+       5
+      ]
      },
      "rate": 0,
      "termYears": 30,
@@ -19773,8 +19916,13 @@
       "amountText": "4%, 5% or 6% of the first-mortgage loan amount (0% second lien forgiven after 10 years)",
       "amount": {
        "max": null,
-       "pct": 6,
-       "of": "loan"
+       "pct": 4,
+       "of": "loan",
+       "options": [
+        4,
+        5,
+        6
+       ]
       },
       "forgiveYears": 10,
       "rate": 0,
@@ -21250,8 +21398,13 @@
      "amountText": "3%, 4% or 5% of loan (5% on FHA or conventional)",
      "amount": {
       "max": null,
-      "pct": 4,
-      "of": "loan"
+      "pct": 3,
+      "of": "loan",
+      "options": [
+       3,
+       4,
+       5
+      ]
      },
      "loanTypes": [
       "fha",
@@ -21293,7 +21446,43 @@
        "date": "2026-12-30",
        "url": "https://heretohome.org/rates/",
        "note": "Home Advantage 30-yr fixed with 4% DPA option, 1% orig fee; conv = Fannie/Freddie <80% AMI (>80% AMI 8.375%). Other tiers: 3% DPA 7.875% gov / 7.875% Freddie, 8.000% Fannie conv, 5% DPA 8.75% gov / 8.75% conv (no orig fee); effective 12-30-2026 9:00 AM",
-       "convOver80": 8.375
+       "convOver80": 8.375,
+       "pct": 4,
+       "byOption": {
+        "3": {
+         "fha": 7.875,
+         "va": 7.875,
+         "usda": 7.875
+        },
+        "5": {
+         "fha": 8.75,
+         "conv": 8.75
+        }
+       }
+      }
+     },
+     "byLoan": {
+      "va": {
+       "amount": {
+        "max": null,
+        "pct": 3,
+        "of": "loan",
+        "options": [
+         3,
+         4
+        ]
+       }
+      },
+      "usda": {
+       "amount": {
+        "max": null,
+        "pct": 3,
+        "of": "loan",
+        "options": [
+         3,
+         4
+        ]
+       }
       }
      }
     },
@@ -22411,8 +22600,12 @@
       "amountText": "3% or 4% of the first-mortgage amount",
       "amount": {
        "max": null,
-       "pct": 4,
-       "of": "loan"
+       "pct": 3,
+       "of": "loan",
+       "options": [
+        3,
+        4
+       ]
       },
       "minCredit": 640,
       "loanTypes": [
